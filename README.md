@@ -134,7 +134,7 @@ npm install
 npm run dev                        # http://localhost:5173
 ```
 
-Hosting, catalog updates and emails are covered in the [deployment guide](docs/DEPLOYMENT.md).
+Ready to put it online? Follow the [deployment guide](docs/DEPLOYMENT.md).
 
 ## About the data
 
