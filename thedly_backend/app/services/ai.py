@@ -24,12 +24,13 @@ GEMINI_HEADERS = {"x-goog-api-key": settings.gemini_api_key}
 GROQ_URL = "https://api.groq.com/openai/v1"
 GROQ_HEADERS = {"Authorization": f"Bearer {settings.groq_api_key}"}
 
-TEMPERATURE = 0.4
+TEMPERATURE = 0.2  # low, so a small model stays in one language
 MAX_REPLY_TOKENS = 3000
 EMBED_CACHE_LIFE = timedelta(days=90)
 # Spelling hints for speech recognition
-SPEECH_HINTS = ("Shopping question: iPhone, Samsung Galaxy, OnePlus, Pixel, MacBook, ThinkPad, boAt, Sony, "
-                "ANC earbuds, smartwatch, 8 GB RAM, under ₹50,000, Amazon, Flipkart, Myntra.")
+SPEECH_HINTS = ("Shopping question in English or Tamil: iPhone, Samsung Galaxy, OnePlus, Pixel, MacBook, ThinkPad, boAt, "
+                "Sony, ANC earbuds, smartwatch, 8 GB RAM, under ₹50,000, Amazon, Flipkart, Myntra. எனக்கு நல்ல வாட்ச் வேணும்.")
+NO_SPEECH = 0.6  # Whisper's own estimate that a part of the recording holds no speech
 SILENCE_PHRASES = {"", "you", "bye", "thank you", "thanks for watching", "thank you for watching"}  # Whisper's guesses for silence
 
 
@@ -39,10 +40,12 @@ class AIUnavailable(Exception):
 
 # ── Text ────────────────────────────────────────────────────
 class Provider(NamedTuple):
-    """`request` builds the HTTP call (streamed text, or one JSON answer); `read` takes the text out of a response."""
+    """`request` builds the HTTP call (streamed text, or one JSON answer); `read` takes the text out of a response;
+    `ended` spots the last part of a stream."""
     name: str
     request: Callable[[str, list[dict], bool], dict]
     read: Callable[[dict], str]
+    ended: Callable[[dict], bool]
 
 
 def _gemini_request(system: str, messages: list[dict], stream: bool) -> dict:
@@ -57,7 +60,8 @@ def _gemini_request(system: str, messages: list[dict], stream: bool) -> dict:
             ],
             "generationConfig": {
                 "temperature": TEMPERATURE,
-                **({"maxOutputTokens": MAX_REPLY_TOKENS} if stream else {"responseMimeType": "application/json"}),
+                # A moment of thought gives clearly better Tamil and Tanglish.
+                **({"maxOutputTokens": MAX_REPLY_TOKENS, "thinkingConfig": {"thinkingLevel": "low"}} if stream else {"responseMimeType": "application/json"}),
             },
         },
     }
@@ -69,6 +73,10 @@ def _gemini_read(data: dict) -> str:
         for candidate in data.get("candidates", [])
         for part in candidate.get("content", {}).get("parts", [])
     )
+
+
+def _gemini_ended(data: dict) -> bool:
+    return any(c.get("finishReason") for c in data.get("candidates", []))
 
 
 def _groq_request(system: str, messages: list[dict], stream: bool) -> dict:
@@ -89,29 +97,40 @@ def _groq_read(data: dict) -> str:
     return "".join((c.get("delta") or c.get("message") or {}).get("content") or "" for c in data.get("choices", []))
 
 
-PROVIDERS = [Provider("Gemini", _gemini_request, _gemini_read)]
+def _groq_ended(data: dict) -> bool:
+    return any(c.get("finish_reason") for c in data.get("choices", []))
+
+
+PROVIDERS = [Provider("Gemini", _gemini_request, _gemini_read, _gemini_ended)]
 if settings.groq_api_key:
-    PROVIDERS.append(Provider("Groq", _groq_request, _groq_read))
+    PROVIDERS.append(Provider("Groq", _groq_request, _groq_read, _groq_ended))
 
 
-async def stream_text(system: str, messages: list[dict]) -> AsyncIterator[str]:
-    """Yield the reply as it is written: Gemini first, Groq if Gemini fails or stalls before writing anything."""
+async def stream_text(system: str, messages: list[dict]) -> AsyncIterator[str | None]:
+    """Yield the reply as it is written: Gemini first, Groq if Gemini fails. None means that the text so far was cut
+    off and must be thrown away: two models' halves don't fit together, so the next one starts over."""
     for provider in PROVIDERS:
-        started = False
+        started = ended = False
         try:
             async with http.stream("POST", **provider.request(system, messages, True)) as response:
                 response.raise_for_status()
                 async for line in response.aiter_lines():
-                    if line.startswith("data: {") and (text := provider.read(json.loads(line[6:]))):
+                    if not line.startswith("data: {"):
+                        continue
+                    data = json.loads(line[6:])
+                    ended = ended or provider.ended(data)
+                    if text := provider.read(data):
                         started = True
                         yield text
+            if started and not ended:
+                raise httpx.RemoteProtocolError("The answer was cut off")
             if started:
                 return
             log.warning("%s gave an empty answer", provider.name)
         except (httpx.HTTPError, ValueError) as exc:
             log.warning("%s failed: %r", provider.name, exc)
-            if started:  # half an answer can't be continued by another model
-                raise AIUnavailable from exc
+            if started:
+                yield None
     raise AIUnavailable
 
 
@@ -133,19 +152,23 @@ async def transcribe(audio: bytes, extension: str) -> str:
     """Speech to text in whichever language is spoken. Empty when there is no speech; ValueError for unreadable audio."""
     if not settings.groq_api_key:
         raise AIUnavailable
-    try:
-        response = await http.post(
-            f"{GROQ_URL}/audio/transcriptions", headers=GROQ_HEADERS, files={"file": (f"voice.{extension}", audio)},
-            data={"model": settings.groq_speech_model, "prompt": SPEECH_HINTS, "temperature": "0"},
-        )
-        if response.status_code == 400:
-            raise ValueError("Unreadable audio")
-        response.raise_for_status()
-    except httpx.HTTPError as exc:
-        log.error("Speech recognition failed: %r", exc)
-        raise AIUnavailable from exc
-    text = " ".join(response.json()["text"].split())
-    return "" if text.lower().strip(" .!") in SILENCE_PHRASES else text
+    for model in settings.groq_speech_models:
+        try:
+            response = await http.post(
+                f"{GROQ_URL}/audio/transcriptions", headers=GROQ_HEADERS, files={"file": (f"voice.{extension}", audio)},
+                data={"model": model, "prompt": SPEECH_HINTS, "temperature": "0", "response_format": "verbose_json"},
+            )
+            if response.status_code == 400:
+                raise ValueError("Unreadable audio")
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            log.warning("%s failed: %r", model, exc)
+            continue
+        spoken = (part["text"] for part in response.json()["segments"] if part["no_speech_prob"] < NO_SPEECH)
+        text = " ".join(" ".join(spoken).split())
+        silent = text.lower().strip(" .!") in SILENCE_PHRASES or not any(c.isalnum() for c in text)
+        return "" if silent else text
+    raise AIUnavailable
 
 
 # ── Embeddings ──────────────────────────────────────────────

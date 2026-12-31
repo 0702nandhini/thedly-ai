@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  ArrowDown, ArrowUp, Check, Copy, CornerDownRight, History, Laptop, MessageSquarePlus, Mic, Pencil, RotateCcw, Scale,
+  ArrowDown, ArrowUp, Check, Copy, CornerDownRight, History, Laptop, Maximize2, MessageSquarePlus, Mic, Minimize2, Pencil, RotateCcw, Scale,
   Smartphone, Square, ThumbsDown, ThumbsUp, Trash2, TrendingDown, Watch, X,
 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import AIGlyph from '../components/AIGlyph';
 import { Blob, DotPatch } from '../components/Decor';
@@ -17,6 +17,7 @@ import { useApp } from '../context/AppContext';
 import { streamApi } from '../lib/api';
 import { MAX_CHATS, loadChats, saveChats } from '../lib/chats';
 import { PLATFORMS, PRICES_CHECKED, timeAgo } from '../lib/format';
+import { PHONE, useFitScreen, useMediaQuery } from '../lib/hooks';
 import { useVoice, voiceSupported } from '../lib/voice';
 
 const MAX_INPUT = 1500;
@@ -87,8 +88,9 @@ function useChats(userId) {
       await streamApi('/ai/chat', { messages: toPayload(history) }, {
         signal: controller.signal,
         onEvent: (e) => {
-          finished = e.type !== 'delta';
+          finished = e.type === 'done' || e.type === 'error';
           if (e.type === 'delta') patchMessage(chatId, reply.id, (m) => ({ content: m.content + e.text }));
+          else if (e.type === 'restart') patchMessage(chatId, reply.id, { content: '' });
           else if (e.type === 'done') patchMessage(chatId, reply.id, { products: e.products, followups: e.followups });
           else if (e.type === 'error') patchMessage(chatId, reply.id, { error: e.message });
         },
@@ -256,16 +258,14 @@ function Welcome({ onPick }) {
         {user ? `Hi ${user.name.split(' ')[0]}, ` : 'Hi there, '}<br className="sm:hidden" />
         <Script className="text-[1.15em]">what are we buying?</Script>
       </h2>
-      <p className="mt-2 max-w-md text-sm text-muted sm:mt-3 sm:short:mt-1 sm:short:max-w-none">Ask anything about phones, laptops, audio or watches. I answer from thedly’s catalog with real store prices.</p>
-      <div className="mt-5 grid w-full max-w-2xl grid-cols-2 gap-2.5 sm:mt-8 sm:short:mt-4">
+      <p className="mt-2 max-w-md text-sm text-muted sm:mt-3 sm:short:mt-1 sm:short:max-w-none">Ask about phones, laptops, audio or watches in English, தமிழ் or Tanglish. I answer from thedly’s catalog with real store prices.</p>
+      <div className="mt-4 grid w-full max-w-2xl grid-cols-2 gap-2 sm:mt-8 sm:gap-2.5 sm:short:mt-4">
         {STARTERS.map(([Icon, title, prompt]) => (
           <button key={title} onClick={() => onPick(prompt)}
-            className="card group flex cursor-pointer flex-col items-start gap-2.5 rounded-2xl p-3 text-left transition hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:gap-3 sm:p-4 sm:short:p-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-coral transition group-hover:bg-coral group-hover:text-white"><Icon className="size-4" /></span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold">{title}</span>
-              <span className="mt-0.5 block text-[13px] leading-snug text-muted sm:text-sm">{prompt}</span>
-            </span>
+            className="card group grid cursor-pointer grid-cols-[auto_1fr] content-start items-center gap-x-2 gap-y-1 rounded-2xl p-2.5 text-left transition hover:-translate-y-0.5 hover:shadow-lift sm:gap-x-3 sm:gap-y-0.5 sm:p-4 sm:short:p-3">
+            <span className="grid size-7 place-items-center rounded-full bg-peach text-coral transition group-hover:bg-coral group-hover:text-white sm:row-span-2 sm:size-9 sm:self-start"><Icon className="size-3.5 sm:size-4" /></span>
+            <span className="text-[13px] font-bold sm:text-sm">{title}</span>
+            <span className="col-span-2 text-pretty text-xs leading-snug text-muted sm:col-span-1 sm:text-sm">{prompt}</span>
           </button>
         ))}
       </div>
@@ -304,12 +304,14 @@ export default function Assistant() {
 
 function ChatPage({ userId }) {
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const chat = useChats(userId);
   const { messages, streaming, send } = chat;
   const [input, setInput] = useState('');
   const [editing, setEditing] = useState(null); // id of the sent message being rewritten
   const [historyOpen, setHistoryOpen] = useState(false);
   const [atBottom, setAtBottom] = useState(true);
+  const screenRef = useRef(null);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
   const handedOver = useRef(false);
@@ -319,11 +321,31 @@ function ChatPage({ userId }) {
   });
   const talking = voice.status !== 'idle';
 
+  // Full screen is part of the address (?full), so the phone's Back button leaves it and App hides the menus.
+  const full = params.has('full');
+  const handheld = useMediaQuery(`${PHONE}, (pointer: coarse)`);
+  const openFull = useCallback(() => setParams({ full: '' }), [setParams]);
+  const closeFull = useCallback(() => {
+    if (window.history.state?.idx > 0) navigate(-1);
+    else setParams({}, { replace: true });
+  }, [navigate, setParams]);
+  useFitScreen(screenRef, full);
+  useEffect(() => {
+    if (!full) inputRef.current?.blur(); // closes the phone keyboard, which would leave little room for the smaller chat
+    else if (!handheld) inputRef.current?.focus();
+  }, [full, handheld]);
+  useEffect(() => {
+    if (!full || historyOpen || talking) return undefined;
+    const onKey = (e) => e.key === 'Escape' && closeFull();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [full, historyOpen, talking, closeFull]);
+
   const resize = () => {
     const el = inputRef.current;
     if (el) { el.style.height = 'auto'; el.style.height = `${Math.min(el.scrollHeight, 180)}px`; }
   };
-  useLayoutEffect(resize, [input, talking]);
+  useLayoutEffect(resize, [input, talking, full]);
 
   // After speaking, the message box is ready to edit or send. Not on touch screens, where that opens the keyboard.
   const talked = useRef(false);
@@ -345,6 +367,20 @@ function ChatPage({ userId }) {
     const el = scrollRef.current;
     if (el && atBottom && messages.length) el.scrollTo({ top: el.scrollHeight, behavior: streaming ? 'auto' : 'smooth' });
   }, [messages, streaming, atBottom]);
+
+  // Stay at the latest message when the chat changes size (full screen, keyboard).
+  const following = atBottom && messages.length > 0;
+  useEffect(() => {
+    if (!following) return undefined;
+    const el = scrollRef.current;
+    let height = el.clientHeight;
+    const resized = new ResizeObserver(() => {
+      if (el.clientHeight !== height) el.scrollTop = el.scrollHeight;
+      height = el.clientHeight;
+    });
+    resized.observe(el);
+    return () => resized.disconnect();
+  }, [following]);
 
   // Questions handed over from the hero or command palette (?q=…) start a fresh chat.
   useEffect(() => {
@@ -374,9 +410,11 @@ function ChatPage({ userId }) {
   const lastAssistant = messages.findLastIndex((m) => m.role === 'assistant');
 
   return (
-    <Page className="max-w-[88rem] pb-4 lg:pb-8">
-      <div className="grid h-[calc(100dvh-11.5rem)] min-h-[30rem] grid-cols-1 gap-4 sm:h-[calc(100dvh-13.5rem)] lg:h-[calc(100dvh-9rem)] lg:grid-cols-[290px_minmax(0,1fr)]">
-        <aside className="card hidden min-h-0 flex-col rounded-[28px] p-3 lg:flex">
+    <Page className="max-w-[88rem] pb-4 max-sm:px-2 lg:pb-8">
+      <div ref={screenRef} data-roomy={full || undefined} className={cx('grid grid-cols-1', full
+        ? 'fixed inset-0 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:p-4'
+        : 'h-[calc(100dvh-10.25rem-env(safe-area-inset-bottom))] min-h-[24rem] gap-4 sm:h-[calc(100dvh-13.5rem)] lg:h-[calc(100dvh-9rem)] lg:grid-cols-[290px_minmax(0,1fr)]')}>
+        <aside className={cx('card hidden min-h-0 flex-col rounded-[28px] p-3', !full && 'lg:flex')}>
           <Button onClick={startNew} className="w-full"><MessageSquarePlus className="size-4" /> New chat</Button>
           <p className="mt-5 px-3 text-[11px] font-bold uppercase tracking-[.22em] text-muted">Recent</p>
           <div className="mt-1.5 min-h-0 flex-1 overflow-y-auto">
@@ -392,7 +430,7 @@ function ChatPage({ userId }) {
         <section className="card relative flex min-h-0 flex-col overflow-hidden rounded-[28px]">
           <header className="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-5">
             <div className="flex items-center gap-2.5">
-              <Button variant="ghost" size="icon" className="size-9 lg:hidden" onClick={() => setHistoryOpen(true)} aria-label="Chat history"><History className="size-4" /></Button>
+              <Button variant="ghost" size="icon" className={cx('size-9', !full && 'lg:hidden')} onClick={() => setHistoryOpen(true)} aria-label="Chat history"><History className="size-4" /></Button>
               <span className="grid size-9 place-items-center rounded-full bg-peach"><AIGlyph className="size-6" thinking={Boolean(streaming)} /></span>
               <div>
                 <p className="text-sm font-bold">thedly AI</p>
@@ -402,7 +440,12 @@ function ChatPage({ userId }) {
                 </p>
               </div>
             </div>
-            {messages.length > 0 && <Button variant="outline" size="sm" onClick={startNew}><MessageSquarePlus className="size-3.5" /> New chat</Button>}
+            <div className="flex items-center gap-1.5">
+              {messages.length > 0 && <Button variant="outline" size="sm" onClick={startNew}><MessageSquarePlus className="size-3.5" /> New chat</Button>}
+              <IconAction label={full ? 'Exit full screen' : 'Full screen'} onClick={full ? closeFull : openFull}>
+                {full ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
+              </IconAction>
+            </div>
           </header>
 
           <div ref={scrollRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-8 sm:py-6 sm:short:py-4">
@@ -423,7 +466,7 @@ function ChatPage({ userId }) {
               {!atBottom && messages.length > 0 && (
                 <motion.button initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
                   onClick={() => setAtBottom(true)} aria-label="Jump to latest"
-                  className="absolute -top-12 left-1/2 grid size-9 -translate-x-1/2 cursor-pointer place-items-center rounded-full bg-paper shadow-lift">
+                  className="absolute -top-12 left-1/2 grid size-9 -translate-x-1/2 cursor-pointer place-items-center rounded-full border border-line-strong bg-paper shadow-lift">
                   <ArrowDown className="size-4" />
                 </motion.button>
               )}
@@ -442,12 +485,13 @@ function ChatPage({ userId }) {
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value.slice(0, MAX_INPUT))}
+                  onFocus={() => { if (handheld && !full) openFull(); }}
                   onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) submit(e); }}
                   rows={1}
                   enterKeyHint="send"
                   aria-label="Message thedly AI"
                   placeholder="Ask about any product…"
-                  className="max-h-44 flex-1 resize-none bg-transparent py-2.5 text-[15px] placeholder:text-muted"
+                  className="no-scrollbar max-h-44 min-w-0 flex-1 resize-none bg-transparent py-2.5 text-[15px] placeholder:text-muted"
                 />
                 {!talking && voiceSupported && (
                   <Button variant="ghost" size="icon" className="text-muted hover:text-ink" onClick={voice.start} aria-label="Ask by voice" title="Ask by voice"><Mic className="size-[18px]" /></Button>

@@ -19,8 +19,9 @@ const Account = lazy(() => import('./pages/Account'));
 const Login = lazy(() => import('./pages/Login'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 
-/** Full-screen routes render without the navbar, dock and footer. */
-const IMMERSIVE = ['/login', '/reset-password'];
+/** Full-screen views render without the navbar, dock and footer. */
+const isImmersive = ({ pathname, search }) => ['/login', '/reset-password'].includes(pathname)
+  || (pathname === '/assistant' && new URLSearchParams(search).has('full'));
 
 function RequireAuth({ children }) {
   const { user } = useApp();
@@ -43,7 +44,7 @@ function NotFound() {
 
 export default function App() {
   const location = useLocation();
-  const immersive = IMMERSIVE.includes(location.pathname);
+  const immersive = isImmersive(location);
   useScrollMemory();
 
   return (

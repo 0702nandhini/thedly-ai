@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
-    groq_speech_model: str = "whisper-large-v3-turbo"
+    groq_speech_models: tuple[str, ...] = ("whisper-large-v3", "whisper-large-v3-turbo")  # the first is far better at Tamil
 
     jwt_secret_key: str
     jwt_expire_days: int = 7

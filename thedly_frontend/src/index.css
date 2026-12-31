@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
-@custom-variant short (@media (max-height: 800px)); /* laptops with little vertical room */
+/* Little vertical room: most laptops, or only the smallest ones inside a `data-roomy` (full-screen) view */
+@custom-variant short {
+  @media (max-height: 800px) { &:not([data-roomy] *) { @slot; } }
+  @media (max-height: 700px) { &:is([data-roomy] *) { @slot; } }
+}
 
 /* ───────────────────────── Design tokens ─────────────────────────
    "Poster" palette: warm peach canvas · white paper cards · navy ink

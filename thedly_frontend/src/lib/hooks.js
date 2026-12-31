@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { api } from './api';
 
@@ -78,6 +78,27 @@ export function useScrollLock(active) {
     Object.assign(style, { overflow: 'hidden', scrollbarGutter: 'stable' });
     return () => { Object.assign(style, { overflow: '', scrollbarGutter: '' }); };
   }, [active]);
+}
+
+/** Fits `ref` (position: fixed) to the visible part of the screen while `active`, so the phone keyboard never covers it. */
+export function useFitScreen(ref, active) {
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const view = window.visualViewport;
+    if (!active || !view) return undefined;
+    const fit = () => {
+      if (view.scale > 1.01) return; // zoomed in by the reader, not made smaller by the keyboard
+      Object.assign(el.style, { top: `${view.offsetTop}px`, height: `${view.height}px` });
+    };
+    fit();
+    view.addEventListener('resize', fit);
+    view.addEventListener('scroll', fit);
+    return () => {
+      view.removeEventListener('resize', fit);
+      view.removeEventListener('scroll', fit);
+      Object.assign(el.style, { top: '', height: '' });
+    };
+  }, [ref, active]);
 }
 
 /**

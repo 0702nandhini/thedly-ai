@@ -51,10 +51,11 @@ async def semantic_scores(vector: list[float], limit: int = 20, category: str | 
     return _cosine_ranked(vector, docs, limit)
 
 
-def brief(doc: dict) -> str:
-    """Compact one-line product description used as AI context."""
+def brief(doc: dict, with_id: bool = True) -> str:
+    """Compact one-line product description used as AI context. The id is for answers that must refer to products by it."""
     specs = "; ".join(f"{s['label']}: {s['value']}" for s in doc.get("specs", []))
     stores = ", ".join(f"{PLATFORM_NAMES[l['platform']]} ₹{l['price']:,}" for l in doc["listings"])
-    variant = f" ({doc['variant']})" if doc.get("variant") else ""
-    return (f"[{doc['_id']}] {doc['name']}{variant} | {doc['category']} | prices: {stores} | "
+    variant = f" | {doc['variant']}" if doc.get("variant") else ""
+    label = f"[{doc['_id']}] " if with_id else ""
+    return (f"{label}{doc['name']}{variant} | {doc['category']} | prices: {stores} | "
             f"rating {doc['rating']}★ ({doc['rating_count']:,} ratings) | {specs}")

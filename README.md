@@ -8,7 +8,7 @@
   <a href="https://thedly-api.fastapicloud.dev/docs"><img src="docs/images/button-api.webp" alt="API docs" height="44"></a>
 </p>
 
-**thedly** compares phones, laptops, audio and smartwatches across Amazon, Flipkart and Myntra, and tells you which one to buy. You ask the way you would ask a friend, by typing or by voice, in English, Tamil or another language.
+**thedly** compares phones, laptops, audio and smartwatches across Amazon, Flipkart and Myntra, and tells you which one to buy. You ask the way you would ask a friend, by typing or by voice, in English, Tamil, Tanglish (Tamil in English letters) or another language.
 
 It is a full-stack **RAG application** (retrieval-augmented generation): the AI looks up real products first, then answers from what it found. The name comes from **தேடல்** (*thedal*), Tamil for "search".
 
@@ -27,7 +27,7 @@ That question from the recording, itemised:
 
 The three decisions that make this work:
 
-1. **The database checks the budget, not the AI.** Embeddings understand "earbuds for flights" but are poor at "under ₹5,000". So the price is read from the question ("50k" and "1.5 lakh" work too) and applied as a real database filter.
+1. **The database checks the budget, not the AI.** Embeddings understand "earbuds for flights" but are poor at "under ₹5,000". So the price is read from the question ("50k", "1.5 lakh", "30000 kulla" and "50 ஆயிரத்துக்குள்" work too) and applied as a real database filter.
 2. **Search finds candidates, the LLM reasons.** By similarity alone, the three winners ranked 6th, 9th and 13th. The LLM moved them up because a long flight needs noise cancellation and battery life.
 3. **Names become product cards.** The answer is matched back to the catalog, so each card shows the stored price, not one the AI typed.
 
@@ -54,7 +54,7 @@ Exact names are still matched directly, which is faster and uses no AI quota.
 | **AI verdict** | Weighs up to three products and names one winner | Gemini 3.5 Flash-Lite |
 | **Product insights** | Writes pros, cons and buying advice once, then stores them | Gemini 3.5 Flash-Lite |
 | **For you** | Averages the embeddings of saved items and recent searches into one "taste" vector | Gemini Embedding |
-| **Voice** | Turns speech into text, with hints for brand names and rupee amounts | Whisper Large v3 Turbo on Groq |
+| **Voice** | Turns English and Tamil speech into text, with hints for brand names and rupee amounts | Whisper Large v3 on Groq |
 | **Backup** | Takes over chat, finder, verdicts and insights when Gemini fails | GPT-OSS 120B on Groq |
 
 <table>
@@ -75,7 +75,7 @@ LLMs time out, hit limits and return broken output. Each case has a planned answ
 | Problem | What thedly does |
 |---|---|
 | Gemini fails or stalls before the first word | Groq answers the same question |
-| A model stops halfway through | Shows a clear error. Two models are never stitched into one answer |
+| A model stops or is cut off halfway | The unfinished text is removed and Groq starts a fresh answer. Two models are never stitched together |
 | The output has the wrong shape | A Pydantic schema rejects it and the next model is asked |
 | The finder picks a product that doesn't exist | The pick is dropped before the user sees it |
 | Embeddings are unavailable | Chat falls back to top-rated products, search to name matching |
