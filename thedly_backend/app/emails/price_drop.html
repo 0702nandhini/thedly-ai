@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set best = product.lowest %}
+{% set link = site ~ "/product/" ~ product.id %}
+{% block subject %}{{ product.name }} is now {{ best.price|inr }}{% endblock %}
+{% block preview %}It reached your {{ target|inr }} target on {{ stores[best.platform] }}.{% endblock %}
+{% block greeting %}Good news, {{ name }}!{% endblock %}
+{% block content %}
+{% call ui.text() %}A product you’re watching has reached your target price.{% endcall %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {% call ui.row(ui.picture(product, 104)) %}
+  <a href="{{ link }}" style="display:block;color:#1e2334;font:800 19px/1.3 {{ ui.display }}">{{ product.name }}</a>
+  {{ product.variant or product.brand }}
+  {% endcall %}
+</table>
+{{ ui.stats([("Your target", target|inr), ("Best price", best.price|inr), ("Store", stores[best.platform])]) }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {% for item in product.listings|sort(attribute="price") %}
+  {% call ui.row(ui.price(item.price), ui.title("View ›", item.url)) %}on {{ stores[item.platform] }}{% endcall %}
+  {% endfor %}
+</table>
+{{ ui.button("See the full comparison", link) }}
+{% call ui.note() %}Prices were checked on {{ product.price_date|day }} and can change at any time. Please confirm the price in the store before you buy.{% endcall %}
+{% endblock %}
+{% block reason %}Sent to {{ email }} because you set a price alert. <a href="{{ site }}/account?tab=alerts" style="color:#ef6b4f;font-weight:700">Manage alerts</a>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set title, detail = {
+  "password_changed": ("Your password was changed", "Your thedly password has just been changed, and your other devices were signed out."),
+  "password_set": ("A password was added to your account", "You can now sign in to thedly with your email and password as well as Google."),
+  "password_removed": ("Your account now uses Google sign-in", "You signed in with Google for the first time. The password on the account was set before your email was confirmed, so we removed it to be safe. You can add a new one in Profile → Security."),
+  "signed_out": ("You signed out of your other devices", "Every other device has been signed out of your thedly account. Only the one you used is still signed in."),
+  "locked": ("Sign-in to your account was paused", "Someone entered the wrong password 5 times, so we paused password sign-in for 15 minutes to protect your account."),
+}[event] %}
+{% block subject %}{{ title }}{% endblock %}
+{% block preview %}{{ detail }}{% endblock %}
+{% block content %}
+{% call ui.text() %}{{ detail }}{% endcall %}
+{% call ui.note() %}
+<strong style="color:#1e2334">Account</strong>&nbsp; {{ email }}<br>
+<strong style="color:#1e2334">When</strong>&nbsp; {{ now|day }}, {{ now.strftime("%I:%M %p") }} IST
+{% endcall %}
+<p style="margin:24px 0 0;color:#4b5063"><strong style="color:#1e2334">Was this you?</strong> Then there’s nothing to do. If not, reset your password now to lock everyone else out.</p>
+{{ ui.button("Reset my password", site ~ "/login?forgot=1") }}
+{% endblock %}

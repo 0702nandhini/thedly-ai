@@ -1,0 +1,58 @@
+{# Building blocks shared by the emails. #}
+{% set display = "'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif"|safe %}
+{% set sans = "'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif"|safe %}
+
+{% macro text() %}
+<p style="margin:0 0 16px;color:#4b5063">{{ caller() }}</p>
+{% endmacro %}
+
+{% macro button(label, url) %}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0">
+  <tr><td style="border-radius:999px;background:#ef6b4f">
+    <a href="{{ url }}" style="display:inline-block;padding:15px 32px;border-radius:999px;color:#ffffff;font:700 15px/1 {{ sans }}">{{ label }} &rarr;</a>
+  </td></tr>
+</table>
+{% endmacro %}
+
+{# Soft panel for a side note. #}
+{% macro note() %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 0">
+  <tr><td style="padding:16px 20px;border-radius:18px;background:#fff8f3;border:1px solid #f1e0d5;color:#6c7184;font:400 13px/1.6 {{ sans }}">{{ caller() }}</td></tr>
+</table>
+{% endmacro %}
+
+{# Row of pastel tiles. items: [(label, value)] #}
+{% macro stats(items) %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;table-layout:fixed">
+  <tr>
+    {% for label, value in items %}
+    <td align="center" style="padding:16px 6px;background:{{ ['#fde0d2', '#fbe9bd', '#d9f2ee'][loop.index0] }};border-radius:18px">
+      <span style="display:block;color:#6c7184;font:700 10px/1.4 {{ sans }};letter-spacing:.1em;text-transform:uppercase">{{ label }}</span>
+      <span class="stat" style="display:block;margin-top:4px;color:#1e2334;font:800 20px/1.2 {{ display }}">{{ value }}</span>
+    </td>
+    {% if not loop.last %}<td width="10"></td>{% endif %}
+    {% endfor %}
+  </tr>
+</table>
+{% endmacro %}
+
+{# Table row: a picture or number on the left, content in the middle, an optional value on the right. #}
+{% macro row(left, right="") %}
+<tr>
+  <td width="72" valign="middle" style="padding:14px 14px 14px 0;border-bottom:1px solid #f1e0d5">{{ left }}</td>
+  <td valign="middle" style="padding:14px 0;border-bottom:1px solid #f1e0d5;color:#6c7184;font:400 13px/1.5 {{ sans }}">{{ caller() }}</td>
+  {% if right %}<td align="right" valign="middle" style="padding:14px 0 14px 12px;border-bottom:1px solid #f1e0d5;white-space:nowrap">{{ right }}</td>{% endif %}
+</tr>
+{% endmacro %}
+
+{% macro title(label, url) %}
+<a href="{{ url }}" style="display:block;color:#1e2334;font:700 15px/1.35 {{ sans }}">{{ label }}</a>
+{% endmacro %}
+
+{% macro picture(product, size) %}
+<img src="{{ product.image|photo(size * 2) }}" width="{{ size }}" height="{{ size }}" alt="" style="display:block;border:1px solid #f1e0d5;border-radius:16px">
+{% endmacro %}
+
+{% macro price(amount) %}
+<span style="color:#1e2334;font:800 17px/1.2 {{ display }}">{{ amount|inr }}</span>
+{% endmacro %}

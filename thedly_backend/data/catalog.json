@@ -1,0 +1,3362 @@
+[
+ {
+  "id": "apple-iphone-18-pro",
+  "name": "Apple iPhone 18 Pro",
+  "variant": "12 GB · 256 GB",
+  "brand": "Apple",
+  "category": "Smartphones",
+  "summary": "Apple iPhone 18 Pro is a 5G iOS 27 Smartphone powered by Apple A20 Pro with 12 GB RAM and 256 GB storage. It has a 6.3 inches OLED display with 120 Hz refresh rate. It features a 48 MP + 48 MP + 48 MP Triple rear camera and a 18 MP front camera. It packs a 4056 mAh Battery with Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.3 inches, 1206 x 2622, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Apple A20 Pro"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "48 MP + 48 MP + 48 MP Triple Rear & 18 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4056 mAh, Fast Charging"
+   }
+  ],
+  "rating": 4.7,
+  "rating_count": 922,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 159900,
+    "title": "iPhone 18 Pro (256 GB) - Black",
+    "url": "https://www.amazon.in/s?k=iPhone+18+Pro"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013932/thedly/products/apple-iphone-18-pro.webp"
+ },
+ {
+  "id": "apple-iphone-17",
+  "name": "Apple iPhone 17",
+  "variant": "8 GB · 256 GB",
+  "brand": "Apple",
+  "category": "Smartphones",
+  "summary": "Apple iPhone 17 is a 5G iOS 26 Smartphone powered by Apple A19 with 8 GB RAM and 256 GB storage. It has a 6.3 inches OLED display with 120 Hz refresh rate. It features a 48 MP + 48 MP Dual rear camera and a 18 MP front camera. It packs a 3692 mAh Battery with Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.3 inches, 1206 x 2622, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Apple A19"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "48 MP + 48 MP Dual Rear & 18 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "3692 mAh, Fast Charging"
+   }
+  ],
+  "rating": 4.6,
+  "rating_count": 54724,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 89100,
+    "title": "Apple iPhone 17 (Black, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Apple+iPhone+17"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013933/thedly/products/apple-iphone-17.webp"
+ },
+ {
+  "id": "apple-iphone-17e",
+  "name": "Apple iPhone 17e",
+  "variant": "8 GB · 256 GB",
+  "brand": "Apple",
+  "category": "Smartphones",
+  "summary": "Apple iPhone 17e is a 5G iOS 26.3 Smartphone powered by Apple A19 with 8 GB RAM and 256 GB storage. It has a 6.1 inches Super Retina XDR OLED display. It features a 48 MP rear camera and a 12 MP front camera. It packs a 4005 mAh Battery with Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.1 inches, 1170 x 2532"
+   },
+   {
+    "label": "Processor",
+    "value": "Apple A19"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "48 MP Rear & 12 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4005 mAh, Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 968,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 74990,
+    "title": "Apple iPhone 17e 256 GB: 15.40 cm (6.1″) Super Retina XDR Display, A19 Chip, All-Day Battery Life, 48MP Fusion Camera, 256GB Starting Storage; White",
+    "url": "https://www.amazon.in/s?k=Apple+iPhone+17e+256+GB"
+   },
+   {
+    "platform": "flipkart",
+    "price": 79900,
+    "title": "Apple iPhone 17e (Black, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Apple+iPhone+17e"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013932/thedly/products/apple-iphone-17e.webp"
+ },
+ {
+  "id": "samsung-galaxy-s26-ultra-5g",
+  "name": "Samsung Galaxy S26 Ultra 5G",
+  "variant": "12 GB · 256 GB",
+  "brand": "Samsung",
+  "category": "Smartphones",
+  "summary": "Samsung Galaxy S26 Ultra 5G is a 5G Android 16 Smartphone powered by Qualcomm 8 Elite Gen 5 for Galaxy with 12 GB RAM and 256 GB storage. It has a 6.9 inches LTPO AMOLED display with 120 Hz refresh rate. It features a 200 MP Quad rear camera and a 12 MP front camera. It packs a 5000 mAh Battery with 60W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.9 inches, 1440 x 3120, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 8 Elite Gen 5 for Galaxy"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "200 MP Quad Rear & 12 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "5000 mAh, 60W Fast Charging"
+   }
+  ],
+  "rating": 4.6,
+  "rating_count": 2121,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 126999,
+    "title": "Samsung Galaxy S26 Ultra 5G (Cobalt Violet, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+S26+Ultra+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013932/thedly/products/samsung-galaxy-s26-ultra-5g.webp"
+ },
+ {
+  "id": "samsung-galaxy-s26-5g",
+  "name": "Samsung Galaxy S26 5G",
+  "variant": "12 GB · 256 GB",
+  "brand": "Samsung",
+  "category": "Smartphones",
+  "summary": "Samsung Galaxy S26 5G is a 5G Android 16 Smartphone powered by Samsung 2600 with 12 GB RAM and 256 GB storage. It has a 6.3 inches Dynamic AMOLED 2X display with 120 Hz refresh rate. It features a 50 MP + 12 MP + 10 MP Triple rear camera and a 12 MP front camera. It packs a 4300 mAh Battery with 25W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.3 inches, 1080 x 2340, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Exynos 2600"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 12 MP + 10 MP Triple Rear & 12 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4300 mAh, 25W Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 1311,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 87999,
+    "title": "Samsung Galaxy S26 5G - IWIT (Cobalt Violet, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+S26+5G+-+IWIT"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013932/thedly/products/samsung-galaxy-s26-5g.webp"
+ },
+ {
+  "id": "samsung-galaxy-s26-fe",
+  "name": "Samsung Galaxy S26 FE",
+  "variant": "8 GB · 256 GB",
+  "brand": "Samsung",
+  "category": "Smartphones",
+  "summary": "Samsung Galaxy S26 FE is a 5G Android 17 Smartphone powered by Samsung 2500 with 8 GB RAM and 256 GB storage. It has a 6.7 inches Dynamic LTPO AMOLED 2X display with 120 Hz refresh rate. It features a 50 MP + 12 MP + 8 MP Triple rear camera and a 12 MP front camera. It packs a 4900 mAh Battery with 45W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.7 inches, 1080 x 2340, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Exynos 2500"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 12 MP + 8 MP Triple Rear & 12 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4900 mAh, 45W Fast Charging"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 115,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 70980,
+    "title": "Samsung Galaxy S26 FE 5G Smartphone with Galaxy AI (Graphite, 8GB RAM, 256GB Storage)",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+S26+FE+5G+Smartphone+with+Galaxy+AI"
+   },
+   {
+    "platform": "flipkart",
+    "price": 79999,
+    "title": "Samsung Galaxy S26 FE 5G (Graphite, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+S26+FE+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013932/thedly/products/samsung-galaxy-s26-fe.webp"
+ },
+ {
+  "id": "samsung-galaxy-s25-ultra",
+  "name": "Samsung Galaxy S25 Ultra",
+  "variant": "12 GB · 256 GB",
+  "brand": "Samsung",
+  "category": "Smartphones",
+  "summary": "Samsung Galaxy S25 Ultra is a 5G Android 15 Smartphone powered by Qualcomm 8 Elite for Galaxy with 12 GB RAM and 256 GB storage. It has a 6.9 inches LTPO AMOLED display with 120 Hz refresh rate. It features a 200 MP Quad rear camera and a 12 MP front camera. It packs a 5000 mAh Battery with 45W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.9 inches, 1440 x 3120, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 8 Elite for Galaxy"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "200 MP Quad Rear & 12 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "5000 mAh, 45W Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 13127,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 88659,
+    "title": "Samsung Galaxy S25 Ultra 5G (Titanium Silverblue, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+S25+Ultra+5G"
+   },
+   {
+    "platform": "amazon",
+    "price": 104999,
+    "title": "Samsung Galaxy S25 Ultra 5G AI Smartphone (Titanium Gray, 12GB RAM, 256GB Storage), 200MP Camera, 5000mAh Ultra Long Battery, QHD+ Dynamic AMOLED 2X, Galaxy AI, Knox Security, S Pen Included",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+S25+Ultra+5G+AI+Smartphone"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013933/thedly/products/samsung-galaxy-s25-ultra.webp"
+ },
+ {
+  "id": "samsung-galaxy-z-fold-7",
+  "name": "Samsung Galaxy Z Fold 7",
+  "variant": "12 GB · 256 GB",
+  "brand": "Samsung",
+  "category": "Smartphones",
+  "summary": "Samsung Galaxy Z Fold 7 is a 5G Android 16 Foldable Smartphone powered by Qualcomm 8 Elite for Galaxy with 12 GB RAM and 256 GB storage. It has a 8 inches LTPO AMOLED display with 120 Hz refresh rate. It features a 200 MP + 12 MP + 10 MP Triple rear camera and a 10 MP front camera.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "8 inches, 1968 x 2184, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 8 Elite for Galaxy"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "200 MP + 12 MP + 10 MP Triple Rear & 10 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4400 mAh, 25W Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 679,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 128999,
+    "title": "Samsung Galaxy Z Fold7 5G Mobile with Galaxy AI (Blue Shadow, 12GB RAM, 256GB Storage), Ultra Sleek Design with 200MP Camera, Ultra-Smooth Gaming with Powerful Snapdragon 8 Elite, Google Gemini",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+Z+Fold7+5G+Mobile+with+Galaxy+AI"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013933/thedly/products/samsung-galaxy-z-fold-7.webp"
+ },
+ {
+  "id": "samsung-galaxy-s25-fe",
+  "name": "Samsung Galaxy S25 FE",
+  "variant": "8 GB · 128 GB",
+  "brand": "Samsung",
+  "category": "Smartphones",
+  "summary": "Samsung Galaxy S25 FE is a 5G Android 16 Smartphone powered by Samsung 2400 with 8 GB RAM and 128 GB storage. It has a 6.7 inches AMOLED display with 120 Hz refresh rate. It features a 50 MP + 12 MP + 8 MP Triple rear camera and a 12 MP front camera. It packs a 4900 mAh Battery with 45W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.7 inches, 1080 x 2340, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Exynos 2400"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "128 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 12 MP + 8 MP Triple Rear & 12 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4900 mAh, 45W Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 22476,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 47900,
+    "title": "Samsung Galaxy S25 FE 5G Smartphone with Galaxy AI (Navy, 8GB RAM, 128GB Storage), 12MP Front Camera, ProVisual Engine, Long Battery Life",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+S25+FE+5G+Smartphone+with+Galaxy+AI"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013934/thedly/products/samsung-galaxy-s25-fe.webp"
+ },
+ {
+  "id": "samsung-galaxy-a56-5g",
+  "name": "Samsung Galaxy A56 5G",
+  "variant": "8 GB · 128 GB",
+  "brand": "Samsung",
+  "category": "Smartphones",
+  "summary": "Samsung Galaxy A56 5G is a 5G Android 15 Smartphone powered by Samsung 1580 with 8 GB RAM and 128 GB storage. It has a 6.7 inches Super AMOLED display with 120 Hz refresh rate. It features a 50 MP + 12 MP + 5 MP Triple rear camera and a 12 MP front camera. It packs a 5000 mAh Battery with 45W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.7 inches, 1080 x 2340, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Exynos 1580"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "128 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 12 MP + 5 MP Triple Rear & 12 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "5000 mAh, 45W Fast Charging"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 4853,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 33590,
+    "title": "Samsung Galaxy A56 5G (Awesome Violet Glow, 8GB, 128GB)_with Other Offers",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+A56+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013934/thedly/products/samsung-galaxy-a56-5g.webp"
+ },
+ {
+  "id": "google-pixel-11-pro",
+  "name": "Google Pixel 11 Pro",
+  "variant": "12 GB · 256 GB",
+  "brand": "Google",
+  "category": "Smartphones",
+  "summary": "Google Pixel 11 Pro is a 5G Android 17 Smartphone powered by Google G6 with 12 GB RAM and 256 GB storage. It has a 6.3 inches LTPO OLED display with 120 Hz refresh rate. It features a 50 MP + 48 MP + 48 MP Triple rear camera and a 42 MP front camera. It packs a 4850 mAh Battery with Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.3 inches, 1280 x 2856, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Tensor G6"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 48 MP + 48 MP Triple Rear & 42 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4850 mAh, Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 363,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 106500,
+    "title": "Google Pixel 11 Pro Smartphone, 6.3-inch Display, Tensor Processor G6 (Fog, 256, GB, 12, GB)",
+    "url": "https://www.amazon.in/s?k=Google+Pixel+11+Pro+Smartphone"
+   },
+   {
+    "platform": "flipkart",
+    "price": 119999,
+    "title": "Google Pixel 11 Pro (Canyon, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Google+Pixel+11+Pro"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013934/thedly/products/google-pixel-11-pro.webp"
+ },
+ {
+  "id": "google-pixel-11",
+  "name": "Google Pixel 11",
+  "variant": "12 GB · 256 GB",
+  "brand": "Google",
+  "category": "Smartphones",
+  "summary": "Google Pixel 11 is a 5G Android 17 Smartphone powered by Google G6 with 12 GB RAM and 256 GB storage. It has a 6.3 inches OLED display with 120 Hz refresh rate. It features a 48 MP + 13 MP + 10.8 MP Triple rear camera and a 10.5 MP front camera. It packs a 4985 mAh Battery with 30W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.3 inches, 1080 x 2424, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Tensor G6"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "48 MP + 13 MP + 10.8 MP Triple Rear & 10.5 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "4985 mAh, 30W Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 5140,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 75800,
+    "title": "Google Pixel 11 5G (Hibiscus) | 12GB RAM, 256GB Storage",
+    "url": "https://www.amazon.in/s?k=Google+Pixel+11+5G"
+   },
+   {
+    "platform": "flipkart",
+    "price": 89999,
+    "title": "Google Pixel 11 (Frost, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Google+Pixel+11"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013934/thedly/products/google-pixel-11.webp"
+ },
+ {
+  "id": "google-pixel-10a",
+  "name": "Google Pixel 10a",
+  "variant": "8 GB · 256 GB",
+  "brand": "Google",
+  "category": "Smartphones",
+  "summary": "Google Pixel 10A is a 5G Android 16 Smartphone powered by Google G4 with 8 GB RAM and 256 GB storage. It has a 6.3 inches pOLED display with 120 Hz refresh rate. It features a 48 MP + 13 MP Dual rear camera and a 13 MP front camera. It packs a 5100 mAh Battery with 30W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.3 inches, 1080 x 2424, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Tensor G4"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "48 MP + 13 MP Dual Rear & 13 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "5100 mAh, 30W Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 13503,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 53446,
+    "title": "Google Pixel 10a 5G (Obsidian, 8GB RAM, 256GB Storage)",
+    "url": "https://www.amazon.in/s?k=Google+Pixel+10a+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013935/thedly/products/google-pixel-10a.webp"
+ },
+ {
+  "id": "oneplus-15",
+  "name": "OnePlus 15",
+  "variant": "12 GB · 256 GB",
+  "brand": "OnePlus",
+  "category": "Smartphones",
+  "summary": "OnePlus 15 is a 5G Android 16 Smartphone powered by Qualcomm 8 Elite Gen 5 with 12 GB RAM and 256 GB storage. It has a 6.78 inches LTPO AMOLED display with 165 Hz refresh rate. It features a 50 MP + 50 MP + 50 MP Triple rear camera and a 32 MP front camera. It packs a 7300 mAh Battery with 120W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.78 inches, 1272 x 2772, 165 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 8 Elite Gen 5"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 50 MP + 50 MP Triple Rear & 32 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "7300 mAh, 120W Fast Charging"
+   }
+  ],
+  "rating": 4.7,
+  "rating_count": 1285,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 85999,
+    "title": "OnePlus 15 | 12GB+256GB | Infinite Black | India's First Snapdragon® 8 Elite Gen 5 | 7300mAh Battery | Personalised AI | Game-Changing 165Hz Display | Triple 50MP Camera with 4K 120fps Dolby Vision",
+    "url": "https://www.amazon.in/s?k=OnePlus+15"
+   },
+   {
+    "platform": "flipkart",
+    "price": 99999,
+    "title": "OnePlus 15 5G (Infinite Black, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=OnePlus+15+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013935/thedly/products/oneplus-15.webp"
+ },
+ {
+  "id": "oneplus-nord-6",
+  "name": "OnePlus Nord 6",
+  "variant": "8 GB · 256 GB",
+  "brand": "OnePlus",
+  "category": "Smartphones",
+  "summary": "OnePlus Nord 6 is a 5G Android 16 Smartphone powered by Qualcomm 8s Gen4 with 8 GB RAM and 256 GB storage. It has a 6.78 inches AMOLED display with 165 Hz refresh rate. It features a 50 MP + 8 MP Dual rear camera and a 32 MP front camera. It packs a 9000 mAh Battery with 80W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.78 inches, 1272 x 2772, 165 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 8s Gen4"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 8 MP Dual Rear & 32 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "9000 mAh, 80W Fast Charging"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 7400,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 46999,
+    "title": "OnePlus Nord 6 | 8GB+256GB | Pitch Black | Snapdragon 8s Gen 4 | Segment's First Stable 165FPS Gaming | Segment's Largest 9000mAh Battery | Most Complete IP Rating | Personalized AI",
+    "url": "https://www.amazon.in/s?k=OnePlus+Nord+6"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013935/thedly/products/oneplus-nord-6.webp"
+ },
+ {
+  "id": "nothing-phone-3-5g",
+  "name": "Nothing Phone 3 5G",
+  "variant": "12 GB · 256 GB",
+  "brand": "Nothing",
+  "category": "Smartphones",
+  "summary": "Nothing Phone 3 5G is a 5G Android 15 Smartphone powered by qualcomm 8s Gen4 with 12 GB RAM and 256 GB storage. It has a 6.67 inches display with 120 Hz refresh rate. It features a 50 MP + 50 MP + 50 MP Triple rear camera and a 50 MP front camera. It packs a 5500 mAh Battery with 65W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.67 inches, 1260 x 2800, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 8s Gen4"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 50 MP + 50 MP Triple Rear & 50 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "5500 mAh, 65W Fast Charging"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 4485,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 81990,
+    "title": "Nothing Phone (3), White (12GB, 256GB) | Snapdragon 8s Gen 4 | 50MP + 50MP + 50MP Rear Camera | 1.5K+ 120Hz AMOLED Flexible LTPS Display",
+    "url": "https://www.amazon.in/s?k=Nothing+Phone"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013935/thedly/products/nothing-phone-3-5g.webp"
+ },
+ {
+  "id": "iqoo-15",
+  "name": "iQOO 15",
+  "variant": "12 GB · 256 GB",
+  "brand": "iQOO",
+  "category": "Smartphones",
+  "summary": "iQOO 15 is a 5G Android 16 Smartphone powered by Qualcomm 8 Elite Gen 5 with 12 GB RAM and 256 GB storage. It has a 6.85 inches display with 144 Hz refresh rate. It features a 50 MP + 50 MP + 50 MP Triple rear camera and a 32 MP front camera. It packs a 7000 mAh Battery with 100W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.85 inches, 1440 x 3168, 144 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 8 Elite Gen 5"
+   },
+   {
+    "label": "RAM",
+    "value": "12 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 50 MP + 50 MP Triple Rear & 32 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "7000 mAh, 100W Fast Charging"
+   }
+  ],
+  "rating": 4.6,
+  "rating_count": 1983,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 85999,
+    "title": "iQOO 15 (Apex 2026, 12GB RAM, 256GB Storage) |Fastest Snapdragon 8 Elite Gen 5 Processor* | Samsung 2K M14 Lead OLED Display | Origin OS 6 with Personalized AI Features",
+    "url": "https://www.amazon.in/s?k=iQOO+15"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013935/thedly/products/iqoo-15.webp"
+ },
+ {
+  "id": "motorola-edge-70-fusion",
+  "name": "Motorola Edge 70 Fusion",
+  "variant": "8 GB · 128 GB",
+  "brand": "Motorola",
+  "category": "Smartphones",
+  "summary": "Motorola Edge 70 Fusion is a 5G Android 16 Smartphone powered by Qualcomm 7s Gen4 with 8 GB RAM and 128 GB storage. It has a 6.8 inches Extreme AMOLED display with 144 Hz refresh rate. It features a 50 MP + 13 MP + Dedicated 3-in-1 light sensor Triple rear camera and a 32 MP front camera.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.8 inches, 1272 x 2772, 144 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 7s Gen4"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "128 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 13 MP Dual Rear & 32 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "7000 mAh, 68W Fast Charging"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 29714,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 31290,
+    "title": "Motorola Edge 70 Fusion (8GB RAM, 128GB Storage) | 6.78\" 1.5K 144Hz AMOLED Display | Snapdragon 7s Gen 4 | 50MP Sony LYTIA 710 OIS Camera | 7000mAh Battery | 68W TurboPower | (Pantone Orient Blue)",
+    "url": "https://www.amazon.in/s?k=Motorola+Edge+70+Fusion"
+   },
+   {
+    "platform": "flipkart",
+    "price": 37999,
+    "title": "MOTOROLA Edge 70 Fusion Snapdragon (Pantone SILHOUETTE, 128 GB)",
+    "url": "https://www.flipkart.com/search?q=MOTOROLA+Edge+70+Fusion+Snapdragon"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013935/thedly/products/motorola-edge-70-fusion.webp"
+ },
+ {
+  "id": "motorola-edge-70-pro",
+  "name": "Motorola Edge 70 Pro",
+  "variant": "8 GB · 256 GB",
+  "brand": "Motorola",
+  "category": "Smartphones",
+  "summary": "Motorola Edge 70 Pro is a 5G Android 16 Smartphone powered by Mediatek 8500 Extreme with 8 GB RAM and 256 GB storage. It has a 6.8 inches Extreme AMOLED display with 144 Hz refresh rate. It features a 50 MP + 50 MP Dual rear camera and a 50 MP front camera. It packs a 6500 mAh Battery with 90W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.8 inches, 1272 x 2772, 144 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Dimensity 8500 Extreme"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 50 MP Dual Rear & 50 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "6500 mAh, 90W Fast Charging"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 6271,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 39999,
+    "title": "Motorola Edge 70 Pro (Satin-Luxe Pantone Tea Green, 8GB RAM, 256GB Storage) | Dimensity 8500 Extreme Processor | 50MP Dual Camera | 50MP Selfie | 6.8” FHD+ Display | 6500mAh Battery | 5G Smartphone",
+    "url": "https://www.amazon.in/s?k=Motorola+Edge+70+Pro"
+   },
+   {
+    "platform": "flipkart",
+    "price": 44999,
+    "title": "MOTOROLA edge 70 pro (Satin-Luxe PANTONE Tea (Green), 256 GB)",
+    "url": "https://www.flipkart.com/search?q=MOTOROLA+edge+70+pro"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013936/thedly/products/motorola-edge-70-pro.webp"
+ },
+ {
+  "id": "motorola-moto-g37-power-5g",
+  "name": "Motorola Moto G37 Power 5G",
+  "variant": "4 GB · 128 GB",
+  "brand": "Motorola",
+  "category": "Smartphones",
+  "summary": "Motorola Moto G37 Power 5G is a 5G Android 16 Smartphone powered by Mediatek 6400 with 4 GB RAM and 128 GB storage. It has a 6.67 inches LCD display with 120 Hz refresh rate. It features a 50 MP rear camera and a 8 MP front camera. It packs a 7000 mAh Battery with 30W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.67 inches, 1604 x 720, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Dimensity 6400"
+   },
+   {
+    "label": "RAM",
+    "value": "4 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "128 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP Rear & 8 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "7000 mAh, 30W Fast Charging"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 21940,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 16720,
+    "title": "Motorola Moto g37 Power 5G (Pantone Nautical Blue, 128GB Storage, 4GB RAM) | 6.67-inch HD+ 120Hz Display | Dimensity 6400 | 50MP Camera | 7000mAh Battery | 30W Charging",
+    "url": "https://www.amazon.in/s?k=Motorola+Moto+g37+Power+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013936/thedly/products/motorola-moto-g37-power-5g.webp"
+ },
+ {
+  "id": "oppo-k13-5g",
+  "name": "OPPO K13 5G",
+  "variant": "8 GB · 256 GB",
+  "brand": "OPPO",
+  "category": "Smartphones",
+  "summary": "OPPO K13 (8GB RAM + 256GB) is a 5G Android 15 Smartphone powered by Qualcomm 6 Gen4 with 8 GB RAM and 256 GB storage. It has a 6.67 inches AMOLED display with 120 Hz refresh rate. It features a 50 MP + 2 MP Dual rear camera and a 16 MP front camera. It packs a 7000 mAh Battery with 80W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.67 inches, 1080 x 2400, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 6 Gen4"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 2 MP Dual Rear & 16 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "7000 mAh, 80W Fast Charging"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 77293,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 23999,
+    "title": "OPPO K13 5G with 7000mAh and 80W SUPERVOOC Charger In-The-Box (Icy Purple, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=OPPO+K13+5G+with+7000mAh+and+80W+SUPERVOOC+Charger+In-The-Box"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013936/thedly/products/oppo-k13-5g.webp"
+ },
+ {
+  "id": "vivo-v80-5g",
+  "name": "Vivo V80 5G",
+  "variant": "8 GB · 128 GB",
+  "brand": "Vivo",
+  "category": "Smartphones",
+  "summary": "Vivo V80 5G is a 5G Android 17 Smartphone powered by Qualcomm 7 Gen4 with 8 GB RAM and 128 GB storage. It has a 6.59 inches AMOLED display with 144 Hz refresh rate. It features a 50 MP + 50 MP + 8 MP Triple rear camera and a 50 MP front camera. It packs a 7200 mAh Battery with 90W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.59 inches, 1260 x 2750, 144 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Snapdragon 7 Gen4"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "128 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 50 MP + 8 MP Triple Rear & 50 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "7200 mAh, 90W Fast Charging"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 1359,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 62999,
+    "title": "vivo V80 5G (Sunrise Anthem, 8GB RAM, 128GB Storage) with No Cost EMI/Additional Exchange Offers",
+    "url": "https://www.amazon.in/s?k=vivo+V80+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013936/thedly/products/vivo-v80-5g.webp"
+ },
+ {
+  "id": "vivo-t5x-5g",
+  "name": "Vivo T5x 5G",
+  "variant": "6 GB · 128 GB",
+  "brand": "Vivo",
+  "category": "Smartphones",
+  "summary": "Vivo T5x 5G is a 5G Android 16 Smartphone powered by Mediatek 7400 Turbo with 6 GB RAM and 128 GB storage. It has a 6.76 inches LCD display with 120 Hz refresh rate. It features a 50 MP + 2 MP Dual rear camera and a 32 MP front camera. It packs a 7200 mAh Battery with 44W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.76 inches, 1080 x 2344, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Dimensity 7400 Turbo"
+   },
+   {
+    "label": "RAM",
+    "value": "6 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "128 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP + 2 MP Dual Rear & 32 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "7200 mAh, 44W Fast Charging"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 42476,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 26474,
+    "title": "vivo T5x 5G (Cosmic Green, 6GB RAM, 128GB Storage)",
+    "url": "https://www.amazon.in/s?k=vivo+T5x+5G"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013936/thedly/products/vivo-t5x-5g.webp"
+ },
+ {
+  "id": "infinix-note-50x-5g",
+  "name": "Infinix Note 50X 5G",
+  "variant": "6 GB · 128 GB",
+  "brand": "Infinix",
+  "category": "Smartphones",
+  "summary": "Infinix Note 50X 5G is a 5G Android 15 Smartphone powered by Mediatek 7300 Ultimate with 6 GB RAM and 128 GB storage. It has a 6.67 inches IPS LCD display with 120 Hz refresh rate. It features a 50 MP Dual rear camera and a 8 MP front camera. It packs a 5500 mAh Battery with 45W Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "6.67 inches, 720 x 1600, 120 Hz"
+   },
+   {
+    "label": "Processor",
+    "value": "Dimensity 7300 Ultimate"
+   },
+   {
+    "label": "RAM",
+    "value": "6 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "128 GB"
+   },
+   {
+    "label": "Camera",
+    "value": "50 MP Dual Rear & 8 MP Front"
+   },
+   {
+    "label": "Battery",
+    "value": "5500 mAh, 45W Fast Charging"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 16666,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 13499,
+    "title": "Infinix Note 50x 5G+ 45W Charger In the Box & AI (Enchanted Purple, 128 GB)",
+    "url": "https://www.flipkart.com/search?q=Infinix+Note+50x+5G%2B+45W+Charger+In+the+Box+%26"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013936/thedly/products/infinix-note-50x-5g.webp"
+ },
+ {
+  "id": "apple-macbook-air-2026",
+  "name": "Apple MacBook Air 2026",
+  "variant": "Apple M5 · 16GB · 512GB SSD · 8‑core GPU",
+  "brand": "Apple",
+  "category": "Laptops",
+  "summary": "Apple MacBook Air 2026 Laptop (Apple M5/ 16GB/ 512GB SSD/ MacOS/ 8‑core GPU) is a Mac Ultrabook powered by Apple M5 with 16 GB RAM and 512 GB SSD. It has a 13.6 inches Liquid Retina Display, LED-Backlit Display with IPS Technology display. It uses 8 Core Apple GPU. It has a 53.8 Wh with up to 18 hours of battery backup.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "Apple M5"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "8 Core Apple GPU"
+   },
+   {
+    "label": "Display",
+    "value": "13.6 inches, 2560 x 1664"
+   },
+   {
+    "label": "Weight",
+    "value": "1.23 kg"
+   }
+  ],
+  "rating": 4.7,
+  "rating_count": 3464,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 133990,
+    "title": "Apple 2026 MacBook Air 13″ Laptop with M5 chip: AI and Apple Intelligence, 34.46 cm (13.6″) Liquid Retina Display, 16GB Unified Memory, 512GB SSD Storage, 12MP Center Stage Camera, Touch ID; Midnight",
+    "url": "https://www.amazon.in/s?k=Apple+2026+MacBook+Air+13%E2%80%B3+Laptop+with+M5+chip"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013936/thedly/products/apple-macbook-air-2026.webp"
+ },
+ {
+  "id": "lenovo-loq-83je01kein",
+  "name": "Lenovo LOQ 83JE01KEIN",
+  "variant": "14th Gen Core i7 · 16GB · 512GB SSD · 8GB RTX 5060",
+  "brand": "Lenovo",
+  "category": "Laptops",
+  "summary": "Lenovo LOQ 83JE01KEIN Gaming Laptop (14th Gen Core i7/ 16GB/ 512GB SSD/ Win11/ 8GB RTX 5060) is a Windows Gaming Laptop powered by 14th Gen Intel Core i7 14700HX with 16 GB DDR5 RAM and 512 GB SSD. It has a 15.6 inches IPS display with 144 Hz refresh rate. It is equipped with an NVIDIA GeForce RTX 5060 GPU with 8 GB VRAM.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "14th Gen Intel Core i7 14700HX"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB DDR5"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "8 GB NVIDIA GeForce RTX 5060"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "2.38 kg"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 170,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 190990,
+    "title": "Lenovo LOQ 2025 Intel Core i7 14th Gen 14700HX - (16 GB/512 GB SSD/Windows 11 Home/8 GB Graphics/NVIDIA GeForce RTX 5060) LOQ 15IRX10 Gaming Laptop",
+    "url": "https://www.flipkart.com/search?q=Lenovo+LOQ+2025+Intel+Core+i7+14th+Gen+14700HX+-"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013937/thedly/products/lenovo-loq-83je01kein.webp"
+ },
+ {
+  "id": "hp-victus-15-fa2303tx",
+  "name": "HP Victus 15-fa2303tx",
+  "variant": "14th Gen Core i5 · 24GB · 512GB SSD · 6GB RTX3050",
+  "brand": "HP",
+  "category": "Laptops",
+  "summary": "HP Victus 15-fa2303tx Gaming Laptop (14th Gen Core i5/ 24GB/ 512GB SSD/ Win11/ 6GB RTX3050) is a Windows Gaming Laptop powered by 14th Gen Intel Core i5 14450HX with 24 GB DDR5 RAM and 512 GB SSD. It has a 15.6 inches display. It is equipped with an NVIDIA GeForce RTX 3050 GPU with 6 GB VRAM.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "14th Gen Intel Core i5 14450HX"
+   },
+   {
+    "label": "RAM",
+    "value": "24 GB DDR5"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "6 GB NVIDIA GeForce RTX 3050"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "2.31 kg"
+   }
+  ],
+  "rating": 4.0,
+  "rating_count": 203,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 99990,
+    "title": "HP Smartchoice Victus, 14th Gen Intel Core i5-14450HX, 6GB RTX 3050, 24GB DDR5(Upgradeable) 512GB SSD, 144Hz, 300 nits, 15.6''/39.6cm, Win11, Office 24, Mica Silver, 2.3kg, fa2303/15tx, Gaming Laptop",
+    "url": "https://www.amazon.in/s?k=HP+Smartchoice+Victus"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013937/thedly/products/hp-victus-15-fa2303tx.webp"
+ },
+ {
+  "id": "asus-vivobook-s14-s3407ca-ly084ws",
+  "name": "Asus Vivobook S14 S3407CA-LY084WS",
+  "variant": "Intel Core Ultra 7 255H · 16GB · 512GB SSD",
+  "brand": "Asus",
+  "category": "Laptops",
+  "summary": "Asus Vivobook S14 S3407CA-LY084WS Laptop (Intel Core Ultra 7 255H/ 16GB/ 512GB SSD/ Win11) is a Windows Business Ultrabook powered by Intel Core Ultra 7 255H with 16 GB DDR5 RAM and 512 GB SSD. It has a 14 inches display. It uses Intel Arc 140T GPU.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "Intel Core Ultra 7 255H"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB DDR5"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Intel integrated graphics"
+   },
+   {
+    "label": "Display",
+    "value": "14 inches, 1920 x 1200"
+   },
+   {
+    "label": "Weight",
+    "value": "1.4 kg"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 146,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 107990,
+    "title": "ASUS Vivobook S14 (2025) with Backlit Keyboard, Metallic Design*, Intel Core Ultra 7 255H - (16 GB/512 GB SSD/Windows 11 Home) S3407CA-LY083WS Thin and Light Laptop",
+    "url": "https://www.flipkart.com/search?q=ASUS+Vivobook+S14"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013937/thedly/products/asus-vivobook-s14-s3407ca-ly084ws.webp"
+ },
+ {
+  "id": "lenovo-ideapad-slim-3-83k100cjin",
+  "name": "Lenovo IdeaPad Slim 3 83K100CJIN",
+  "variant": "13th Gen Core i7 · 16GB · 512GB SSD",
+  "brand": "Lenovo",
+  "category": "Laptops",
+  "summary": "Lenovo IdeaPad Slim 3 83K100CJIN Laptop (13th Gen Core i7/ 16GB/ 512GB SSD/ Win11) is a Windows Laptop powered by 13th Gen Intel Core i7 13620H with 16 GB LPDDR5 RAM and 512 GB SSD. It has a 15.28 inches IPS display. It uses Intel UHD Graphics.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "13th Gen Intel Core i7 13620H"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB LPDDR5"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Integrated Intel UHD Graphics"
+   },
+   {
+    "label": "Display",
+    "value": "15.28 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.62 kg"
+   }
+  ],
+  "rating": 4.1,
+  "rating_count": 79,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 89990,
+    "title": "Lenovo Intel Core i7 13th Gen - (16 GB/512 GB SSD/Windows 11 Home) 83K100CJIN Laptop",
+    "url": "https://www.flipkart.com/search?q=Lenovo+Intel+Core+i7+13th+Gen+-"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013937/thedly/products/lenovo-ideapad-slim-3-83k100cjin.webp"
+ },
+ {
+  "id": "asus-vivobook-14-2025-x1407ca-ly160ws",
+  "name": "Asus Vivobook 14 2025 X1407CA-LY160WS",
+  "variant": "Intel Core Ultra 5 225H · 16GB · 512GB SSD",
+  "brand": "Asus",
+  "category": "Laptops",
+  "summary": "Asus Vivobook 14 2025 X1407CA-LY160WS Laptop (Intel Core Ultra 5 225H/ 16GB/ 512GB SSD/ Win11) is a Windows Ultrabook powered by Intel Core Ultra 5 225H with 16 GB DDR5 RAM and 512 GB SSD. It has a 14 inches IPS-Level Panel display. It uses Intel Arc 130T GPU. It has a 42 Wh.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "Intel Core Ultra 5 225H"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB DDR5"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Intel Integrated Arc"
+   },
+   {
+    "label": "Display",
+    "value": "14 inches, 1920 x 1200"
+   },
+   {
+    "label": "Weight",
+    "value": "1.46 kg"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 1314,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 81990,
+    "title": "ASUS Vivobook 14 (2025) with Office 2024 + M365 Basic*, Backlit Keyboard, Intel Core Ultra 5 225H - (16 GB/512 GB SSD/Windows 11 Home) X1407CA-LY159WS Thin and Light Laptop",
+    "url": "https://www.flipkart.com/search?q=ASUS+Vivobook+14"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013937/thedly/products/asus-vivobook-14-2025-x1407ca-ly160ws.webp"
+ },
+ {
+  "id": "acer-aspire-lite-al15-52h-2025",
+  "name": "Acer Aspire Lite AL15-52H 2025",
+  "variant": "Intel Core 5 210H · 16GB · 512GB SSD",
+  "brand": "Acer",
+  "category": "Laptops",
+  "summary": "Acer Aspire Lite AL15-52H 2025 Laptop (Intel Core 5 210H/ 16GB/ 512GB SSD/ Win11) is a Windows Ultrabook powered by Intel Core 5 210H with 16 GB LPDDR5 RAM and 512 GB SSD. It has a 15.6 inches IPS display. It uses Intel Graphics. It has a up to 8.5 hours of battery backup.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "Intel Core 5 210H"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB LPDDR5"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Intel UHD Graphics"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.7 kg"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 122,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 64990,
+    "title": "acer Aspire Lite Intel Core 5-210H Processor, Office 2024 + M365 Basic, 16GB RAM/512GB SSD, 15.6\"/39.62 cm, FHD IPS Display,Win 11 Home, Backlit KB, Steel Grey, 1.7Kg, AL15-52H, Thin and Light Laptop",
+    "url": "https://www.amazon.in/s?k=acer+Aspire+Lite+Intel+Core+5-210H+Processor"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013937/thedly/products/acer-aspire-lite-al15-52h-2025.webp"
+ },
+ {
+  "id": "acer-14-travellite-tl14-42m",
+  "name": "Acer 14 TravelLite TL14-42M",
+  "variant": "AMD Ryzen 7 7730U · 16GB · 512GB SSD",
+  "brand": "Acer",
+  "category": "Laptops",
+  "summary": "Acer 14 TravelLite TL14-42M Laptop (AMD Ryzen 7 7730U/ 16GB/ 512GB SSD/ Win11) is a Windows Laptop powered by 7th Gen AMD Ryzen 7 7730U with 16 GB RAM and 512 GB SSD. It has a 14 inches TFT LCD display. It uses AMD Radeon Graphics.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "7th Gen AMD Ryzen 7 7730U"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "AMD Radeon Graphics"
+   },
+   {
+    "label": "Display",
+    "value": "14 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.34 kg"
+   }
+  ],
+  "rating": 4.7,
+  "rating_count": 65,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 65550,
+    "title": "acer AMD Ryzen 7 7730U Processor, 16GB DDR4 RAM, 512 GB SSD, Full HD IPS, 14”/35.56 cm, Windows 11 Home, Silver, 1.38 kg, TL14-42M, Backlit KB, Fingerprint Reader,TravelLite Business Laptop",
+    "url": "https://www.amazon.in/s?k=acer+AMD+Ryzen+7+7730U+Processor"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013938/thedly/products/acer-14-travellite-tl14-42m.webp"
+ },
+ {
+  "id": "hp-15-fc0894au",
+  "name": "HP 15-FC0894AU",
+  "variant": "AMD Ryzen 7 7730U · 8GB · 256GB SSD",
+  "brand": "HP",
+  "category": "Laptops",
+  "summary": "HP 15-FC0894AU Laptop (AMD Ryzen 7 7730U/ 8GB/ 256GB SSD/ Win11 Home) is a Windows Gaming Laptop powered by 7th Gen AMD Ryzen 7 7730U with 8 GB DDR4 RAM and 256 GB SSD. It has a 15.6 inches display. It uses AMD Radeon Graphics. It has a up to 10 hours of battery backup.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "7th Gen AMD Ryzen 7 7730U"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB DDR4"
+   },
+   {
+    "label": "Storage",
+    "value": "256 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "AMD Radeon"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.59 kg"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 74,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 59999,
+    "title": "HP 15 Laptop, AMD Ryzen 7 7730U (8GB DDR4, 256GB SSD) Anti-Glare, Micro-Edge,15.6''/39.6cm, FHD, Win11, M365 Basic(1yr),Office Home24,Silver,1.59kg,FHD Camera w/Privacy Shutter, Backlit KB, fc0894au",
+    "url": "https://www.amazon.in/s?k=HP+15+Laptop"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013938/thedly/products/hp-15-fc0894au.webp"
+ },
+ {
+  "id": "asus-vivobook-15-2026-x1504vap-in005ws",
+  "name": "Asus Vivobook 15 2026 X1504VAP-IN005WS",
+  "variant": "Intel Core 3 100U · 8GB · 512GB SSD",
+  "brand": "Asus",
+  "category": "Laptops",
+  "summary": "Asus Vivobook 15 2026 X1504VAP-IN005WS Laptop (Intel Core 3 100U/ 8GB/ 512GB SSD/ Win11) is a Windows Laptop powered by Intel Core 3 100U with 8 GB RAM and 512 GB SSD. It has a 15.6 inches display. It uses Intel Graphics. It has a 42 Wh. Notable features include Anti-Glare Display, Headphone Jack, Webcam, HDMI and Wi-Fi.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "Intel Core 3 100U"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Integrated Intel Graphics"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.7 kg"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 633,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 52990,
+    "title": "ASUS Vivobook 15 (2026),Intel Core 3 100U,(i3-14th Gen),Intel iGPU,8GB RAM,512GB SSD,FHD,15.6\"(39.6 cm),Windows 11,M365 Basic(1Y),Office 2024,Cool Silver,1.7 Kg,X1504VAP-IN005WS,Thin & Light Laptop",
+    "url": "https://www.amazon.in/s?k=ASUS+Vivobook+15"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013938/thedly/products/asus-vivobook-15-2026-x1504vap-in005ws.webp"
+ },
+ {
+  "id": "lenovo-ideapad-slim-3-82rk0085in",
+  "name": "Lenovo IdeaPad Slim 3 82RK0085IN",
+  "variant": "12th Gen Core i5 · 16GB · 512GB SSD",
+  "brand": "Lenovo",
+  "category": "Laptops",
+  "summary": "Lenovo IdeaPad Slim 3 82RK0085IN Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11) is a Windows Ultrabook powered by 12th Gen Intel Core i5 1235U with 16 GB RAM and 512 GB SSD. It has a 15.6 inches LED  display. It uses Intel Iris Xe Graphics . It has a up to 6 hours of battery backup.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "12th Gen Intel Core i5 1235U"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Intel Iris Xe Graphics"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.63 kg"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 2465,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 51990,
+    "title": "Lenovo IdeaPad Slim 3 Intel Core i5 12th Gen 1235U - (16 GB/512 GB SSD/Windows 11 Home) 15IAU7 Thin and Light Laptop",
+    "url": "https://www.flipkart.com/search?q=Lenovo+IdeaPad+Slim+3+Intel+Core+i5+12th+Gen+1235U"
+   },
+   {
+    "platform": "amazon",
+    "price": 59499,
+    "title": "Lenovo IdeaPad Slim 3 12th Gen Intel Core i5-1235U 15.6\" (39.62cm) FHD Thin & Light Laptop (16GB/512GB SSD/Windows 11/Office 2021/Backlit/2Yr Warranty/3months Game Pass/Arctic Grey/1.63Kg), 82RK0085IN",
+    "url": "https://www.amazon.in/s?k=Lenovo+IdeaPad+Slim+3+12th+Gen+Intel+Core+i5-1235U+15.6%22"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013939/thedly/products/lenovo-ideapad-slim-3-82rk0085in.webp"
+ },
+ {
+  "id": "dell-15-db15250",
+  "name": "Dell 15 DB15250",
+  "variant": "Intel Core 3 100U · 16GB · 512GB SSD",
+  "brand": "Dell",
+  "category": "Laptops",
+  "summary": "Dell 15 DB15250 Laptop (Intel Core 3 100U/ 16GB/ 512GB SSD/ Win11) is a Windows Laptop powered by Intel Core 3 100U with 16 GB RAM and 512 GB SSD. It has a 15.6 inches display. It uses Intel Graphics. It has a 41 Wh. Notable features include Anti-Glare Display, Card Reader, Headphone Jack, Webcam and HDMI.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "Intel Core 3 100U"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Intel UHD Graphics"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.63 kg"
+   }
+  ],
+  "rating": 4.0,
+  "rating_count": 1582,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 67990,
+    "title": "DELL 15 Inspiron Intel Core 3 - (16 GB/512 GB SSD/Windows 11 Home) DC15250 Thin and Light Laptop",
+    "url": "https://www.flipkart.com/search?q=DELL+15+Inspiron+Intel+Core+3+-"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013939/thedly/products/dell-15-db15250.webp"
+ },
+ {
+  "id": "hp-15-250r-g10",
+  "name": "HP 15 250R G10",
+  "variant": "Intel Core 3 100U · 16GB · 512GB SSD",
+  "brand": "HP",
+  "category": "Laptops",
+  "summary": "HP 15 250R G10  Laptop (Intel Core 3 100U/ 16GB/ 512GB SSD/ Win11) is a Windows Laptop powered by Intel Core 3 100U with 16 GB DDR4 RAM and 512 GB SSD. It has a 15.6 inches display. It uses Intel Graphics. Notable features include Anti-Glare Display, Headphone Jack, Webcam, HDMI and Wi-Fi.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "Intel Core 3 100U"
+   },
+   {
+    "label": "RAM",
+    "value": "16 GB DDR4"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "Intel Integrated UHD Graphics"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.59 kg"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 125,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 59990,
+    "title": "HP 250R G10 (2025) (i3 14th Gen) Intel Core 3 14th Gen 100U - (16 GB/512 GB SSD/Windows 11 Pro) 250R G10 Thin and Light Laptop",
+    "url": "https://www.flipkart.com/search?q=HP+250R+G10"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013939/thedly/products/hp-15-250r-g10.webp"
+ },
+ {
+  "id": "dell-pro-15-essential",
+  "name": "Dell Pro 15 Essential",
+  "variant": "AMD Ryzen 5 7520U · 8GB · 512GB SSD",
+  "brand": "Dell",
+  "category": "Laptops",
+  "summary": "Dell Pro 15 Essential Laptop (AMD Ryzen 5 7520U /8GB/ 512GB SSD/ Win11) is a Windows Business Ultrabook powered by 7th Gen AMD Ryzen 5 7520U with 8 GB RAM and 512 GB SSD. It has a 15.6 inches display. It uses AMD Radeon 610M. It has a up to 6 hours of battery backup.",
+  "specs": [
+   {
+    "label": "Processor",
+    "value": "7th Gen AMD Ryzen 5 7520U"
+   },
+   {
+    "label": "RAM",
+    "value": "8 GB"
+   },
+   {
+    "label": "Storage",
+    "value": "512 GB SSD"
+   },
+   {
+    "label": "Graphics",
+    "value": "AMD Radeon 610M"
+   },
+   {
+    "label": "Display",
+    "value": "15.6 inches, 1920 x 1080"
+   },
+   {
+    "label": "Weight",
+    "value": "1.5 kg"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 181,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 48700,
+    "title": "DELL PRO 15 (2025) AMD Ryzen 5 7520U Quad Core - (8 GB DDR5/512 GB SSD/AMD Radeon 610M Graphics/Windows 11 Home) Thin and Light Business Laptop/Backlit/15.6\" FHD Display/Black/1.5 kg/MSO 2021",
+    "url": "https://www.amazon.in/s?k=DELL+PRO+15"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013939/thedly/products/dell-pro-15-essential.webp"
+ },
+ {
+  "id": "apple-watch-ultra-3",
+  "name": "Apple Watch Ultra 3",
+  "variant": null,
+  "brand": "Apple",
+  "category": "Smartwatches",
+  "summary": "Apple Watch Ultra 3 is a 4G Smartwatch. It has a 1.92 inches display. It tracks Heart Rate, SpO2, Blood Pressure, Body Temperature and Altitude. It has a up to 1.75 days of battery backup. Notable features include GPS, NFC, Wi-Fi, Voice Calling and Always On Display.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.92 inches Color LTPO OLED"
+   },
+   {
+    "label": "Battery",
+    "value": "1.75 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "100 m"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 137,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 73999,
+    "title": "Apple Watch Ultra 3 GPS + Cellular 49mm Black Titanium Case Black Ocean Band",
+    "url": "https://www.flipkart.com/search?q=Apple+Watch+Ultra+3+GPS+%2B+Cellular+49mm+Black+Titanium"
+   },
+   {
+    "platform": "amazon",
+    "price": 89900,
+    "title": "Apple Watch Ultra 3 GPS + Cellular 49mm Black Titanium Case with Black/Charcoal Trail Loop - S/M",
+    "url": "https://www.amazon.in/s?k=Apple+Watch+Ultra+3+GPS+%2B+Cellular+49mm+Black+Titanium"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013939/thedly/products/apple-watch-ultra-3.webp"
+ },
+ {
+  "id": "apple-watch-series-12",
+  "name": "Apple Watch Series 12",
+  "variant": null,
+  "brand": "Apple",
+  "category": "Smartwatches",
+  "summary": "Apple Watch Series 12 is a Watch OS Smartwatch. It has a 1.5 inches OLED display. It tracks Heart Rate, SpO2, Body Temperature, Altitude and Sleep. It has a up to 1 day of battery backup. Notable features include GPS, Wi-Fi, Bluetooth Calling, Always On Display and Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.5 inches Color OLED"
+   },
+   {
+    "label": "Battery",
+    "value": "1 day"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m, IP6X"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 121,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 52690,
+    "title": "Apple Watch Series 12 GPS 42mm Smartwatch",
+    "url": "https://www.amazon.in/s?k=Apple+Watch+Series+12+GPS+42mm+Smartwatch"
+   },
+   {
+    "platform": "flipkart",
+    "price": 56900,
+    "title": "Apple Watch Series 12 GPS 42mm Black Aluminium Case with Black Sport Band - S/M",
+    "url": "https://www.flipkart.com/search?q=Apple+Watch+Series+12+GPS+42mm+Black+Aluminium+Case+with"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013939/thedly/products/apple-watch-series-12.webp"
+ },
+ {
+  "id": "apple-watch-se-3",
+  "name": "Apple Watch SE 3",
+  "variant": null,
+  "brand": "Apple",
+  "category": "Smartwatches",
+  "summary": "Apple Watch SE 3 is a Watch OS Smartwatch. It has a 1.17 inches display. It tracks Heart Rate, Body Temperature, Altitude, Sleep and Step Count. It has a up to 18 hours of battery backup. Notable features include GPS, Wi-Fi, Bluetooth Calling, Always On Display and Fast Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.17 inches Color LTPO OLED"
+   },
+   {
+    "label": "Battery",
+    "value": "18 hours"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m"
+   }
+  ],
+  "rating": 4.7,
+  "rating_count": 2354,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 23499,
+    "title": "Apple Watch SE 3(2025) GPS 40mm Starlight Aluminium Case Starlight Sport Band-S/M",
+    "url": "https://www.flipkart.com/search?q=Apple+Watch+SE+3"
+   },
+   {
+    "platform": "amazon",
+    "price": 28990,
+    "title": "Apple Watch SE 3 GPS 40mm Smartwatch",
+    "url": "https://www.amazon.in/s?k=Apple+Watch+SE+3+GPS+40mm+Smartwatch"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013940/thedly/products/apple-watch-se-3.webp"
+ },
+ {
+  "id": "google-pixel-watch-5",
+  "name": "Google Pixel Watch 5",
+  "variant": null,
+  "brand": "Google",
+  "category": "Smartwatches",
+  "summary": "Google Pixel Watch 5 is a Wear OS Smartwatch. It has a 1.3 inches AMOLED display. It tracks Heart Rate, SpO2, Body Temperature, Altitude and Sleep. It has a 332 mAh with up to 1.25 days of battery backup. Notable features include GPS, NFC, Wi-Fi, Bluetooth Calling and Always On Display.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.3 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "1.25 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m, IP68"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 260,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 39900,
+    "title": "Google Pixel Watch 5 (41mm) Smartwatch",
+    "url": "https://www.flipkart.com/search?q=Google+Pixel+Watch+5"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013940/thedly/products/google-pixel-watch-5.webp"
+ },
+ {
+  "id": "samsung-galaxy-watch-8",
+  "name": "Samsung Galaxy Watch 8",
+  "variant": null,
+  "brand": "Samsung",
+  "category": "Smartwatches",
+  "summary": "Samsung Galaxy Watch 8 is a Smartwatch. It has a 1.34 inches Super AMOLED display. It tracks Heart Rate, SpO2, Blood Pressure, Body Temperature and Sleep. It has a 325 mAh. Notable features include GPS, NFC, Wi-Fi, Bluetooth Calling and Always On Display.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.34 inches Color Super AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 30 Hours"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Blood Pressure"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "100 m, 5ATM + IP68 / MIL-STD-810H"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 3545,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 18999,
+    "title": "Samsung Galaxy Watch8 (40mm, Bluetooth)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+Watch8"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013940/thedly/products/samsung-galaxy-watch-8.webp"
+ },
+ {
+  "id": "samsung-galaxy-watch-fe",
+  "name": "Samsung Galaxy Watch FE",
+  "variant": null,
+  "brand": "Samsung",
+  "category": "Smartwatches",
+  "summary": "Samsung Galaxy Watch FE is a 4G Android Wear Smartwatch. It has a 1.2 inches Super AMOLED display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a 247 mAh with up to 1.25 days of battery backup. Notable features include GPS, NFC, Wi-Fi, Always On Display and Wireless Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.2 inches Color Super AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "1.25 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m, IP68"
+   }
+  ],
+  "rating": 4.1,
+  "rating_count": 4663,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 12999,
+    "title": "Samsung Galaxy Watch FE",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+Watch+FE"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013940/thedly/products/samsung-galaxy-watch-fe.webp"
+ },
+ {
+  "id": "garmin-forerunner-265",
+  "name": "Garmin Forerunner 265",
+  "variant": null,
+  "brand": "Garmin",
+  "category": "Smartwatches",
+  "summary": "Garmin Forerunner 265 Smartwatch is a Smartwatch. It has a 1.3 inches AMOLED display. It tracks Heart Rate, SpO2, Altitude, Sleep and Step Count. Notable features include GPS, Wi-Fi, Always On Display and 5 ATM.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.3 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 13 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m, 5 ATM"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 320,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 32990,
+    "title": "Garmin Forerunner 265Music 46mm Black GPS Running Smartwatch|2Year Warranty",
+    "url": "https://www.amazon.in/s?k=Garmin+Forerunner+265Music+46mm+Black+GPS+Running+Smartwatch"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013940/thedly/products/garmin-forerunner-265.webp"
+ },
+ {
+  "id": "garmin-forerunner-165",
+  "name": "Garmin Forerunner 165",
+  "variant": null,
+  "brand": "Garmin",
+  "category": "Smartwatches",
+  "summary": "Garmin Forerunner 165 Smartwatch is a Smartwatch. It has a 1.2 inches AMOLED display. It tracks Heart Rate, SpO2, Body Temperature, Altitude and Sleep. It has a up to 11 days of battery backup. Notable features include GPS, NFC, Wi-Fi, Always On Display and Voice Assistant.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.2 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "11 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m, 5 ATM"
+   }
+  ],
+  "rating": 4.6,
+  "rating_count": 6042,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 25990,
+    "title": "Garmin Forerunner 165 43mm Black/Slate Grey, GPS Running Smartwatch",
+    "url": "https://www.amazon.in/s?k=Garmin+Forerunner+165+43mm+Black%2FSlate+Grey"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013941/thedly/products/garmin-forerunner-165.webp"
+ },
+ {
+  "id": "amazfit-balance-2",
+  "name": "Amazfit Balance 2",
+  "variant": null,
+  "brand": "Amazfit",
+  "category": "Smartwatches",
+  "summary": "Amazfit Balance 2 Smartwatch is a Smartwatch. It has a 1.5 inches AMOLED display. It tracks Heart Rate, SpO2, Blood Pressure, Body Temperature and Altitude. It has a 658 mAh with up to 21 days of battery backup. Notable features include GPS, NFC, Wi-Fi, Bluetooth Calling and Voice Assistant.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.5 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "21 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Blood Pressure, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "100 m, 10 ATM"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 1718,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 24999,
+    "title": "Amazfit Balance 2 Smart Watch 47mm AMOLED Sapphire Glass Display, Dual Band GPS, 21 Days Battery, 170+ Sport Modes, Hyrox Mode, Accurate Readings, for Android & iPhone",
+    "url": "https://www.amazon.in/s?k=Amazfit+Balance+2+Smart+Watch+47mm+AMOLED+Sapphire+Glass+Display"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013941/thedly/products/amazfit-balance-2.webp"
+ },
+ {
+  "id": "amazfit-active-max",
+  "name": "Amazfit Active Max",
+  "variant": null,
+  "brand": "Amazfit",
+  "category": "Smartwatches",
+  "summary": "Amazfit Active Max Smartwatch is a Smartwatch. It has a 1.5 inches AMOLED display. It tracks Heart Rate, SpO2, Body Temperature, Altitude and Sleep. It has a 658 mAh with up to 25 days of battery backup. Notable features include GPS, Bluetooth Calling, Always On Display, Voice Assistant and 5ATM.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.5 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "25 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m, 5ATM"
+   }
+  ],
+  "rating": 4.6,
+  "rating_count": 1359,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 15999,
+    "title": "Amazfit Active Max(Smartchoice) Smart Watch 1.5\" AMOLED Display,25-Day Battery,Offline Maps,GPS,4GB Storage,170+Sport Modes,5 ATM,Heart Rate & Sleep Fitness Tracker, Android & iPhone,Black",
+    "url": "https://www.amazon.in/s?k=Amazfit+Active+Max"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013941/thedly/products/amazfit-active-max.webp"
+ },
+ {
+  "id": "amazfit-t-rex-3",
+  "name": "Amazfit T-Rex 3",
+  "variant": null,
+  "brand": "Amazfit",
+  "category": "Smartwatches",
+  "summary": "Amazfit T-Rex 3 Smartwatch is a Smartwatch. It has a 1.5 inches AMOLED display. It tracks Heart Rate, SpO2, Body Temperature, Altitude and Sleep. It has a 700 mAh. Notable features include GPS, Wi-Fi, Always On Display, Voice Assistant and 10ATM.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.5 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "700 mAh"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "100 m, 10ATM"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 2746,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 19999,
+    "title": "Amazfit T-Rex 3 Smartchoice Outdoor Rugged Military 48mm smart Watch Built in GPS, 27 Days Battery Life, Offline Maps, 2000 Nits Brightness, 10 ATM, AI Coach, for iOS & Android (Onyx)",
+    "url": "https://www.amazon.in/s?k=Amazfit+T-Rex+3+Smartchoice+Outdoor+Rugged+Military+48mm+smart+Watch"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013941/thedly/products/amazfit-t-rex-3.webp"
+ },
+ {
+  "id": "huawei-watch-gt-6-46mm",
+  "name": "Huawei Watch GT 6 (46mm)",
+  "variant": null,
+  "brand": "Huawei",
+  "category": "Smartwatches",
+  "summary": "Huawei Watch GT 6 46mm is a Smartwatch. It has a 1.47 inches AMOLED display. It tracks Heart Rate, SpO2, Body Temperature, Sleep and Step Count. It has a up to 21 days of battery backup. Notable features include GPS, NFC, Wi-Fi, Bluetooth Calling and Always On Display.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.47 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "21 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "50 m, 5ATM, IP69"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 222,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 19999,
+    "title": "Huawei WATCH GT 6 46mm, 21 Days Battery,1.47''AMOLED,100+ Sports Mode,Health Monitoring Smartwatch",
+    "url": "https://www.flipkart.com/search?q=Huawei+WATCH+GT+6+46mm"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013941/thedly/products/huawei-watch-gt-6-46mm.webp"
+ },
+ {
+  "id": "cmf-watch-pro-2",
+  "name": "CMF Watch Pro 2",
+  "variant": null,
+  "brand": "CMF",
+  "category": "Smartwatches",
+  "summary": "CMF Watch Pro 2 is a Smartwatch. It has a 1.32 inches AMOLED display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a 305 mAh with up to 11 days of battery backup. Notable features include GPS, Bluetooth Calling, Always On Display, Voice Assistant and IP68.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.32 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "11 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "1.5 m, IP68"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 31494,
+  "listings": [
+   {
+    "platform": "myntra",
+    "price": 4999,
+    "title": "CMF by Nothing Watch Pro 2, 1.32\" AMOLED, Auto-brightness, Gesture Control, 3D Guide, GPS",
+    "url": "https://www.myntra.com/cmf-by-nothing-watch-pro-2?rawQuery=CMF+by+Nothing+Watch+Pro+2"
+   },
+   {
+    "platform": "flipkart",
+    "price": 4999,
+    "title": "CMF by Nothing Watch Pro 2, 1.32\" AMOLED, auto-brightness,Gesture Control, 3D warmup guide,GPS Smartwatch",
+    "url": "https://www.flipkart.com/search?q=CMF+by+Nothing+Watch+Pro+2"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013941/thedly/products/cmf-watch-pro-2.webp"
+ },
+ {
+  "id": "realme-watch-5",
+  "name": "realme Watch 5",
+  "variant": null,
+  "brand": "realme",
+  "category": "Smartwatches",
+  "summary": "Realme Watch 5 is a Smartwatch. It has a 1.97 inches AMOLED display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a up to 16 days of battery backup. Notable features include GPS, NFC, Bluetooth Calling, Always On Display and Wireless Charging.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.97 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "16 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "IP68"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 2110,
+  "listings": [
+   {
+    "platform": "myntra",
+    "price": 4499,
+    "title": "realme Watch 5 1.97\" AMOLED Display Upto IP68 Smartwatch",
+    "url": "https://www.myntra.com/realme-watch-5-1-97-amoled-display-upto-ip68-smartwatch?rawQuery=realme+Watch+5+1.97%22+AMOLED+Display+Upto+IP68+Smartwatch"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013942/thedly/products/realme-watch-5.webp"
+ },
+ {
+  "id": "redmi-watch-move",
+  "name": "Redmi Watch Move",
+  "variant": null,
+  "brand": "Xiaomi",
+  "category": "Smartwatches",
+  "summary": "Redmi Watch Move is a Smartwatch. It has a 1.85 inches AMOLED display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a 300 mAh with up to 14 days of battery backup. Notable features include Bluetooth Calling, Always On Display, Voice Assistant and IP68.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.85 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "14 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "No"
+   },
+   {
+    "label": "Water resistance",
+    "value": "1.5 m, IP68"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 36607,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 2499,
+    "title": "REDMI Watch Move 1.85 Premium AmoLED,14 Day Battery,Best Accuracy,Dual Core Processor Smartwatch",
+    "url": "https://www.flipkart.com/search?q=REDMI+Watch+Move+1.85+Premium+AmoLED"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013942/thedly/products/redmi-watch-move.webp"
+ },
+ {
+  "id": "boat-ultima-vogue-2",
+  "name": "boAt Ultima Vogue 2",
+  "variant": null,
+  "brand": "boAt",
+  "category": "Smartwatches",
+  "summary": "boAt Ultima Vogue 2 Smartwatch is a Smartwatch. It has a 1.96 inches AMOLED display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a up to 10 days of battery backup. Notable features include GPS, Bluetooth Calling, Always On Display and IP68.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.96 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "10 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "Built-in"
+   },
+   {
+    "label": "Water resistance",
+    "value": "IP68"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 1510,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 2699,
+    "title": "boAt New Launch Ultima Vogue 2, India's First AMOLED Type-C Smartwatch, 1.96\" Display, 1000 nits Brightness, Metal Body w/Premium Straps, 10-Days Battery Life, Smartwatch for Men & Women (Jade Green)",
+    "url": "https://www.amazon.in/s?k=boAt+New+Launch+Ultima+Vogue+2"
+   },
+   {
+    "platform": "myntra",
+    "price": 3099,
+    "title": "boAt Ultima Vogue 2 Smartwatch",
+    "url": "https://www.myntra.com/boat-ultima-vogue-2-smartwatch?rawQuery=boAt+Ultima+Vogue+2+Smartwatch"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013942/thedly/products/boat-ultima-vogue-2.webp"
+ },
+ {
+  "id": "boat-storm-infinity-max",
+  "name": "boAt Storm Infinity Max",
+  "variant": null,
+  "brand": "boAt",
+  "category": "Smartwatches",
+  "summary": "boAt Storm Infinity Max Smartwatch is a Smartwatch. It has a 2.01 inches display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a 680 mAh with up to 20 days of battery backup. Notable features include Bluetooth Calling, Voice Assistant and IP68.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "2.01 inches Color HD"
+   },
+   {
+    "label": "Battery",
+    "value": "20 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "No"
+   },
+   {
+    "label": "Water resistance",
+    "value": "IP68"
+   }
+  ],
+  "rating": 4.1,
+  "rating_count": 25507,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 1299,
+    "title": "boAt New Launch Storm Infinity Max, 20 Days Maximum Battery, Biggest Battery Capacity Ever! 2.01\" (5.1cm) Display, Functional Crown, AI Nudges, BT Calling, Smart Watch for Men & Women (Sky Blue)",
+    "url": "https://www.amazon.in/s?k=boAt+New+Launch+Storm+Infinity+Max"
+   },
+   {
+    "platform": "flipkart",
+    "price": 1599,
+    "title": "boAt Storm Infinity Max, 20 Days MAXIMUM Battery, 2.01\"(5.1cm) Display, AI Nudges Smartwatch",
+    "url": "https://www.flipkart.com/search?q=boAt+Storm+Infinity+Max"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013942/thedly/products/boat-storm-infinity-max.webp"
+ },
+ {
+  "id": "noise-colorfit-icon-2",
+  "name": "Noise ColorFit Icon 2",
+  "variant": null,
+  "brand": "Noise",
+  "category": "Smartwatches",
+  "summary": "Noise ColorFit Icon 2 Smartwatch is a Smartwatch. It has a 1.8 inches LCD display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a 260 mAh with up to 4 days of battery backup. Notable features include Bluetooth Calling and IP67.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.8 inches Color LCD"
+   },
+   {
+    "label": "Battery",
+    "value": "4 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "No"
+   },
+   {
+    "label": "Water resistance",
+    "value": "IP67"
+   }
+  ],
+  "rating": 4.1,
+  "rating_count": 884095,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 999,
+    "title": "Noise Icon 2 Gen 2 - 1.81 Display, BT Calling, 500 NITS Brightness Smartwatch",
+    "url": "https://www.flipkart.com/search?q=Noise+Icon+2+Gen+2+-+1.81+Display"
+   },
+   {
+    "platform": "myntra",
+    "price": 1399,
+    "title": "NOISE Icon 2 2025 - 1.81\" Display, 500 NITS Brightness BT Calling Smartwatch",
+    "url": "https://www.myntra.com/noise-icon-2-2025-1-81-display?rawQuery=NOISE+Icon+2+2025+-+1.81%22+Display"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013942/thedly/products/noise-colorfit-icon-2.webp"
+ },
+ {
+  "id": "fire-boltt-legacy",
+  "name": "Fire-Boltt Legacy",
+  "variant": null,
+  "brand": "Fire-Boltt",
+  "category": "Smartwatches",
+  "summary": "Fire Boltt Legacy Smartwatch is a Smartwatch. It has a 1.43 inches AMOLED display. It tracks Heart Rate, SpO2, Sleep, Step Count and Calorie Count. It has a up to 7 days of battery backup. Notable features include Bluetooth Calling, Wireless Charging and IP68.",
+  "specs": [
+   {
+    "label": "Display",
+    "value": "1.43 inches Color AMOLED"
+   },
+   {
+    "label": "Battery",
+    "value": "7 days"
+   },
+   {
+    "label": "Health",
+    "value": "Heart Rate, SpO2, Sleep"
+   },
+   {
+    "label": "GPS",
+    "value": "No"
+   },
+   {
+    "label": "Water resistance",
+    "value": "1 m, IP68"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 94912,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 1799,
+    "title": "Fire-Boltt Legacy Luxury Smart Watch with 1.43” Super AMOLED, Bluetooth Calling, Wireless Charging, Voice Assistant, 110+ Sports Modes & Health Tracking, Smart Watch for Man & Woman– Grey S",
+    "url": "https://www.amazon.in/s?k=Fire-Boltt+Legacy+Luxury+Smart+Watch+with+1.43%E2%80%9D+Super+AMOLED"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013942/thedly/products/fire-boltt-legacy.webp"
+ },
+ {
+  "id": "sony-wh-1000xm6",
+  "name": "Sony WH-1000XM6",
+  "variant": null,
+  "brand": "Sony",
+  "category": "Audio",
+  "summary": "Sony WH-1000XM6 Wireless Headphones is a Wired & Wireless ANC Over the Ear Headphone. It has a 30 mm driver. It offers up to 40 hours battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "Headphone, Over the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes, Adaptive NC Optimizer"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 40 hours"
+   },
+   {
+    "label": "Driver",
+    "value": "30 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.3"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 4360,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 36989,
+    "title": "Sony WH-1000XM6 The Best Wireless Noise Canceling Headphones, HD NC Processor QN3, 12 Microphones, Adaptive NC Optimizer, Mastered by Engineers, Studio-Quality- Black, Over Ear",
+    "url": "https://www.amazon.in/s?k=Sony+WH-1000XM6+The+Best+Wireless+Noise+Canceling+Headphones"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013943/thedly/products/sony-wh-1000xm6.webp"
+ },
+ {
+  "id": "apple-airpods-pro-3",
+  "name": "Apple AirPods Pro 3",
+  "variant": null,
+  "brand": "Apple",
+  "category": "Audio",
+  "summary": "Apple AirPods Pro (3rd Generation) is a Wireless ANC In the Ear TWS Earbuds. Notable features include Microphone, Voice Assistant, Wireless Charging, Sweat Proof and Water Resistant.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 24 hours with case"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.3"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 3359,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 22990,
+    "title": "Apple AirPods Pro 3 Bluetooth",
+    "url": "https://www.flipkart.com/search?q=Apple+AirPods+Pro+3+Bluetooth"
+   },
+   {
+    "platform": "myntra",
+    "price": 25900,
+    "title": "Apple AirPods Pro 3 Bluetooth Headset White True Wireless",
+    "url": "https://www.myntra.com/apple-airpods-pro-3-bluetooth-headset-white-true-wireless?rawQuery=Apple+AirPods+Pro+3+Bluetooth+Headset+White+True+Wireless"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013943/thedly/products/apple-airpods-pro-3.webp"
+ },
+ {
+  "id": "samsung-galaxy-buds-3-pro",
+  "name": "Samsung Galaxy Buds 3 Pro",
+  "variant": null,
+  "brand": "Samsung",
+  "category": "Audio",
+  "summary": "Samsung Galaxy Buds 3 Pro is a Wireless ANC In the Ear TWS Earbuds. It offers up to 7 hours per earbud and 30 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 30 hours with case"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.4"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 3108,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 16899,
+    "title": "Samsung Galaxy Buds 3 Pro Bluetooth",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+Buds+3+Pro+Bluetooth"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013943/thedly/products/samsung-galaxy-buds-3-pro.webp"
+ },
+ {
+  "id": "sony-wh-ch720n",
+  "name": "Sony WH-CH720N",
+  "variant": null,
+  "brand": "Sony",
+  "category": "Audio",
+  "summary": "Sony WH-CH720N Wireless Headphones is a Wireless ANC Over the Ear Headphone. It has a 30 mm Dynamic driver. It offers up to 50 hours battery life. Notable features include Microphone, Voice Assistant, Deep Bass, Inline Remote and Call/Music Switch.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "Headphone, Over the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 50 hours"
+   },
+   {
+    "label": "Driver",
+    "value": "30 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.2"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 24599,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 8190,
+    "title": "Sony WH-CH720N Active Noise Cancellation Wireless Bluetooth Over Ear Headphones with Mic, Adaptive Sound Control, Quick Charge, Up to 35Hrs Battery, Customized EQ- Blue",
+    "url": "https://www.amazon.in/s?k=Sony+WH-CH720N+Active+Noise+Cancellation+Wireless+Bluetooth+Over+Ear+Headphones"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013943/thedly/products/sony-wh-ch720n.webp"
+ },
+ {
+  "id": "oneplus-buds-4",
+  "name": "OnePlus Buds 4",
+  "variant": null,
+  "brand": "OnePlus",
+  "category": "Audio",
+  "summary": "OnePlus Buds 4 is a Wireless ANC In the Ear TWS Earbuds. It has a 11mm Woofer Plus 6mm Tweeter driver. It offers up to 11 hours per earbud and 45 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes, Up to 55dB Real-Time Adaptive ANC"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 45 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "11mm Woofer Plus 6mm Tweeter"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.4"
+   }
+  ],
+  "rating": 4.5,
+  "rating_count": 11820,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 6499,
+    "title": "OnePlus Buds 4 TWS Earbuds with Upto 55dB Real-time ANC, Adaptive Mode, Dual Drivers with DACs, 3D Audio, Upto 45hrs Music Playback, ,Dual-Device connectivity, 47ms Low Latency, Zen Green",
+    "url": "https://www.amazon.in/s?k=OnePlus+Buds+4+TWS+Earbuds+with+Upto+55dB+Real-time+ANC"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013943/thedly/products/oneplus-buds-4.webp"
+ },
+ {
+  "id": "realme-buds-air-8-pro",
+  "name": "Realme Buds Air 8 Pro",
+  "variant": null,
+  "brand": "realme",
+  "category": "Audio",
+  "summary": "Realme Buds Air 8 Pro is a Wireless ANC In the Ear TWS Earbuds. It has a 11mm + 6mm Dual DAC Drivers driver. It offers up to 12 hours per earbud and 50 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes, 55dB-Adaptive ANC"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 50 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "11mm + 6mm Dual DAC Drivers"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v6.1"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 1879,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 6999,
+    "title": "realme Buds Air 8 Pro TWS Earbuds with 11mm+6mm Dual DAC Drivers| 55dB ANC| 6-Mic VPU| 3D Spatial Audio |50H Playtime| IP55 Rating (Master Black)",
+    "url": "https://www.amazon.in/s?k=realme+Buds+Air+8+Pro+TWS+Earbuds+with+11mm%2B6mm+Dual"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013943/thedly/products/realme-buds-air-8-pro.webp"
+ },
+ {
+  "id": "oneplus-nord-buds-4-pro",
+  "name": "OnePlus Nord Buds 4 Pro",
+  "variant": null,
+  "brand": "OnePlus",
+  "category": "Audio",
+  "summary": "OnePlus Nord Buds 4 Pro is a Wireless ANC In the Ear TWS Earbuds. It has a 12 mm Titanium-Coated Driver driver. It offers up to 54 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes, 55db-Real Time ANC"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 54 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "12 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v6.0"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 11699,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 4699,
+    "title": "OnePlus Nord Buds 4 Pro E518A Radiant Gray in",
+    "url": "https://www.amazon.in/s?k=OnePlus+Nord+Buds+4+Pro+E518A+Radiant+Gray+in"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013944/thedly/products/oneplus-nord-buds-4-pro.webp"
+ },
+ {
+  "id": "cmf-by-nothing-buds-pro-2",
+  "name": "CMF by Nothing Buds Pro 2",
+  "variant": null,
+  "brand": "CMF",
+  "category": "Audio",
+  "summary": "CMF by Nothing Buds Pro 2 is a Wireless ANC In the Ear TWS Earbuds. It has a 11mm bass driver + 6mm micro-planar tweeter driver. It offers up to 11 hours per earbud and 43 hours total with case battery life. Notable features include Microphone, ENC, Voice Assistant, Sweat Proof and Water Resistant.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes, 50dB-Smart Hybrid ANC"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 43 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "11mm bass driver + 6mm micro-planar tweeter"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.3"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 26360,
+  "listings": [
+   {
+    "platform": "myntra",
+    "price": 4299,
+    "title": "CMF by Nothing Buds Pro 2 with 50 dB ANC, Hi-Res, LDAC, Smart Dial, Dual Drivers Bluetooth",
+    "url": "https://www.myntra.com/cmf-by-nothing-buds-pro-2-with-50-db-anc?rawQuery=CMF+by+Nothing+Buds+Pro+2+with+50+dB+ANC"
+   },
+   {
+    "platform": "flipkart",
+    "price": 4299,
+    "title": "CMF by Nothing Buds Pro 2 with 50 dB ANC| Hi-Res + LDAC| Smart Dial| Spatial Audio|Dual Drivers Bluetooth",
+    "url": "https://www.flipkart.com/search?q=CMF+by+Nothing+Buds+Pro+2+with+50+dB+ANC"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013944/thedly/products/cmf-by-nothing-buds-pro-2.webp"
+ },
+ {
+  "id": "realme-buds-air-8",
+  "name": "Realme Buds Air 8",
+  "variant": null,
+  "brand": "realme",
+  "category": "Audio",
+  "summary": "Realme Buds Air 8 is a Wireless ANC In the Ear TWS Earbuds. It has a 11+6mm Premier Dual Drivers driver. It offers up to 14 hours per earbud and 58 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 58 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "11+6mm Premier Dual Drivers"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.4"
+   }
+  ],
+  "rating": 4.3,
+  "rating_count": 12844,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 3699,
+    "title": "realme Buds Air 8,11mm+6mm Dual Dynamic Bass Drivers,58Hrs Playtime, 55dB ANC,6 Mic ENC, 45ms Low Latency, 360° Spatial Audio, Hi-Res LHDC, IP55 Dust & Water Resistant, BT v5.4 (Master Gold)",
+    "url": "https://www.amazon.in/s?k=realme+Buds+Air+8"
+   },
+   {
+    "platform": "flipkart",
+    "price": 3999,
+    "title": "realme Buds Air8 with 55dB ANC,11+6mm Dual Drivers,AI Translator,58Hrs battery & IP55 Bluetooth",
+    "url": "https://www.flipkart.com/search?q=realme+Buds+Air8+with+55dB+ANC"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013944/thedly/products/realme-buds-air-8.webp"
+ },
+ {
+  "id": "jbl-wave-beam-2",
+  "name": "JBL Wave Beam 2",
+  "variant": null,
+  "brand": "JBL",
+  "category": "Audio",
+  "summary": "JBL Wave Beam 2 True Wireless Earbuds is a Wireless ANC In the Ear TWS Earbuds. It has a 8 mm Dynamic Driver driver. It offers up to 10 hours per earbud and 40 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 40 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "8 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.3"
+   }
+  ],
+  "rating": 3.5,
+  "rating_count": 56663,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 2999,
+    "title": "JBL Wave Beam 2 Ear Buds Wireless BluetoothV5.3, Active Noise Cancellation Earbuds,Multi Connect, App for Customized Extra Bass Eq, Relax Mode,Speed Charge, 40H Playback, Fast Pair, 4 Mics,IP54(Blue)",
+    "url": "https://www.amazon.in/s?k=JBL+Wave+Beam+2+Ear+Buds+Wireless+BluetoothV5.3"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013944/thedly/products/jbl-wave-beam-2.webp"
+ },
+ {
+  "id": "realme-buds-t500-pro",
+  "name": "Realme Buds T500 Pro",
+  "variant": null,
+  "brand": "realme",
+  "category": "Audio",
+  "summary": "Realme Buds T500 Pro is a Wireless ANC In the Ear TWS Earbuds. It has a 12.4 mm Dynamic driver. It offers up to 13.5 hours per earbud and 56 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes, 50dB-Ai Powered ANC"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 56 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "12.4 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v6.1"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 9467,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 2999,
+    "title": "realme Buds T500 Pro TWS Earbuds with 12.4mm Drivers, Upto 50dB ANC,3D Spatial Audio, 56H Playtime, AI ENC, IP55 Rating, and 45ms Low Latency BT 6.1 (Lemon Cola)",
+    "url": "https://www.amazon.in/s?k=realme+Buds+T500+Pro+TWS+Earbuds+with+12.4mm+Drivers"
+   },
+   {
+    "platform": "myntra",
+    "price": 3199,
+    "title": "realme Buds T500 Pro TWS 12.4mm Drivers, AI ENC, IP55, 45ms Latency (Lemon Cola)",
+    "url": "https://www.myntra.com/realme-buds-t500-pro-tws-12-4mm-drivers?rawQuery=realme+Buds+T500+Pro+TWS+12.4mm+Drivers"
+   },
+   {
+    "platform": "flipkart",
+    "price": 3199,
+    "title": "realme Buds T500 Pro with 50dB ANC|12.4mm Hi-res Drivers|Spatial Audio|56 Hrs battery Bluetooth",
+    "url": "https://www.flipkart.com/search?q=realme+Buds+T500+Pro+with+50dB+ANC"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013944/thedly/products/realme-buds-t500-pro.webp"
+ },
+ {
+  "id": "cmf-buds-2a",
+  "name": "CMF Buds 2a",
+  "variant": null,
+  "brand": "CMF",
+  "category": "Audio",
+  "summary": "CMF Buds 2a is a Wireless ANC In the Ear TWS Earbuds. It has a 12.4 mm Dynamic (Biofiber + Custom TPU) driver. It offers up to 8 hours per earbud and 35.5 hours total with case battery life. Notable features include Microphone, ENC, Voice Assistant, Sweat Proof and Water Resistant.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 35.5 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "12.4 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.4"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 93287,
+  "listings": [
+   {
+    "platform": "myntra",
+    "price": 2399,
+    "title": "CMF by Nothing Buds 2a, 42 dB ANC, 12.4mm Driver, Dirac-tuned, Ultra Bass Tech, 35.5 hrs",
+    "url": "https://www.myntra.com/cmf-by-nothing-buds-2a?rawQuery=CMF+by+Nothing+Buds+2a"
+   },
+   {
+    "platform": "flipkart",
+    "price": 2399,
+    "title": "CMF by Nothing Buds 2a, 42 dB ANC, 12.4mm Driver, Dirac-tuned, Ultra Bass Tech, 35.5 hrs Bluetooth",
+    "url": "https://www.flipkart.com/search?q=CMF+by+Nothing+Buds+2a"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013944/thedly/products/cmf-buds-2a.webp"
+ },
+ {
+  "id": "oneplus-nord-buds-3r",
+  "name": "OnePlus Nord Buds 3R",
+  "variant": null,
+  "brand": "OnePlus",
+  "category": "Audio",
+  "summary": "OnePlus Nord Buds 3R True Wireless Earbuds is a Wireless In the Ear TWS Earbuds. It has a 12.4 mm Titanium Coated Drivers driver. It offers up to 12 hours per earbud and 54 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "No"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 54 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "12.4 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.4"
+   }
+  ],
+  "rating": 4.4,
+  "rating_count": 457738,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 1999,
+    "title": "OnePlus Nord Buds 3r TWS Earbuds up to 54 Hours Playback, 2-mic Clear Calls, 3D Spatial Audio, 12.4mm Drivers, Dual-Device Connectivity, 47ms Low Latency - Jade Mist",
+    "url": "https://www.amazon.in/s?k=OnePlus+Nord+Buds+3r+TWS+Earbuds+up+to+54+Hours"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013945/thedly/products/oneplus-nord-buds-3r.webp"
+ },
+ {
+  "id": "noise-air-buds-pro-4",
+  "name": "Noise Air Buds Pro 4",
+  "variant": null,
+  "brand": "Noise",
+  "category": "Audio",
+  "summary": "Noise Air Buds Pro 4 True Wireless Earbuds is a Wireless ANC In the Ear TWS Earbuds. It has a 10 mm Dynamic driver. It offers up to 7 hours per earbud and 50 hours total with case battery life. Notable features include Microphone, Voice Assistant, Sweat Proof, Water Resistant and Deep Bass.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "Yes, 40dB-Hybrid ANC"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 50 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "10 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.3"
+   }
+  ],
+  "rating": 3.8,
+  "rating_count": 75122,
+  "listings": [
+   {
+    "platform": "flipkart",
+    "price": 999,
+    "title": "Noise Air Buds Pro 4 with 40dB Hybrid ANC, 50Hr Playtime, Spatial Audio, Dual pairing Bluetooth",
+    "url": "https://www.flipkart.com/search?q=Noise+Air+Buds+Pro+4+with+40dB+Hybrid+ANC"
+   },
+   {
+    "platform": "myntra",
+    "price": 1879,
+    "title": "NOISE Air Buds Pro 4 Hybrid ANC 40dB 50H Playtime Dual & Google Fast Pair BT",
+    "url": "https://www.myntra.com/noise-air-buds-pro-4-hybrid-anc-40db-50h-playtime?rawQuery=NOISE+Air+Buds+Pro+4+Hybrid+ANC+40dB+50H+Playtime"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013944/thedly/products/noise-air-buds-pro-4.webp"
+ },
+ {
+  "id": "boat-airdopes-219",
+  "name": "boAt Airdopes 219",
+  "variant": null,
+  "brand": "boAt",
+  "category": "Audio",
+  "summary": "boAt Airdopes 219 True Wireless Earbuds is a Wireless In the Ear TWS Earbuds. It has a 13 mm Dynamic driver. It offers up to 40 hours total with case battery life. Notable features include Microphone, ENC, Voice Assistant, Deep Bass and Call/Music Switch.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "TWS Earbuds, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "No"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 40 hours with case"
+   },
+   {
+    "label": "Driver",
+    "value": "13 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.4"
+   }
+  ],
+  "rating": 4.0,
+  "rating_count": 61531,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 998,
+    "title": "boAt Airdopes 219, 4Mics ENx, 40H Battery, Best in Segment for Calling, App Support, Bluetooth Earbuds, TWS Ear Buds Wireless Earphones with mic (Forest Sage)",
+    "url": "https://www.amazon.in/s?k=boAt+Airdopes+219"
+   },
+   {
+    "platform": "myntra",
+    "price": 1099,
+    "title": "boAt Airdopes 219 Wireless Earbuds with 40 Hours Playback, BEAST Mode & ENX Calling",
+    "url": "https://www.myntra.com/boat-airdopes-219-wireless-earbuds-with-40-hours-playback?rawQuery=boAt+Airdopes+219+Wireless+Earbuds+with+40+Hours+Playback"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013945/thedly/products/boat-airdopes-219.webp"
+ },
+ {
+  "id": "realme-buds-wireless-5-lite-neckband",
+  "name": "realme Buds Wireless 5 Lite Neckband",
+  "variant": null,
+  "brand": "realme",
+  "category": "Audio",
+  "summary": "realme Buds Wireless 5 Lite Neckband is a Wireless In the Ear Neckband. It has a 12.4 mm Dynamic Bass Boost Driver driver. It offers up to 35 hours battery life. Notable features include Microphone, ENC, Voice Assistant, Sweat Proof and Water Resistant.",
+  "specs": [
+   {
+    "label": "Type",
+    "value": "Neckband, In the Ear"
+   },
+   {
+    "label": "Noise cancellation",
+    "value": "No"
+   },
+   {
+    "label": "Battery",
+    "value": "Up to 35 hours"
+   },
+   {
+    "label": "Driver",
+    "value": "12.4 mm"
+   },
+   {
+    "label": "Bluetooth",
+    "value": "v5.4"
+   }
+  ],
+  "rating": 4.2,
+  "rating_count": 288582,
+  "listings": [
+   {
+    "platform": "amazon",
+    "price": 999,
+    "title": "realme Buds Wireless 5 Lite in Ear Bluetooth Neckband with 12.4 mm Dynamic Bass Boost Driver,Upto 35 Hours Playback,45ms Low Latency,IP55 Dust & Water Resistant, Bluetooth V5.4 (Void Black)",
+    "url": "https://www.amazon.in/s?k=realme+Buds+Wireless+5+Lite+in+Ear+Bluetooth+Neckband+with"
+   },
+   {
+    "platform": "myntra",
+    "price": 1599,
+    "title": "Realme Buds Wireless 5 Lite with 35Hrs Playback Neckband",
+    "url": "https://www.myntra.com/realme-buds-wireless-5-lite-with-35hrs-playback-neckband?rawQuery=Realme+Buds+Wireless+5+Lite+with+35Hrs+Playback+Neckband"
+   }
+  ],
+  "price_date": "2026-12-23",
+  "image": "https://res.cloudinary.com/s6dyu9in/image/upload/v1798013945/thedly/products/realme-buds-wireless-5-lite-neckband.webp"
+ }
+]

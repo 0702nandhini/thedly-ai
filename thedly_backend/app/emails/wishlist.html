@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set shown = products[:12] %}
+{% set link = site ~ "/account?tab=wishlist" %}
+{% block subject %}Your thedly wishlist: {{ products|length }} {{ "product" if products|length == 1 else "products" }} at the best price{% endblock %}
+{% block preview %}{{ shown|map(attribute="name")|join(", ") }}{% endblock %}
+{% block content %}
+{% call ui.text() %}Here’s everything you’ve saved, with the lowest price we found for each one.{% endcall %}
+{{ ui.stats([("Saved", products|length), ("Total", products|sum(attribute="lowest.price")|inr), ("You save", products|sum(attribute="savings")|inr)]) }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {% for p in shown %}
+  {% call ui.row(ui.picture(p, 64), ui.price(p.lowest.price)) %}
+  {{ ui.title(p.name, site ~ "/product/" ~ p.id) }}
+  on {{ stores[p.lowest.platform] }}{% if p.savings %} · <span style="color:#0e8a7b;font-weight:700">save {{ p.savings|inr }}</span>{% endif %}
+  {% endcall %}
+  {% endfor %}
+</table>
+{% if products|length > shown|length %}<p style="margin:16px 0 0;color:#6c7184">and {{ products|length - shown|length }} more in your wishlist</p>{% endif %}
+{{ ui.button("Open my wishlist", link) }}
+{% call ui.note() %}“You save” compares the cheapest store with the next cheapest. Prices can change at any time, so please confirm before you buy.{% endcall %}
+{% endblock %}

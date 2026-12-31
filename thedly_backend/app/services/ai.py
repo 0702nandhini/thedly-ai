@@ -1,0 +1,185 @@
+"""Gemini (primary) + Groq (fallback) text generation, Groq speech-to-text and Gemini embeddings.
+
+Both are called over plain HTTP: their SDKs take seconds to load on a small server that sleeps when idle.
+"""
+
+import json
+import logging
+import math
+from collections.abc import AsyncIterator, Callable
+from datetime import datetime, timedelta, timezone
+from typing import NamedTuple
+
+import httpx
+from pydantic import BaseModel
+
+from app.config import settings
+from app.db import embed_cache
+from app.http import http
+
+log = logging.getLogger("uvicorn.error")
+
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+GEMINI_HEADERS = {"x-goog-api-key": settings.gemini_api_key}
+GROQ_URL = "https://api.groq.com/openai/v1"
+GROQ_HEADERS = {"Authorization": f"Bearer {settings.groq_api_key}"}
+
+TEMPERATURE = 0.4
+MAX_REPLY_TOKENS = 3000
+EMBED_CACHE_LIFE = timedelta(days=90)
+# Spelling hints for speech recognition
+SPEECH_HINTS = ("Shopping question: iPhone, Samsung Galaxy, OnePlus, Pixel, MacBook, ThinkPad, boAt, Sony, "
+                "ANC earbuds, smartwatch, 8 GB RAM, under ₹50,000, Amazon, Flipkart, Myntra.")
+SILENCE_PHRASES = {"", "you", "bye", "thank you", "thanks for watching", "thank you for watching"}  # Whisper's guesses for silence
+
+
+class AIUnavailable(Exception):
+    """Raised when every AI provider fails (rate limit, outage)."""
+
+
+# ── Text ────────────────────────────────────────────────────
+class Provider(NamedTuple):
+    """`request` builds the HTTP call (streamed text, or one JSON answer); `read` takes the text out of a response."""
+    name: str
+    request: Callable[[str, list[dict], bool], dict]
+    read: Callable[[dict], str]
+
+
+def _gemini_request(system: str, messages: list[dict], stream: bool) -> dict:
+    return {
+        "url": f"{GEMINI_URL}/{settings.gemini_model}:" + ("streamGenerateContent?alt=sse" if stream else "generateContent"),
+        "headers": GEMINI_HEADERS,
+        "json": {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [
+                {"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
+                for m in messages
+            ],
+            "generationConfig": {
+                "temperature": TEMPERATURE,
+                **({"maxOutputTokens": MAX_REPLY_TOKENS} if stream else {"responseMimeType": "application/json"}),
+            },
+        },
+    }
+
+
+def _gemini_read(data: dict) -> str:
+    return "".join(
+        part.get("text", "")
+        for candidate in data.get("candidates", [])
+        for part in candidate.get("content", {}).get("parts", [])
+    )
+
+
+def _groq_request(system: str, messages: list[dict], stream: bool) -> dict:
+    return {
+        "url": f"{GROQ_URL}/chat/completions",
+        "headers": GROQ_HEADERS,
+        "json": {
+            "model": settings.groq_model,
+            "messages": [{"role": "system", "content": system}, *messages],
+            "temperature": TEMPERATURE,
+            **({"stream": True, "max_completion_tokens": MAX_REPLY_TOKENS} if stream
+               else {"response_format": {"type": "json_object"}}),
+        },
+    }
+
+
+def _groq_read(data: dict) -> str:
+    return "".join((c.get("delta") or c.get("message") or {}).get("content") or "" for c in data.get("choices", []))
+
+
+PROVIDERS = [Provider("Gemini", _gemini_request, _gemini_read)]
+if settings.groq_api_key:
+    PROVIDERS.append(Provider("Groq", _groq_request, _groq_read))
+
+
+async def stream_text(system: str, messages: list[dict]) -> AsyncIterator[str]:
+    """Yield the reply as it is written: Gemini first, Groq if Gemini fails or stalls before writing anything."""
+    for provider in PROVIDERS:
+        started = False
+        try:
+            async with http.stream("POST", **provider.request(system, messages, True)) as response:
+                response.raise_for_status()
+                async for line in response.aiter_lines():
+                    if line.startswith("data: {") and (text := provider.read(json.loads(line[6:]))):
+                        started = True
+                        yield text
+            if started:
+                return
+            log.warning("%s gave an empty answer", provider.name)
+        except (httpx.HTTPError, ValueError) as exc:
+            log.warning("%s failed: %r", provider.name, exc)
+            if started:  # half an answer can't be continued by another model
+                raise AIUnavailable from exc
+    raise AIUnavailable
+
+
+async def generate[Answer: BaseModel](system: str, prompt: str, shape: type[Answer]) -> Answer:
+    """One answer in the given shape. A provider that fails or breaks the shape is replaced by the next."""
+    for provider in PROVIDERS:
+        try:
+            response = await http.post(**provider.request(system, [{"role": "user", "content": prompt}], False))
+            response.raise_for_status()
+            text = provider.read(response.json()).strip()
+            return shape.model_validate_json(text.removeprefix("```json").removesuffix("```"))
+        except (httpx.HTTPError, ValueError) as exc:
+            log.warning("%s failed: %r", provider.name, exc)
+    raise AIUnavailable
+
+
+# ── Speech ──────────────────────────────────────────────────
+async def transcribe(audio: bytes, extension: str) -> str:
+    """Speech to text in whichever language is spoken. Empty when there is no speech; ValueError for unreadable audio."""
+    if not settings.groq_api_key:
+        raise AIUnavailable
+    try:
+        response = await http.post(
+            f"{GROQ_URL}/audio/transcriptions", headers=GROQ_HEADERS, files={"file": (f"voice.{extension}", audio)},
+            data={"model": settings.groq_speech_model, "prompt": SPEECH_HINTS, "temperature": "0"},
+        )
+        if response.status_code == 400:
+            raise ValueError("Unreadable audio")
+        response.raise_for_status()
+    except httpx.HTTPError as exc:
+        log.error("Speech recognition failed: %r", exc)
+        raise AIUnavailable from exc
+    text = " ".join(response.json()["text"].split())
+    return "" if text.lower().strip(" .!") in SILENCE_PHRASES else text
+
+
+# ── Embeddings ──────────────────────────────────────────────
+def normalize(vector: list[float]) -> list[float]:
+    """Scaled to length 1, so a dot product is the cosine similarity."""
+    norm = math.sqrt(sum(v * v for v in vector)) or 1.0
+    return [v / norm for v in vector]
+
+
+async def embed(texts: list[str], task: str = "RETRIEVAL_DOCUMENT") -> list[list[float]]:
+    model = f"models/{settings.gemini_embed_model}"
+    response = await http.post(
+        f"{GEMINI_URL}/{settings.gemini_embed_model}:batchEmbedContents", headers=GEMINI_HEADERS,
+        json={"requests": [
+            {"model": model, "content": {"parts": [{"text": text}]}, "taskType": task,
+             "outputDimensionality": settings.embed_dim}
+            for text in texts
+        ]},
+    )
+    response.raise_for_status()
+    return [normalize(e["values"]) for e in response.json()["embeddings"]]
+
+
+async def embed_query(text: str) -> list[float] | None:
+    """Embed a search query, cached in MongoDB to save free-tier quota. None when Gemini can't be reached."""
+    key = " ".join(text.lower().split())
+    if cached := await embed_cache.find_one({"_id": key}):
+        return cached["v"]
+    try:
+        [vector] = await embed([key], task="RETRIEVAL_QUERY")
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("Embedding failed: %r", exc)
+        return None
+    await embed_cache.update_one(
+        {"_id": key}, {"$set": {"v": vector, "expires_at": datetime.now(timezone.utc) + EMBED_CACHE_LIFE}}, upsert=True,
+    )
+    return vector

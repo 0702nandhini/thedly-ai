@@ -1,0 +1,51 @@
+{# Shared layout: banner, greeting, content, footer. Tables and inline styles, because email apps ignore modern CSS. #}
+{% import "parts.html" as ui %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{% block subject required %}{% endblock %}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+  <style>
+    :root { color-scheme: light; }
+    a { text-decoration: none; }
+    @media (max-width: 480px) {
+      .outer { padding: 0 !important; }
+      .paper { border-radius: 0 !important; box-shadow: none !important; }
+      .stat { font-size: 16px !important; }
+      .pad { padding-left: 22px !important; padding-right: 22px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#fdf2ea;-webkit-text-size-adjust:100%">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0">{% block preview required %}{% endblock %}{{ "&#8199;&#847; "|safe * 60 }}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf2ea">
+    <tr><td class="outer" align="center" style="padding:32px 12px">
+      <table role="presentation" class="paper" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(120,60,30,.45)">
+        <tr><td style="font-size:0;line-height:0">
+          <a href="{{ site }}"><img src="{{ banner_url }}/{{ template }}.png" width="600" alt="thedly" style="display:block;width:100%;height:auto;border:0;background:#fde0d2;color:#1e2334;font:800 32px/80px {{ ui.display }};text-align:center"></a>
+        </td></tr>
+        <tr><td class="pad" style="padding:36px 40px 40px;color:#1e2334;font:400 15px/1.65 {{ ui.sans }}">
+          <!--content-->
+          <p style="margin:0 0 10px;font:800 24px/1.25 {{ ui.display }};letter-spacing:-.02em">{% block greeting %}Hi {{ name }},{% endblock %}</p>
+          {% block content required %}{% endblock %}
+        </td></tr>
+      </table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+        <tr><td class="pad" align="center" style="padding:26px 40px 8px;color:#6c7184;font:400 12px/1.7 {{ ui.sans }}">
+          <p style="margin:0 0 10px;font-weight:700">
+            {% for path, label in [("/search", "Explore"), ("/compare", "Compare"), ("/finder", "Finder"), ("/assistant", "Ask AI")] %}
+            <a href="{{ site }}{{ path }}" style="color:#1e2334">{{ label }}</a>{% if not loop.last %}<span style="color:#e4cbbb">&nbsp;&nbsp;•&nbsp;&nbsp;</span>{% endif %}
+            {% endfor %}
+          </p>
+          <p style="margin:0">{% block reason %}Sent to {{ email }} because it has a thedly account.{% endblock %}</p>
+          <p style="margin:0">© {{ now.year }} thedly · Search smart. Shop better.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block subject %}Reset your thedly password{% endblock %}
+{% block preview %}Your link works for {{ minutes }} minutes.{% endblock %}
+{% block content %}
+{% call ui.text() %}We got a request to reset your password. Choose a new one and you’ll be signed in straight away.{% endcall %}
+{{ ui.button("Choose a new password", link) }}
+{% call ui.text() %}The link works once and expires in <strong style="color:#1e2334">{{ minutes }} minutes</strong>.{% endcall %}
+{% call ui.note() %}<strong style="color:#1e2334">Didn’t ask for this?</strong> You can ignore this email. Your password stays the same, and nobody can change it without this link.{% endcall %}
+{% endblock %}

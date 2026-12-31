@@ -1,0 +1,474 @@
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ArrowDown, ArrowUp, Check, Copy, CornerDownRight, History, Laptop, MessageSquarePlus, Mic, Pencil, RotateCcw, Scale,
+  Smartphone, Square, ThumbsDown, ThumbsUp, Trash2, TrendingDown, Watch, X,
+} from 'lucide-react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { toast } from 'sonner';
+import AIGlyph from '../components/AIGlyph';
+import { Blob, DotPatch } from '../components/Decor';
+import Markdown, { markdownToText } from '../components/Markdown';
+import { MiniProduct } from '../components/ProductCard';
+import Rail from '../components/Rail';
+import { Button, Page, Script, Sheet, cx } from '../components/ui';
+import VoiceBar from '../components/VoiceBar';
+import { useApp } from '../context/AppContext';
+import { streamApi } from '../lib/api';
+import { MAX_CHATS, loadChats, saveChats } from '../lib/chats';
+import { PLATFORMS, PRICES_CHECKED, timeAgo } from '../lib/format';
+import { useVoice, voiceSupported } from '../lib/voice';
+
+const MAX_INPUT = 1500;
+const STATUS = ['Reading your question', 'Searching the catalog', 'Comparing store prices', 'Writing your answer'];
+const STARTERS = [
+  [Smartphone, 'Find a phone', 'Best camera phone under ₹50,000?'],
+  [Laptop, 'Pick a laptop', 'Which laptop is best for college and coding?'],
+  [Scale, 'Compare', 'Compare the top two ANC earbuds for me'],
+  [Watch, 'Explain a spec', 'What should I look for in a running smartwatch?'],
+];
+
+const uid = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+/** Last 10 turns for the API; must start with a user turn. */
+function toPayload(history) {
+  const msgs = history.filter((m) => m.content && !m.error).map(({ role, content }) => ({ role, content: content.slice(0, 5000) })).slice(-10);
+  while (msgs[0]?.role === 'assistant') msgs.shift();
+  return msgs;
+}
+
+/* ───────────────────────── Conversation state ───────────────────────── */
+
+function useChats(userId) {
+  const [chats, setChats] = useState(() => loadChats(userId));
+  const [activeId, setActiveId] = useState(null);
+  const [streaming, setStreaming] = useState(null);
+  const abortRef = useRef(null);
+  const messages = chats.find((c) => c.id === activeId)?.messages ?? [];
+
+  // Save when a reply starts and ends, not on every streamed word, and when the page is closed or left.
+  const latest = useRef(chats);
+  const savedFor = useRef(null);
+  useEffect(() => {
+    latest.current = chats;
+    if (streaming && savedFor.current === streaming) return;
+    savedFor.current = streaming;
+    saveChats(userId, chats);
+  }, [chats, streaming, userId]);
+  useEffect(() => {
+    const save = () => saveChats(userId, latest.current);
+    window.addEventListener('pagehide', save);
+    return () => { window.removeEventListener('pagehide', save); save(); };
+  }, [userId]);
+
+  // Stop streaming when the page is left (deferred, so StrictMode's dev remount doesn't cancel it).
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      const controller = abortRef.current;
+      setTimeout(() => { if (!mounted.current) controller?.abort(); });
+    };
+  }, []);
+
+  const patchChat = useCallback((chatId, fn) => setChats((list) => list.map((c) => (c.id === chatId ? { ...c, ...fn(c) } : c))), []);
+  const patchMessage = useCallback((chatId, msgId, change) => patchChat(chatId, (c) => ({
+    messages: c.messages.map((m) => (m.id === msgId ? { ...m, ...(typeof change === 'function' ? change(m) : change) } : m)),
+  })), [patchChat]);
+
+  const run = useCallback(async (chatId, history) => {
+    const reply = { id: uid(), role: 'assistant', content: '', pending: true };
+    patchChat(chatId, () => ({ messages: [...history, reply], updated: Date.now() }));
+    setStreaming(reply.id);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    let finished = false;
+    try {
+      await streamApi('/ai/chat', { messages: toPayload(history) }, {
+        signal: controller.signal,
+        onEvent: (e) => {
+          finished = e.type !== 'delta';
+          if (e.type === 'delta') patchMessage(chatId, reply.id, (m) => ({ content: m.content + e.text }));
+          else if (e.type === 'done') patchMessage(chatId, reply.id, { products: e.products, followups: e.followups });
+          else if (e.type === 'error') patchMessage(chatId, reply.id, { error: e.message });
+        },
+      });
+      if (!finished) throw new Error('The connection was interrupted. Please try again.');
+    } catch (err) {
+      patchMessage(chatId, reply.id, err.name === 'AbortError' ? { stopped: true } : { error: err.message });
+    } finally {
+      patchMessage(chatId, reply.id, { pending: false });
+      setStreaming(null);
+      abortRef.current = null;
+    }
+  }, [patchChat, patchMessage]);
+
+  const stop = useCallback(() => abortRef.current?.abort(), []);
+
+  /** Send `text`; `fresh` starts a new conversation, `editing` replaces that message and everything after it. */
+  const send = useCallback((text, { fresh, editing } = {}) => {
+    const content = text.trim().slice(0, MAX_INPUT);
+    if (!content || abortRef.current) return;
+    const message = { id: uid(), role: 'user', content };
+    let chatId = fresh ? null : activeId;
+    if (!chatId) {
+      chatId = uid();
+      setChats((list) => [{ id: chatId, title: content.slice(0, 70), messages: [], updated: Date.now() }, ...list].slice(0, MAX_CHATS));
+      setActiveId(chatId);
+    }
+    const edited = editing ? messages.findIndex((m) => m.id === editing) : -1;
+    run(chatId, [...(fresh ? [] : edited < 0 ? messages : messages.slice(0, edited)), message]);
+  }, [activeId, messages, run]);
+
+  const regenerate = useCallback(() => {
+    const last = messages.findLastIndex((m) => m.role === 'assistant');
+    if (last > 0 && !abortRef.current) run(activeId, messages.slice(0, last));
+  }, [activeId, messages, run]);
+
+  const open = useCallback((id) => { stop(); setActiveId(id); }, [stop]);
+  const remove = useCallback((id) => {
+    const index = chats.findIndex((c) => c.id === id);
+    if (id === activeId) open(null);
+    setChats((list) => list.filter((c) => c.id !== id));
+    const undo = () => setChats((list) => [...list.slice(0, index), chats[index], ...list.slice(index)]);
+    toast('Chat deleted', { action: { label: 'Undo', onClick: undo } });
+  }, [activeId, chats, open]);
+
+  return {
+    chats, activeId, messages, streaming, send, stop, regenerate, open, remove,
+    feedback: (msgId, value) => patchMessage(activeId, msgId, (m) => ({ feedback: m.feedback === value ? null : value })),
+  };
+}
+
+/* ───────────────────────── Pieces ───────────────────────── */
+
+function Thinking() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => Math.min(n + 1, STATUS.length - 1)), 1600);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="flex h-8 items-center" aria-live="polite">
+      <AnimatePresence mode="wait">
+        <motion.span key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="shimmer-text text-sm font-semibold">
+          {STATUS[i]}…
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function IconAction({ label, onClick, active, children }) {
+  return (
+    <button type="button" onClick={onClick} aria-label={label} title={label} aria-pressed={active}
+      className={cx('grid size-8 cursor-pointer place-items-center rounded-full transition pointer-coarse:size-9', active ? 'bg-peach text-ember' : 'text-muted hover:bg-sand hover:text-ink')}>
+      {children}
+    </button>
+  );
+}
+
+function CopyAction({ text }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(markdownToText(text));
+    } catch {
+      return toast.error('Couldn’t copy. Select the text and copy it instead.');
+    }
+    setDone(true);
+    setTimeout(() => setDone(false), 1500);
+  };
+  return <IconAction label={done ? 'Copied' : 'Copy'} onClick={copy}>{done ? <Check className="size-4 text-teal" /> : <Copy className="size-4" />}</IconAction>;
+}
+
+function UserMessage({ message, onEdit, editing, disabled }) {
+  return (
+    <div className={cx('group flex flex-col items-end transition', editing && 'opacity-50')}>
+      <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-[22px] rounded-br-md bg-ink px-4 py-3 text-[15px] leading-relaxed text-white">{message.content}</p>
+      <div className="mt-1 flex gap-0.5 transition pointer-fine:opacity-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:opacity-100">
+        <CopyAction text={message.content} />
+        {!disabled && <IconAction label="Edit message" onClick={() => onEdit(message)}><Pencil className="size-3.5" /></IconAction>}
+      </div>
+    </div>
+  );
+}
+
+function AssistantMessage({ message, last, streaming, onRegenerate, onFeedback, onFollowup }) {
+  const live = streaming === message.id;
+  return (
+    <div className="flex gap-2.5 sm:gap-4">
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-peach sm:size-9">
+        <AIGlyph className="size-5 sm:size-6" thinking={live} />
+      </span>
+      <div className="min-w-0 flex-1 pt-1">
+        {message.error ? (
+          <div className="rounded-2xl border border-danger/25 bg-danger/[.05] p-4 text-sm text-danger">
+            {message.error}
+            {last && <Button size="sm" variant="danger" className="mt-3" onClick={onRegenerate}><RotateCcw className="size-3.5" /> Try again</Button>}
+          </div>
+        ) : live && !message.content ? (
+          <Thinking />
+        ) : (
+          <Markdown text={message.content} streaming={live} />
+        )}
+
+        {message.stopped && <p className="mt-2 text-xs font-medium text-muted">Stopped generating.</p>}
+        {message.products?.length > 0 && (
+          <Rail className="mt-3" rowClassName="gap-3 pb-3 pt-1">
+            {message.products.map((p) => <MiniProduct key={p.id} product={p} note={p.lowest && <>on {PLATFORMS[p.lowest.platform].name}</>} />)}
+          </Rail>
+        )}
+
+        {!live && !message.error && message.content && (
+          <div className="mt-2 flex items-center gap-0.5">
+            <CopyAction text={message.content} />
+            <IconAction label="Good answer" active={message.feedback === 'up'} onClick={() => onFeedback(message.id, 'up')}><ThumbsUp className="size-4" /></IconAction>
+            <IconAction label="Bad answer" active={message.feedback === 'down'} onClick={() => onFeedback(message.id, 'down')}><ThumbsDown className="size-4" /></IconAction>
+            {last && <IconAction label="Regenerate" onClick={onRegenerate}><RotateCcw className="size-4" /></IconAction>}
+          </div>
+        )}
+
+        {last && !live && message.followups?.length > 0 && (
+          <div className="mt-4 flex flex-col items-start gap-2">
+            {message.followups.map((f) => (
+              <button key={f} onClick={() => onFollowup(f)}
+                className="flex cursor-pointer items-center gap-2 rounded-full border border-line-strong/70 bg-paper px-3.5 py-1.5 text-left text-sm text-ink/80 transition hover:border-ink hover:text-ink pointer-coarse:py-2">
+                <CornerDownRight className="size-3.5 shrink-0 text-coral" />{f}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Welcome({ onPick }) {
+  const { user } = useApp();
+  return (
+    <div className="relative flex flex-1 flex-col items-center justify-center text-center sm:py-8 short:py-0">
+      <div className="relative grid size-16 place-items-center sm:size-28 sm:short:hidden">
+        <Blob className="absolute inset-0 size-full animate-spin-slow text-peach" />
+        <AIGlyph className="relative size-9 sm:size-14" />
+      </div>
+      <h2 className="mt-3 font-display text-[1.7rem] font-extrabold leading-tight tracking-tight sm:mt-6 sm:text-4xl sm:short:mt-0 sm:short:text-3xl">
+        {user ? `Hi ${user.name.split(' ')[0]}, ` : 'Hi there, '}<br className="sm:hidden" />
+        <Script className="text-[1.15em]">what are we buying?</Script>
+      </h2>
+      <p className="mt-2 max-w-md text-sm text-muted sm:mt-3 sm:short:mt-1 sm:short:max-w-none">Ask anything about phones, laptops, audio or watches. I answer from thedly’s catalog with real store prices.</p>
+      <div className="mt-5 grid w-full max-w-2xl grid-cols-2 gap-2.5 sm:mt-8 sm:short:mt-4">
+        {STARTERS.map(([Icon, title, prompt]) => (
+          <button key={title} onClick={() => onPick(prompt)}
+            className="card group flex cursor-pointer flex-col items-start gap-2.5 rounded-2xl p-3 text-left transition hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:gap-3 sm:p-4 sm:short:p-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-coral transition group-hover:bg-coral group-hover:text-white"><Icon className="size-4" /></span>
+            <span className="min-w-0">
+              <span className="block text-sm font-bold">{title}</span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-muted sm:text-sm">{prompt}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ChatList({ chats, activeId, onOpen, onRemove }) {
+  if (!chats.length) return <p className="px-3 py-6 text-center text-sm text-muted">Your conversations will appear here.</p>;
+  return (
+    <ul className="space-y-0.5">
+      {chats.map((c) => (
+        <li key={c.id} className="group relative">
+          <button onClick={() => onOpen(c.id)}
+            className={cx('w-full cursor-pointer rounded-2xl px-3 py-2.5 pr-12 text-left transition', c.id === activeId ? 'bg-peach' : 'hover:bg-sand')}>
+            <span className="block truncate text-sm font-semibold">{c.title}</span>
+            <span className="text-[11px] text-muted">{timeAgo(c.updated)}</span>
+          </button>
+          <button onClick={() => onRemove(c.id)} aria-label={`Delete “${c.title}”`}
+            className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-danger/10 hover:text-danger pointer-coarse:size-9 pointer-fine:opacity-0 pointer-fine:focus-visible:opacity-100 pointer-fine:group-hover:opacity-100">
+            <Trash2 className="size-3.5" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ───────────────────────── Page ───────────────────────── */
+
+/** Remounted when the account changes, so nobody sees another person's chats. */
+export default function Assistant() {
+  const { user } = useApp();
+  return <ChatPage key={user?.id ?? 'guest'} userId={user?.id} />;
+}
+
+function ChatPage({ userId }) {
+  const [params, setParams] = useSearchParams();
+  const chat = useChats(userId);
+  const { messages, streaming, send } = chat;
+  const [input, setInput] = useState('');
+  const [editing, setEditing] = useState(null); // id of the sent message being rewritten
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [atBottom, setAtBottom] = useState(true);
+  const scrollRef = useRef(null);
+  const inputRef = useRef(null);
+  const handedOver = useRef(false);
+  const voice = useVoice({
+    onText: (text) => setInput((typed) => [typed.trim(), text].filter(Boolean).join(' ').slice(0, MAX_INPUT)),
+    onError: (message) => toast.error(message),
+  });
+  const talking = voice.status !== 'idle';
+
+  const resize = () => {
+    const el = inputRef.current;
+    if (el) { el.style.height = 'auto'; el.style.height = `${Math.min(el.scrollHeight, 180)}px`; }
+  };
+  useLayoutEffect(resize, [input, talking]);
+
+  // After speaking, the message box is ready to edit or send. Not on touch screens, where that opens the keyboard.
+  const talked = useRef(false);
+  useEffect(() => {
+    if (talked.current && !talking && window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
+    talked.current = talking;
+  }, [talking]);
+
+  // Another chat opens at its latest message; the welcome screen opens at the top.
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    el.scrollTop = chat.activeId ? el.scrollHeight : 0;
+    setAtBottom(true);
+    setEditing(null);
+  }, [chat.activeId]);
+
+  // Follow the answer as it streams, unless the reader scrolled up.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el && atBottom && messages.length) el.scrollTo({ top: el.scrollHeight, behavior: streaming ? 'auto' : 'smooth' });
+  }, [messages, streaming, atBottom]);
+
+  // Questions handed over from the hero or command palette (?q=…) start a fresh chat.
+  useEffect(() => {
+    const q = params.get('q');
+    if (!q || handedOver.current) return;
+    handedOver.current = true;
+    setParams({}, { replace: true });
+    send(q, { fresh: true });
+  }, [params, setParams, send]);
+
+  const submit = (e) => {
+    e?.preventDefault();
+    if (streaming || !input.trim()) return;
+    send(input, { editing });
+    stopEditing();
+    setAtBottom(true);
+  };
+  const stopEditing = () => { setEditing(null); setInput(''); };
+  const ask = (text) => { if (!streaming) { send(text); setAtBottom(true); } };
+  const openChat = (id) => { voice.cancel(); chat.open(id); stopEditing(); setHistoryOpen(false); };
+  const startNew = () => { openChat(null); inputRef.current?.focus(); };
+  const onEdit = ({ id, content }) => { voice.cancel(); setEditing(id); setInput(content); inputRef.current?.focus(); };
+  const onScroll = (e) => {
+    const el = e.currentTarget;
+    setAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 80);
+  };
+  const lastAssistant = messages.findLastIndex((m) => m.role === 'assistant');
+
+  return (
+    <Page className="max-w-[88rem] pb-4 lg:pb-8">
+      <div className="grid h-[calc(100dvh-11.5rem)] min-h-[30rem] grid-cols-1 gap-4 sm:h-[calc(100dvh-13.5rem)] lg:h-[calc(100dvh-9rem)] lg:grid-cols-[290px_minmax(0,1fr)]">
+        <aside className="card hidden min-h-0 flex-col rounded-[28px] p-3 lg:flex">
+          <Button onClick={startNew} className="w-full"><MessageSquarePlus className="size-4" /> New chat</Button>
+          <p className="mt-5 px-3 text-[11px] font-bold uppercase tracking-[.22em] text-muted">Recent</p>
+          <div className="mt-1.5 min-h-0 flex-1 overflow-y-auto">
+            <ChatList chats={chat.chats} activeId={chat.activeId} onOpen={openChat} onRemove={chat.remove} />
+          </div>
+          <div className="relative mt-3 overflow-hidden rounded-2xl bg-ink p-4 text-white">
+            <DotPatch className="absolute -right-2 -top-2 h-16 w-20 text-white/15" />
+            <p className="relative flex items-center gap-2 text-sm font-bold"><TrendingDown className="size-4 text-mint" /> Grounded in real prices</p>
+            <p className="relative mt-1 text-xs text-white/60">Answers use thedly’s catalog, checked {PRICES_CHECKED}. Confirm on the store before buying.</p>
+          </div>
+        </aside>
+
+        <section className="card relative flex min-h-0 flex-col overflow-hidden rounded-[28px]">
+          <header className="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-5">
+            <div className="flex items-center gap-2.5">
+              <Button variant="ghost" size="icon" className="size-9 lg:hidden" onClick={() => setHistoryOpen(true)} aria-label="Chat history"><History className="size-4" /></Button>
+              <span className="grid size-9 place-items-center rounded-full bg-peach"><AIGlyph className="size-6" thinking={Boolean(streaming)} /></span>
+              <div>
+                <p className="text-sm font-bold">thedly AI</p>
+                <p className="flex items-center gap-1.5 text-[11px] text-muted">
+                  <span className={cx('size-1.5 rounded-full', streaming ? 'animate-pulse bg-coral' : 'bg-teal')} />
+                  {streaming ? 'Thinking…' : <>Online<span className="hidden sm:inline"> · catalog-grounded</span></>}
+                </p>
+              </div>
+            </div>
+            {messages.length > 0 && <Button variant="outline" size="sm" onClick={startNew}><MessageSquarePlus className="size-3.5" /> New chat</Button>}
+          </header>
+
+          <div ref={scrollRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-8 sm:py-6 sm:short:py-4">
+            <div role="log" aria-label="Conversation" aria-busy={Boolean(streaming)} className="mx-auto flex min-h-full max-w-3xl flex-col gap-7">
+              {messages.length === 0 ? <Welcome onPick={ask} /> : messages.map((m, i) => (
+                <motion.div key={m.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+                  {m.role === 'user'
+                    ? <UserMessage message={m} onEdit={onEdit} editing={editing === m.id} disabled={Boolean(streaming)} />
+                    : <AssistantMessage message={m} last={i === lastAssistant && i === messages.length - 1} streaming={streaming}
+                        onRegenerate={chat.regenerate} onFeedback={(id, v) => { chat.feedback(id, v); toast.success('Thanks for the feedback'); }} onFollowup={ask} />}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <form onSubmit={submit} className="relative px-3 pb-3 sm:px-6 sm:pb-5">
+            <AnimatePresence>
+              {!atBottom && messages.length > 0 && (
+                <motion.button initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
+                  onClick={() => setAtBottom(true)} aria-label="Jump to latest"
+                  className="absolute -top-12 left-1/2 grid size-9 -translate-x-1/2 cursor-pointer place-items-center rounded-full bg-paper shadow-lift">
+                  <ArrowDown className="size-4" />
+                </motion.button>
+              )}
+            </AnimatePresence>
+            <div className="mx-auto max-w-3xl">
+              {editing && (
+                <p className="mb-2 flex items-center justify-between gap-3 rounded-2xl bg-peach/60 py-1 pl-4 pr-1 text-xs font-semibold">
+                  <span className="flex items-center gap-2"><Pencil className="size-3.5 text-coral" /> Editing: sending replaces the answers below this message</span>
+                  <IconAction label="Cancel editing" onClick={stopEditing}><X className="size-4" /></IconAction>
+                </p>
+              )}
+              <div className="flex items-end gap-2 rounded-[26px] border border-line-strong/70 bg-sand p-2 pl-4 transition focus-within:border-coral/50 focus-within:bg-paper focus-within:ring-4 focus-within:ring-coral/10">
+                {talking && <VoiceBar voice={voice} />}
+                <textarea
+                  hidden={talking}
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value.slice(0, MAX_INPUT))}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) submit(e); }}
+                  rows={1}
+                  enterKeyHint="send"
+                  aria-label="Message thedly AI"
+                  placeholder="Ask about any product…"
+                  className="max-h-44 flex-1 resize-none bg-transparent py-2.5 text-[15px] placeholder:text-muted"
+                />
+                {!talking && voiceSupported && (
+                  <Button variant="ghost" size="icon" className="text-muted hover:text-ink" onClick={voice.start} aria-label="Ask by voice" title="Ask by voice"><Mic className="size-[18px]" /></Button>
+                )}
+                {talking ? null : streaming
+                  ? <Button size="icon" variant="accent" onClick={chat.stop} aria-label="Stop generating"><Square className="size-3.5 fill-current" /></Button>
+                  : <Button type="submit" size="icon" disabled={!input.trim()} aria-label="Send"><ArrowUp className="size-4" /></Button>}
+              </div>
+              <p className="flex justify-between gap-3 px-2 text-[11px] text-muted *:mt-2">
+                <span className="pointer-coarse:hidden">{talking ? 'Enter to finish · Esc to cancel' : 'Enter to send · Shift + Enter for a new line'}</span>
+                {input.length > MAX_INPUT * 0.8 && <span className={cx(input.length >= MAX_INPUT && 'font-semibold text-danger')}>{input.length}/{MAX_INPUT}</span>}
+              </p>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <Sheet open={historyOpen} onClose={() => setHistoryOpen(false)} title="Your chats">
+        <Button onClick={startNew} className="mb-4 w-full"><MessageSquarePlus className="size-4" /> New chat</Button>
+        <ChatList chats={chat.chats} activeId={chat.activeId} onOpen={openChat} onRemove={chat.remove} />
+      </Sheet>
+    </Page>
+  );
+}

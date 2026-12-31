@@ -1,0 +1,2 @@
+# Not needed on the server. (.env files are never uploaded.)
+venv/

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block subject %}Welcome to thedly, {{ name }}{% endblock %}
+{% block preview %}Three quick ways to never overpay again.{% endblock %}
+{% block greeting %}Vanakkam, {{ name }}!{% endblock %}
+{% block content %}
+{% set names = stores.values()|list %}
+{% call ui.text() %}Your account is ready. One search now shows you prices from {{ names[:-1]|join(", ") }} and {{ names[-1] }} side by side. Here’s where to start:{% endcall %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {% for tone, path, label, detail in [
+    ("#fde0d2", "/search", "Save what you love", "Tap the heart on any product to keep it in your wishlist."),
+    ("#fbe9bd", "/search", "Set a target price", "We’ll email you when the best price reaches it."),
+    ("#d9f2ee", "/assistant", "Ask the AI", "Tell it your budget and it suggests what to buy, and where."),
+  ] %}
+  {% set number %}<div style="width:52px;border-radius:16px;background:{{ tone }};color:#1e2334;font:800 22px/52px {{ ui.display }};text-align:center">{{ loop.index }}</div>{% endset %}
+  {% call ui.row(number) %}{{ ui.title(label, site ~ path) }}{{ detail }}{% endcall %}
+  {% endfor %}
+</table>
+{{ ui.button("Start exploring", site ~ "/search") }}
+{% endblock %}

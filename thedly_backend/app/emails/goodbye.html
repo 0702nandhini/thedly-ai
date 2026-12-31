@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block subject %}Your thedly account has been deleted{% endblock %}
+{% block preview %}Your profile, wishlist, alerts and searches are gone.{% endblock %}
+{% block greeting %}Goodbye, {{ name }}{% endblock %}
+{% block content %}
+{% call ui.text() %}As you asked, we’ve deleted your account along with your profile, wishlist, price alerts and search history. This can’t be undone.{% endcall %}
+{% call ui.text() %}Thank you for shopping smart with us. If you ever want to come back, a new account takes less than a minute.{% endcall %}
+{{ ui.button("Come back any time", site ~ "/login?mode=signup") }}
+{% endblock %}
+{% block reason %}Sent to {{ email }} to confirm that its thedly account was deleted.{% endblock %}
