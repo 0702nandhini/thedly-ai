@@ -45,8 +45,13 @@ export function AppProvider({ children }) {
   const refreshUser = useCallback(() => api('/auth/me').then(updateUser).catch(() => {}), [updateUser]);
 
   useEffect(() => {
+    const onStorage = (e) => { if (!e.key || e.key === USER_KEY) setUser(stored(USER_KEY, null)); }; // signed in or out in another tab
     window.addEventListener('thedly:logout', signOut);
-    return () => window.removeEventListener('thedly:logout', signOut);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('thedly:logout', signOut);
+      window.removeEventListener('storage', onStorage);
+    };
   }, [signOut]);
 
   useEffect(() => {

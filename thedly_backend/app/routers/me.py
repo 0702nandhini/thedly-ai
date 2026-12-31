@@ -7,7 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from app.db import alerts, embed_cache, products, searches, users
 from app.schemas import AlertIn
 from app.security import current_user
-from app.services.ai import normalize
+from app.services.ai import normalize, query_key
 from app.services.catalog import LIST_FIELDS, get_product, products_by_ids, public, semantic_scores
 from app.services.mailer import send
 from app.services.price_alerts import notify_price_drops
@@ -105,7 +105,7 @@ async def for_you(user: dict = Depends(current_user)):
     seed_ids = list(dict.fromkeys(wishlist + alert_ids))
     vectors = [d["embedding"] async for d in products.find({"_id": {"$in": seed_ids}}, {"embedding": 1})]
     recent = await searches.find({"user_id": user["_id"]}).sort("ts", -1).limit(5).to_list()
-    vectors += [d["v"] async for d in embed_cache.find({"_id": {"$in": [s["query"] for s in recent]}})]
+    vectors += [d["v"] async for d in embed_cache.find({"_id": {"$in": [query_key(s["query"]) for s in recent]}})]
 
     if not vectors:
         popular = await products.find({}, LIST_FIELDS).sort([("rating", -1), ("rating_count", -1)]).limit(8).to_list()

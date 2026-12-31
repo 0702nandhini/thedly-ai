@@ -4,7 +4,7 @@ import {
   Smartphone, Square, ThumbsDown, ThumbsUp, Trash2, TrendingDown, Watch, X,
 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import AIGlyph from '../components/AIGlyph';
 import { Blob, DotPatch } from '../components/Decor';
@@ -15,7 +15,7 @@ import { Button, Page, Script, Sheet, cx } from '../components/ui';
 import VoiceBar from '../components/VoiceBar';
 import { useApp } from '../context/AppContext';
 import { streamApi } from '../lib/api';
-import { MAX_CHATS, loadChats, saveChats } from '../lib/chats';
+import { MAX_CHATS, chatsKey, loadChats, saveChats, settled } from '../lib/chats';
 import { PLATFORMS, PRICES_CHECKED, timeAgo } from '../lib/format';
 import { PHONE, useFitScreen, useMediaQuery } from '../lib/hooks';
 import { useVoice, voiceSupported } from '../lib/voice';
@@ -39,27 +39,50 @@ function toPayload(history) {
 
 /* ───────────────────────── Conversation state ───────────────────────── */
 
+let lastOpenId = null; // the chat to come back to after opening a product; forgotten on reload
+
 function useChats(userId) {
   const [chats, setChats] = useState(() => loadChats(userId));
-  const [activeId, setActiveId] = useState(null);
+  const [openId, setOpenId] = useState(lastOpenId);
   const [streaming, setStreaming] = useState(null);
-  const abortRef = useRef(null);
-  const messages = chats.find((c) => c.id === activeId)?.messages ?? [];
+  const running = useRef(null); // the reply being written: { chatId, controller }
+  const active = chats.find((c) => c.id === openId);
+  const activeId = active?.id ?? null;
+  const messages = active?.messages ?? [];
+  useEffect(() => { lastOpenId = openId; }, [openId]);
 
   // Save when a reply starts and ends, not on every streamed word, and when the page is closed or left.
   const latest = useRef(chats);
+  const saved = useRef(chats);
   const savedFor = useRef(null);
+  const save = useCallback(() => {
+    if (saved.current === latest.current) return;
+    saved.current = latest.current;
+    saveChats(userId, latest.current);
+  }, [userId]);
   useEffect(() => {
     latest.current = chats;
     if (streaming && savedFor.current === streaming) return;
     savedFor.current = streaming;
-    saveChats(userId, chats);
-  }, [chats, streaming, userId]);
+    save();
+  }, [chats, streaming, save]);
   useEffect(() => {
-    const save = () => saveChats(userId, latest.current);
+    // Another tab saved: take over its chats, so that this one doesn't overwrite them.
+    const onStorage = (e) => {
+      if (!userId || e.key !== chatsKey(userId)) return;
+      const stored = loadChats(userId);
+      const writing = running.current?.chatId;
+      if (!writing) saved.current = stored;
+      setChats((mine) => (writing ? [...mine.filter((c) => c.id === writing), ...stored.filter((c) => c.id !== writing)] : stored));
+    };
+    window.addEventListener('storage', onStorage);
     window.addEventListener('pagehide', save);
-    return () => { window.removeEventListener('pagehide', save); save(); };
-  }, [userId]);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pagehide', save);
+      save();
+    };
+  }, [userId, save]);
 
   // Stop streaming when the page is left (deferred, so StrictMode's dev remount doesn't cancel it).
   const mounted = useRef(true);
@@ -67,8 +90,8 @@ function useChats(userId) {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      const controller = abortRef.current;
-      setTimeout(() => { if (!mounted.current) controller?.abort(); });
+      const task = running.current;
+      setTimeout(() => { if (!mounted.current) task?.controller.abort(); });
     };
   }, []);
 
@@ -79,14 +102,17 @@ function useChats(userId) {
 
   const run = useCallback(async (chatId, history) => {
     const reply = { id: uid(), role: 'assistant', content: '', pending: true };
-    patchChat(chatId, () => ({ messages: [...history, reply], updated: Date.now() }));
+    const task = { chatId, controller: new AbortController() };
+    running.current = task;
     setStreaming(reply.id);
-    const controller = new AbortController();
-    abortRef.current = controller;
+    setChats((list) => { // the chat in use moves to the top
+      const chat = list.find((c) => c.id === chatId);
+      return [{ ...chat, messages: [...history, reply], updated: Date.now() }, ...list.filter((c) => c !== chat)];
+    });
     let finished = false;
     try {
       await streamApi('/ai/chat', { messages: toPayload(history) }, {
-        signal: controller.signal,
+        signal: task.controller.signal,
         onEvent: (e) => {
           finished = e.type === 'done' || e.type === 'error';
           if (e.type === 'delta') patchMessage(chatId, reply.id, (m) => ({ content: m.content + e.text }));
@@ -100,39 +126,50 @@ function useChats(userId) {
       patchMessage(chatId, reply.id, err.name === 'AbortError' ? { stopped: true } : { error: err.message });
     } finally {
       patchMessage(chatId, reply.id, { pending: false });
-      setStreaming(null);
-      abortRef.current = null;
+      if (running.current === task) { // not when a newer question has taken over
+        running.current = null;
+        setStreaming(null);
+      }
     }
-  }, [patchChat, patchMessage]);
+  }, [patchMessage]);
 
-  const stop = useCallback(() => abortRef.current?.abort(), []);
+  const stop = useCallback(() => running.current?.controller.abort(), []);
 
   /** Send `text`; `fresh` starts a new conversation, `editing` replaces that message and everything after it. */
   const send = useCallback((text, { fresh, editing } = {}) => {
     const content = text.trim().slice(0, MAX_INPUT);
-    if (!content || abortRef.current) return;
+    if (!content || (running.current && !fresh)) return;
+    stop();
     const message = { id: uid(), role: 'user', content };
     let chatId = fresh ? null : activeId;
     if (!chatId) {
       chatId = uid();
-      setChats((list) => [{ id: chatId, title: content.slice(0, 70), messages: [], updated: Date.now() }, ...list].slice(0, MAX_CHATS));
-      setActiveId(chatId);
+      setChats((list) => [{ id: chatId, title: content.slice(0, 70), messages: [], updated: Date.now() }, ...list].slice(0, userId ? MAX_CHATS : 1));
+      setOpenId(chatId);
     }
     const edited = editing ? messages.findIndex((m) => m.id === editing) : -1;
     run(chatId, [...(fresh ? [] : edited < 0 ? messages : messages.slice(0, edited)), message]);
-  }, [activeId, messages, run]);
+  }, [activeId, messages, run, stop, userId]);
 
   const regenerate = useCallback(() => {
     const last = messages.findLastIndex((m) => m.role === 'assistant');
-    if (last > 0 && !abortRef.current) run(activeId, messages.slice(0, last));
+    if (last > 0 && !running.current) run(activeId, messages.slice(0, last));
   }, [activeId, messages, run]);
 
-  const open = useCallback((id) => { stop(); setActiveId(id); }, [stop]);
+  /** Opens a chat, or the welcome screen for null. Guests have no list to find a chat in again, so theirs is cleared. */
+  const open = useCallback((id) => {
+    stop();
+    setOpenId(id);
+    if (id || userId || !active) return;
+    setChats([]);
+    const undo = () => { stop(); setChats([settled(active)]); setOpenId(active.id); };
+    toast('Chat cleared', { action: { label: 'Undo', onClick: undo } });
+  }, [active, stop, userId]);
   const remove = useCallback((id) => {
     const index = chats.findIndex((c) => c.id === id);
     if (id === activeId) open(null);
     setChats((list) => list.filter((c) => c.id !== id));
-    const undo = () => setChats((list) => [...list.slice(0, index), chats[index], ...list.slice(index)]);
+    const undo = () => setChats((list) => [...list.slice(0, index), settled(chats[index]), ...list.slice(index)]);
     toast('Chat deleted', { action: { label: 'Undo', onClick: undo } });
   }, [activeId, chats, open]);
 
@@ -258,7 +295,7 @@ function Welcome({ onPick }) {
         {user ? `Hi ${user.name.split(' ')[0]}, ` : 'Hi there, '}<br className="sm:hidden" />
         <Script className="text-[1.15em]">what are we buying?</Script>
       </h2>
-      <p className="mt-2 max-w-md text-sm text-muted sm:mt-3 sm:short:mt-1 sm:short:max-w-none">Ask about phones, laptops, audio or watches in English, தமிழ் or Tanglish. I answer from thedly’s catalog with real store prices.</p>
+      <p className="mt-2 max-w-md text-balance text-sm text-muted sm:mt-3 sm:short:mt-1 sm:short:max-w-none">Ask about phones, laptops, audio or watches in English, தமிழ் or Tanglish. I answer from thedly’s catalog with real store prices.</p>
       <div className="mt-4 grid w-full max-w-2xl grid-cols-2 gap-2 sm:mt-8 sm:gap-2.5 sm:short:mt-4">
         {STARTERS.map(([Icon, title, prompt]) => (
           <button key={title} onClick={() => onPick(prompt)}
@@ -294,6 +331,21 @@ function ChatList({ chats, activeId, onOpen, onRemove }) {
   );
 }
 
+/** Shown to guests in place of the list. */
+function GuestNote() {
+  const link = { as: Link, state: { from: '/assistant' }, size: 'sm' };
+  return (
+    <div className="rounded-2xl bg-peach/60 p-4">
+      <p className="text-sm font-bold">Want to keep your chats?</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink/70">You’re not signed in, so nothing is saved. This chat clears when you close or reload the page.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button {...link} to="/login">Sign in</Button>
+        <Button {...link} to="/login?mode=signup" variant="outline">Join free</Button>
+      </div>
+    </div>
+  );
+}
+
 /* ───────────────────────── Page ───────────────────────── */
 
 /** Remounted when the account changes, so nobody sees another person's chats. */
@@ -314,7 +366,7 @@ function ChatPage({ userId }) {
   const screenRef = useRef(null);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
-  const handedOver = useRef(false);
+  const handedOver = useRef(null);
   const voice = useVoice({
     onText: (text) => setInput((typed) => [typed.trim(), text].filter(Boolean).join(' ').slice(0, MAX_INPUT)),
     onError: (message) => toast.error(message),
@@ -385,8 +437,8 @@ function ChatPage({ userId }) {
   // Questions handed over from the hero or command palette (?q=…) start a fresh chat.
   useEffect(() => {
     const q = params.get('q');
-    if (!q || handedOver.current) return;
-    handedOver.current = true;
+    if (!q || handedOver.current === params) return;
+    handedOver.current = params;
     setParams({}, { replace: true });
     send(q, { fresh: true });
   }, [params, setParams, send]);
@@ -408,6 +460,9 @@ function ChatPage({ userId }) {
     setAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 80);
   };
   const lastAssistant = messages.findLastIndex((m) => m.role === 'assistant');
+  const history = userId
+    ? <ChatList chats={chat.chats} activeId={chat.activeId} onOpen={openChat} onRemove={chat.remove} />
+    : <GuestNote />;
 
   return (
     <Page className="max-w-[88rem] pb-4 max-sm:px-2 lg:pb-8">
@@ -416,10 +471,8 @@ function ChatPage({ userId }) {
         : 'h-[calc(100dvh-10.25rem-env(safe-area-inset-bottom))] min-h-[24rem] gap-4 sm:h-[calc(100dvh-13.5rem)] lg:h-[calc(100dvh-9rem)] lg:grid-cols-[290px_minmax(0,1fr)]')}>
         <aside className={cx('card hidden min-h-0 flex-col rounded-[28px] p-3', !full && 'lg:flex')}>
           <Button onClick={startNew} className="w-full"><MessageSquarePlus className="size-4" /> New chat</Button>
-          <p className="mt-5 px-3 text-[11px] font-bold uppercase tracking-[.22em] text-muted">Recent</p>
-          <div className="mt-1.5 min-h-0 flex-1 overflow-y-auto">
-            <ChatList chats={chat.chats} activeId={chat.activeId} onOpen={openChat} onRemove={chat.remove} />
-          </div>
+          {userId && <p className="mt-5 px-3 text-[11px] font-bold uppercase tracking-[.22em] text-muted">Recent</p>}
+          <div className={cx('min-h-0 flex-1 overflow-y-auto', userId ? 'mt-1.5' : 'mt-3')}>{history}</div>
           <div className="relative mt-3 overflow-hidden rounded-2xl bg-ink p-4 text-white">
             <DotPatch className="absolute -right-2 -top-2 h-16 w-20 text-white/15" />
             <p className="relative flex items-center gap-2 text-sm font-bold"><TrendingDown className="size-4 text-mint" /> Grounded in real prices</p>
@@ -511,7 +564,7 @@ function ChatPage({ userId }) {
 
       <Sheet open={historyOpen} onClose={() => setHistoryOpen(false)} title="Your chats">
         <Button onClick={startNew} className="mb-4 w-full"><MessageSquarePlus className="size-4" /> New chat</Button>
-        <ChatList chats={chat.chats} activeId={chat.activeId} onOpen={openChat} onRemove={chat.remove} />
+        {history}
       </Sheet>
     </Page>
   );

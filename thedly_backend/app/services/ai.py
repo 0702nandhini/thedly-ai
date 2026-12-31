@@ -3,6 +3,7 @@
 Both are called over plain HTTP: their SDKs take seconds to load on a small server that sleeps when idle.
 """
 
+import hashlib
 import json
 import logging
 import math
@@ -192,13 +193,18 @@ async def embed(texts: list[str], task: str = "RETRIEVAL_DOCUMENT") -> list[list
     return [normalize(e["values"]) for e in response.json()["embeddings"]]
 
 
+def query_key(text: str) -> str:
+    """Key of a query in the embedding cache: a hash, so nobody's question is stored as text."""
+    return hashlib.sha256(" ".join(text.lower().split()).encode()).hexdigest()
+
+
 async def embed_query(text: str) -> list[float] | None:
     """Embed a search query, cached in MongoDB to save free-tier quota. None when Gemini can't be reached."""
-    key = " ".join(text.lower().split())
+    key = query_key(text)
     if cached := await embed_cache.find_one({"_id": key}):
         return cached["v"]
     try:
-        [vector] = await embed([key], task="RETRIEVAL_QUERY")
+        [vector] = await embed([text.strip().lower()], task="RETRIEVAL_QUERY")
     except (httpx.HTTPError, ValueError) as exc:
         log.warning("Embedding failed: %r", exc)
         return None

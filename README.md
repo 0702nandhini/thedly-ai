@@ -110,7 +110,7 @@ The first words arrived in about **2.5 seconds** (median of 7 questions, 31 Dec 
 | **Frontend** | React 19, Vite, Tailwind CSS 4, Motion, Recharts |
 | **Services** | Firebase (Google sign-in), Brevo (emails), Cloudinary (images) |
 
-**Accounts are protected too:** bcrypt passwords, a lock after five wrong attempts, reset links that work once, sign-out on every device, and data export and deletion.
+**Accounts are protected too:** bcrypt passwords, a lock after five wrong attempts, reset links that work once, sign-out on every device, and data export and deletion. Guest chats are never saved.
 
 ## Run it yourself
 
