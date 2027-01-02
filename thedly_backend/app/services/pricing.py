@@ -1,8 +1,10 @@
 """Store prices and the 90-day price history.
 
-Current prices are real store prices captured on the catalog's `price_date`.
+Current prices are real store prices captured on the catalog's `price_date`, or, for a
+listing with a `seen` date, found through a web search that day (shown as approximate).
+A listing with `differs` is another version of the product, e.g. with more storage.
 There is no live store API, so the history before that date is a deterministic
-simulation that always ends exactly at the real current price.
+simulation that always ends exactly at the current price.
 """
 
 import random
@@ -32,8 +34,8 @@ def _simulated(pid: str, platform: str, current: int, offset: int) -> int:
 
 
 def summarize(listings: list[dict]) -> tuple[dict, int]:
-    """Lowest listing and the saving versus the next-cheapest store."""
-    ordered = sorted(listings, key=lambda item: item["price"])
+    """Lowest listing and the saving versus the next-cheapest store, for the same version of the product."""
+    ordered = sorted((item for item in listings if "differs" not in item), key=lambda item: item["price"])
     lowest = {"platform": ordered[0]["platform"], "price": ordered[0]["price"]}
     savings = ordered[1]["price"] - ordered[0]["price"] if len(ordered) > 1 else 0
     return lowest, savings

@@ -5,6 +5,9 @@ The catalog holds real store prices captured on each product's `price_date`,
 with official product images hosted on Cloudinary. Re-running updates it in
 place, so the live site never shows an empty catalog, and emails
 everyone whose target price has now been reached.
+
+Every product needs prices from at least two stores. If one has fewer, nothing is
+loaded and its name is printed.
 """
 
 import asyncio
@@ -24,6 +27,7 @@ from app.services.price_alerts import notify_price_drops
 from app.services.pricing import summarize
 
 CATALOG_FILE = Path(__file__).resolve().parent.parent / "data" / "catalog.json"
+MIN_STORES = 2  # a comparison needs at least two prices
 
 
 def build_product(item: dict) -> dict:
@@ -56,7 +60,10 @@ async def ensure_vector_index() -> None:
 
 
 async def main() -> None:
-    docs = [build_product(item) for item in json.loads(CATALOG_FILE.read_text(encoding="utf-8"))]
+    catalog = json.loads(CATALOG_FILE.read_text(encoding="utf-8"))
+    if single := [item["name"] for item in catalog if len(item["listings"]) < MIN_STORES]:
+        raise SystemExit(f"Nothing loaded. Add a second store price for: {', '.join(single)}.")
+    docs = [build_product(item) for item in catalog]
     vectors = await embed([embedding_text(d) for d in docs])
     for doc, vector in zip(docs, vectors):
         doc["embedding"] = vector

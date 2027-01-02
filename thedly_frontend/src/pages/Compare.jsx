@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Crown, Plus, Scale, Search, Star, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import AIGlyph from '../components/AIGlyph';
@@ -11,7 +11,8 @@ import { Button, Chip, Empty, LoadError, Page, PageHeader, PlatformDot, Script, 
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
 import { categoryOf, inr, PLATFORMS, toggleItem } from '../lib/format';
-import { useApi, useDebounced } from '../lib/hooks';
+import { useApi, useDebounced, useSessionState } from '../lib/hooks';
+import { explorePath } from '../lib/nav';
 
 /** Each slot gets a letter and colour, repeated in every row so columns are easy to follow. */
 const SLOTS = [
@@ -106,12 +107,13 @@ function ProductSlot({ product: p, index, winner, label, onRemove }) {
 
 function Verdict({ products, verdict, setVerdict }) {
   const priorities = categoryOf(products[0]?.category).priorities.slice(0, 5);
-  const [picked, setPicked] = useState([]);
-  const [extra, setExtra] = useState('');
+  const [chosen, setChosen] = useSessionState('thedly_compare_priorities', []);
+  const [extra, setExtra] = useSessionState('thedly_compare_extra', '');
+  const picked = chosen.filter((p) => priorities.includes(p)); // other categories have other priorities
   const [thinking, setThinking] = useState(false);
   const answer = useRef(null);
   const winner = products.find((p) => p.id === verdict?.winner_id);
-  const toggle = (p) => setPicked((list) => toggleItem(list, p));
+  const toggle = (p) => setChosen(toggleItem(picked, p));
 
   // On phones the answer sits below the button: bring it into view as it appears.
   const showAnswer = () => answer.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -223,7 +225,7 @@ function Row({ label, cells, badge }) {
 }
 
 function SpecSheet({ products }) {
-  const [onlyDiff, setOnlyDiff] = useState(false);
+  const [onlyDiff, setOnlyDiff] = useSessionState('thedly_compare_diff', false);
   const best = (values, pick) => { const target = pick(...values); return values.map((v) => values.length > 1 && v === target && values.filter((x) => x === target).length < values.length); };
   const prices = products.map((p) => p.lowest.price);
   const ratings = products.map((p) => p.rating);
@@ -261,8 +263,8 @@ export default function Compare() {
   const { compare, toggleCompare, clearCompare } = useApp();
   const ids = compare.map((c) => c.id).join(',');
   const { data, error, reload } = useApi(ids ? `/products/compare?ids=${ids}` : null);
-  const [verdict, setVerdict] = useState(null);
-  useEffect(() => { setVerdict(null); }, [ids]);
+  const [answer, setAnswer] = useSessionState('thedly_compare_verdict', null);
+  const verdict = answer?.ids === ids ? answer : null; // a verdict only counts for the products it compared
 
   const products = compare.map((c) => data?.find((p) => p.id === c.id)).filter(Boolean);
   const loading = ids && !data;
@@ -278,7 +280,7 @@ export default function Compare() {
 
       {compare.length === 0 ? (
         <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 lg:grid-cols-[1fr_1.2fr]">
-          <Empty icon={Scale} title="Start a face-off" action={<Button as={Link} to="/search">Browse products</Button>}>
+          <Empty icon={Scale} title="Start a face-off" action={<Button as={Link} to={explorePath()}>Browse products</Button>}>
             Tap the compare icon on any product card — or add one right here.
           </Empty>
           <AddSlot index={0} />
@@ -308,7 +310,7 @@ export default function Compare() {
 
           {products.length >= 2 ? (
             <>
-              <Verdict products={products} verdict={verdict} setVerdict={setVerdict} />
+              <Verdict products={products} verdict={verdict} setVerdict={(result) => setAnswer(result && { ...result, ids })} />
               <SpecSheet products={products} />
             </>
           ) : !loading && (

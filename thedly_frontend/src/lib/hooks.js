@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { api } from './api';
+import { persist, SESSION, stored } from './storage';
 
 /** GET `path` (skips when falsy). Returns { data, loading, error, reload }. */
 export function useApi(path) {
@@ -18,6 +19,13 @@ export function useApi(path) {
   }, [path, tick]);
 
   return { ...state, reload: useCallback(() => setTick((t) => t + 1), []) };
+}
+
+/** useState that survives leaving the page (and a reload) until the tab is closed. */
+export function useSessionState(key, initial) {
+  const [value, setValue] = useState(() => stored(key, initial, SESSION));
+  useEffect(() => persist(key, value, SESSION), [key, value]);
+  return [value, setValue];
 }
 
 /** Unique id that is safe inside an SVG `url(#…)`. */

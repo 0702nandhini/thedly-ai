@@ -2,15 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { api, TOKEN_KEY } from '../lib/api';
+import { persist, stored } from '../lib/storage';
 
 const USER_KEY = 'thedly_user';
 const COMPARE_KEY = 'thedly_compare';
 const RECENT_KEY = 'thedly_recent';
 const AppContext = createContext(null);
-const stored = (key, fallback) => {
-  try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch { return fallback; }
-};
-const persist = (key, value) => (value == null ? localStorage.removeItem(key) : localStorage.setItem(key, JSON.stringify(value)));
 
 const CARD_FIELDS = ['id', 'name', 'brand', 'category', 'variant', 'image', 'rating', 'rating_count', 'lowest', 'listings', 'savings'];
 const cardOf = (p) => Object.fromEntries(CARD_FIELDS.map((k) => [k, p[k]]));
@@ -20,13 +17,22 @@ export function AppProvider({ children }) {
   const [user, setUser] = useState(() => stored(USER_KEY, null));
   const [wishlist, setWishlist] = useState(() => new Set());
   const [compare, setCompare] = useState(() => stored(COMPARE_KEY, []));
-  const [recent, setRecent] = useState(() => stored(RECENT_KEY, []));
+  const [recent, setRecent] = useState(() => stored(RECENT_KEY, []).filter((p) => p.listings?.length > 1)); // drops cards saved before every product had two stores
   const [paletteOpen, setPaletteOpen] = useState(false);
   const signedIn = Boolean(user);
 
   useEffect(() => persist(USER_KEY, user), [user]);
   useEffect(() => persist(COMPARE_KEY, compare), [compare]);
   useEffect(() => persist(RECENT_KEY, recent), [recent]);
+
+  // A product that has left the catalog would otherwise hold a compare slot for ever.
+  useEffect(() => {
+    const ids = compare.map((p) => p.id);
+    if (!ids.length) return;
+    api(`/products/compare?ids=${ids.join(',')}`)
+      .then((found) => setCompare((list) => list.filter((p) => !ids.includes(p.id) || found.some((f) => f.id === p.id))))
+      .catch(() => {});
+  }, []); // once, when the site opens
 
   const signOut = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);

@@ -4,7 +4,7 @@ from pymongo.errors import OperationFailure
 from app.db import products
 
 VECTOR_INDEX = "product_vector"
-PLATFORM_NAMES = {"amazon": "Amazon", "flipkart": "Flipkart", "myntra": "Myntra"}
+PLATFORM_NAMES = {"amazon": "Amazon", "flipkart": "Flipkart", "myntra": "Myntra", "reliance": "Reliance Digital"}
 DETAIL_FIELDS = {"embedding": 0, "ai": 0}
 LIST_FIELDS = {**DETAIL_FIELDS, "specs": 0, "summary": 0}
 
@@ -51,10 +51,15 @@ async def semantic_scores(vector: list[float], limit: int = 20, category: str | 
     return _cosine_ranked(vector, docs, limit)
 
 
+def store_name(listing: dict) -> str:
+    """Store name for AI prompts, with a note when it sells another version, e.g. one with more storage."""
+    return PLATFORM_NAMES[listing["platform"]] + (f" ({listing['differs']})" if "differs" in listing else "")
+
+
 def brief(doc: dict, with_id: bool = True) -> str:
     """Compact one-line product description used as AI context. The id is for answers that must refer to products by it."""
     specs = "; ".join(f"{s['label']}: {s['value']}" for s in doc.get("specs", []))
-    stores = ", ".join(f"{PLATFORM_NAMES[l['platform']]} ₹{l['price']:,}" for l in doc["listings"])
+    stores = ", ".join(f"{store_name(l)} ₹{l['price']:,}" for l in doc["listings"])
     variant = f" | {doc['variant']}" if doc.get("variant") else ""
     label = f"[{doc['_id']}] " if with_id else ""
     return (f"{label}{doc['name']}{variant} | {doc['category']} | prices: {stores} | "

@@ -8,7 +8,7 @@
   <a href="https://thedly-api.fastapicloud.dev/docs"><img src="docs/images/button-api.webp" alt="API docs" height="44"></a>
 </p>
 
-**thedly** compares phones, laptops, audio and smartwatches across Amazon, Flipkart and Myntra, and tells you which one to buy. You ask the way you would ask a friend, by typing or by voice, in English, Tamil, Tanglish (Tamil in English letters) or another language.
+**thedly** compares phones, laptops, audio and smartwatches across Amazon, Flipkart, Myntra and Reliance Digital, and tells you which one to buy. You ask the way you would ask a friend, by typing or by voice, in English, Tamil, Tanglish (Tamil in English letters) or another language.
 
 It is a full-stack **RAG application** (retrieval-augmented generation): the AI looks up real products first, then answers from what it found. The name comes from **தேடல்** (*thedal*), Tamil for "search".
 
@@ -138,4 +138,4 @@ Ready to put it online? Follow the [deployment guide](docs/DEPLOYMENT.md).
 
 ## About the data
 
-The catalog has 73 real products from 26 brands. Store prices were checked on 23 Dec 2026 and are not live, because these stores have no free price API. The 90-day price history is simulated and ends at the real price. The app says so wherever it matters.
+The catalog has 73 real products, each with prices from at least two stores. Prices were collected from 23 Dec 2026 to 2 Jan 2027 and are not live, because these stores have no free price API. Prices found through a web search are marked as approximate, and two laptops compare with a larger-storage version, which the page points out. The 90-day price history is simulated and ends at the current price. The app says so wherever it matters.

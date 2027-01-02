@@ -1,8 +1,8 @@
 import { motion } from 'motion/react';
-import { Heart, Scale } from 'lucide-react';
+import { Check, Heart, Plus, Scale } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { categoryOf, inr, PLATFORMS } from '../lib/format';
+import { categoryOf, inr, PLATFORMS, sameVersion } from '../lib/format';
 import ProductImage from './ProductImage';
 import Rail from './Rail';
 import { Stars, cx } from './ui';
@@ -39,13 +39,18 @@ function StoreStack({ listings, className }) {
   );
 }
 
-/** Sized by its own width, not the screen's: compact when two share a phone row, roomier from `@card` up. */
-export default function ProductCard({ product, index = 0 }) {
+/**
+ * Sized by its own width, not the screen's: compact when two share a phone row, roomier from `@card` up.
+ * `selection` ({ active, toggle }) adds a select button.
+ */
+export default function ProductCard({ product, index = 0, selection }) {
   const { wishlist, toggleWishlist, compare, toggleCompare } = useApp();
   const { lowest, listings } = product;
   const saved = wishlist.has(product.id);
   const comparing = compare.some((p) => p.id === product.id);
-  const highest = Math.max(...listings.map((l) => l.price));
+  const same = sameVersion(listings);
+  const highest = Math.max(...same.map((l) => l.price));
+  const tied = same.length > 1 && highest === lowest.price;
 
   return (
     <motion.div
@@ -54,7 +59,10 @@ export default function ProductCard({ product, index = 0 }) {
       transition={{ duration: 0.45, delay: Math.min(index, 8) * 0.04 }}
       className="@container h-full"
     >
-      <div className="card group relative flex h-full flex-col rounded-[22px] p-1.5 transition duration-300 hover:-translate-y-1 hover:shadow-lift @card:rounded-[28px] @card:p-2">
+      <div className={cx(
+        'card group relative flex h-full flex-col rounded-[22px] p-1.5 transition duration-300 hover:-translate-y-1 hover:shadow-lift @card:rounded-[28px] @card:p-2',
+        selection?.active && 'outline-2 outline-coral',
+      )}>
         <Link to={`/product/${product.id}`} className="absolute inset-0 z-0 rounded-[inherit]" aria-label={product.name} />
 
         <div className="relative">
@@ -89,11 +97,21 @@ export default function ProductCard({ product, index = 0 }) {
             <p className="font-display text-lg font-extrabold leading-none tracking-tight @card:text-2xl @card:leading-none">{inr(lowest.price)}</p>
             <StoreStack listings={listings} className="@max-[9.5rem]:hidden @card:row-span-2 @card:self-end" />
             <p className="col-span-2 mt-1 truncate text-[11px] text-muted @card:col-span-1 @card:mt-1.5 @card:text-xs">
-              {highest > lowest.price ? <span className="line-through decoration-coral">{inr(highest)}</span> : 'Best price'}
-              {' '}on <span className="font-semibold text-ink/80">{PLATFORMS[lowest.platform].name}</span>
+              {highest > lowest.price ? <span className="line-through decoration-coral">{inr(highest)}</span> : tied ? 'Same' : 'Best price'}
+              {' '}{tied ? 'in' : 'on'} <span className="font-semibold text-ink/80">{tied ? `${same.length} stores` : PLATFORMS[lowest.platform].name}</span>
             </p>
           </div>
         </div>
+
+        {selection && (
+          <button type="button" onClick={selection.toggle} aria-pressed={selection.active} aria-label={`Select ${product.name}`}
+            className={cx(
+              'relative z-10 flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-bold transition',
+              selection.active ? 'bg-coral text-white hover:bg-ember' : 'bg-sand text-ink hover:bg-peach',
+            )}>
+            {selection.active ? <><Check className="size-3.5" strokeWidth={3} /> Selected</> : <><Plus className="size-3.5" /> Select</>}
+          </button>
+        )}
       </div>
     </motion.div>
   );

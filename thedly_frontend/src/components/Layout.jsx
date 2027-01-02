@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { useApp } from '../context/AppContext';
 import { categoryOf, cloudinary, inr, PLATFORMS, PRICES_CHECKED, TRENDING } from '../lib/format';
 import { useApi, useDismiss, useScrolled } from '../lib/hooks';
-import { ACCOUNT_SECTIONS, accountPath, NAV_LINKS, searchPath } from '../lib/nav';
+import { ACCOUNT_SECTIONS, accountPath, searchPath, useNavLinks } from '../lib/nav';
 import AIGlyph from './AIGlyph';
 import { DotPatch, Triangles } from './Decor';
 import Logo, { LogoMark, Wordmark } from './Logo';
@@ -150,6 +150,7 @@ function GuestActions() {
 export function Navbar() {
   const { user } = useApp();
   const { pathname } = useLocation();
+  const links = useNavLinks();
   const scrolled = useScrolled();
   const [mega, setMega] = useState(false);
   useEffect(() => setMega(false), [pathname]);
@@ -162,10 +163,10 @@ export function Navbar() {
         scrolled ? 'glass' : 'border border-transparent',
       )}>
         <Logo className="mr-6" />
-        {NAV_LINKS.map(({ to, label, icon: Icon }) => {
-          const explore = to === '/search';
+        {links.map(({ to, label, icon: Icon }) => {
+          const explore = label === 'Explore';
           return (
-            <div key={to} className="relative" {...(explore && { onMouseEnter: () => setMega(true), onMouseLeave: () => setMega(false) })}>
+            <div key={label} className="relative" {...(explore && { onMouseEnter: () => setMega(true), onMouseLeave: () => setMega(false) })}>
               <NavLink to={to} className="relative flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-ink/70 transition hover:text-ink">
                 {({ isActive }) => (
                   <>
@@ -222,7 +223,7 @@ function DockItem({ to, label, icon: Icon, badge, end }) {
 
 export function MobileDock() {
   const { user, compare } = useApp();
-  const [explore, compareLink, , ai] = NAV_LINKS;
+  const [explore, compareLink, , ai] = useNavLinks();
   return (
     <nav className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-white bg-paper/85 px-2 shadow-[0_-10px_30px_-20px_rgba(120,60,30,.5)] backdrop-blur-xl lg:hidden">
       <div className="mx-auto flex max-w-md items-end">
@@ -268,6 +269,7 @@ function FooterLinks({ title, links }) {
 export function Footer() {
   const { user, compare } = useApp();
   const { pathname } = useLocation();
+  const links = useNavLinks();
   const account = [
     user ? { to: accountPath('overview'), label: 'My profile' } : { to: '/login', label: 'Sign in' },
     { to: accountPath('wishlist'), label: 'Wishlist' },
@@ -292,7 +294,7 @@ export function Footer() {
         </div>
         {/* Phones: one panel with the three columns side by side. md+: `contents` hands them to the outer grid. */}
         <div className="grid grid-cols-3 divide-x divide-white/10 rounded-3xl bg-white/[.05] py-5 md:contents md:divide-x-0">
-          <FooterLinks title="Product" links={NAV_LINKS} />
+          <FooterLinks title="Product" links={links} />
           <FooterLinks title="Account" links={account} />
           <FooterColumn title={<>Stores<span className="hidden md:inline"> compared</span></>}>
             {Object.entries(PLATFORMS).map(([key, { name }]) => (

@@ -306,7 +306,7 @@ function Bento({ product }) {
   const tiles = [
     {
       to: '/search', span: 'sm:col-span-2 lg:col-span-4', tone: 'bg-paper card', icon: Scale, title: 'One search. Every store.',
-      text: 'The same model on Amazon, Flipkart and Myntra, side by side, with the cheapest highlighted.',
+      text: 'The same product in different stores, side by side, with the cheapest highlighted.',
       visual: product ? <PriceBars listings={product.listings} compact /> : <div className="skeleton h-32 rounded-2xl" />,
     },
     {

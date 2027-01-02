@@ -15,7 +15,7 @@
 {{ ui.stats([("Your target", target|inr), ("Best price", best.price|inr), ("Store", stores[best.platform])]) }}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
   {% for item in product.listings|sort(attribute="price") %}
-  {% call ui.row(ui.price(item.price), ui.title("View ›", item.url)) %}on {{ stores[item.platform] }}{% endcall %}
+  {% call ui.row(ui.price(item.price), ui.title("View ›", item.url)) %}on {{ stores[item.platform] }}{% if item.seen is defined %} · approx.{% endif %}{% if item.differs is defined %} · {{ item.differs }}{% endif %}{% endcall %}
   {% endfor %}
 </table>
 {{ ui.button("See the full comparison", link) }}

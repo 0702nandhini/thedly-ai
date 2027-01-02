@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from app.db import products
 from app.schemas import ChatIn, CompareIn, Insights, PriceInsight, RecommendIn, Recommendation, Verdict
 from app.services.ai import AIUnavailable, embed_query, generate, stream_text, transcribe
-from app.services.catalog import DETAIL_FIELDS, PLATFORM_NAMES, brief, get_product, products_by_ids, semantic_scores
+from app.services.catalog import DETAIL_FIELDS, brief, get_product, products_by_ids, semantic_scores, store_name
 from app.services.limits import Visitor, limited, spend
 from app.services.pricing import price_history
 
@@ -44,7 +44,7 @@ async def _context(query: str, limit: int, category: str | None = None, extra: d
 FOLLOWUPS = "[[FOLLOWUPS]]"
 MARKER = re.compile(r"\[\[\s*\w*\s*\]*")  # small models sometimes misspell it
 CHAT_RULES = f"""You are thedly AI, the shopping assistant inside thedly, an Indian price-comparison app for \
-smartphones, laptops, audio and smartwatches on Amazon, Flipkart and Myntra. Answer like a knowledgeable friend: clear, direct, genuinely useful.
+smartphones, laptops, audio and smartwatches on Amazon, Flipkart, Myntra and Reliance Digital. Answer like a knowledgeable friend: clear, direct, genuinely useful.
 
 How to answer:
 - Write GitHub-flavoured Markdown. Short paragraphs. Use ### headings only for longer answers, bullet or numbered \
@@ -282,13 +282,13 @@ def _insights_prompt(product: dict) -> str:
 def _price_prompt(product: dict) -> str:
     _, stats = price_history(product)
     lines = "\n".join(
-        f"{PLATFORM_NAMES[p]}: now ₹{s['current']:,}, 90-day low ₹{s['low']:,}, high ₹{s['high']:,}, "
+        f"{store_name(l)}: now ₹{s['current']:,}, 90-day low ₹{s['low']:,}, high ₹{s['high']:,}, "
         f"average ₹{s['avg']:,}, a week ago ₹{s['week_ago']:,}"
-        for p, s in stats.items()
+        for l in product["listings"] for s in [stats[l["platform"]]]
     )
     return (
         f"Explain the 90-day price trend of {product['name']} in simple words and advise the shopper.\n"
-        'JSON shape: {"summary": "2-3 sentences on the trend and which platform is cheapest", '
+        'JSON shape: {"summary": "2-3 sentences on the trend and which platform is cheapest; if a store sells another version, say so", '
         '"advice": "Buy now" | "Fair price" | "Wait for a drop", "tip": "one short actionable tip"}'
         f"\n\nPRICE DATA:\n{lines}"
     )

@@ -69,8 +69,8 @@ Collect these values for the backend:
 
 ## Updating prices
 
-1. In `thedly_backend/data/catalog.json`, change the prices and each product's `price_date`.
-2. Put the same date in `PRICES_CHECKED`, in `thedly_frontend/src/lib/format.js`.
+1. In `thedly_backend/data/catalog.json`, change the prices and each product's `price_date`. Give a price found through a web search a `seen` date, so the site marks it as approximate. Every product needs at least two stores, or the seed stops and names the ones that don't.
+2. Put the new date in `PRICES_CHECKED`, in `thedly_frontend/src/lib/format.js`.
 3. Set `FRONTEND_URL` in your local `.env` to the live address, then run the seed again.
 
 > [!IMPORTANT]

@@ -9,14 +9,15 @@ import { toast } from 'sonner';
 import ProductCard, { ProductRow } from '../components/ProductCard';
 import ProductImage from '../components/ProductImage';
 import Rail from '../components/Rail';
+import WishlistTotals from '../components/WishlistTotals';
 import AIGlyph from '../components/AIGlyph';
 import { DotPatch } from '../components/Decor';
 import { Avatar, Button, CardSkeleton, Chip, Empty, Field, GoogleIcon, LoadError, NewPasswordFields, Page, PasswordInput, Script, Sheet, cx, grid, newPasswordReady } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
 import { clearChats } from '../lib/chats';
-import { CATEGORIES, inr, longDate, timeAgo, toggleItem } from '../lib/format';
-import { useApi } from '../lib/hooks';
+import { CATEGORIES, inr, longDate, plural, timeAgo, toggleItem } from '../lib/format';
+import { useApi, useSessionState } from '../lib/hooks';
 import { ACCOUNT_SECTIONS, accountPath, searchPath } from '../lib/nav';
 
 const PROFILE_FIELDS = ['name', 'phone', 'location', 'bio', 'interests'];
@@ -66,8 +67,9 @@ function Section({ icon: Icon, title, description, children, danger }) {
   );
 }
 
-function ProductGrid({ items, loading }) {
-  return <div className={grid}>{loading ? <CardSkeleton count={4} /> : items.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>;
+/** `selectionFor(product)` makes the cards selectable. */
+function ProductGrid({ items, loading, selectionFor }) {
+  return <div className={grid}>{loading ? <CardSkeleton count={4} /> : items.map((p, i) => <ProductCard key={p.id} product={p} index={i} selection={selectionFor?.(p)} />)}</div>;
 }
 
 /* ───────────────────────── Panels ───────────────────────── */
@@ -140,7 +142,10 @@ function Wishlist() {
   const { user, wishlist } = useApp();
   const { data, loading, error, reload } = useApi('/me/wishlist');
   const [sending, setSending] = useState(false);
+  const [selectedIds, setSelectedIds] = useSessionState('thedly_wishlist_selected', []);
   const items = (data ?? []).filter((p) => wishlist.has(p.id));
+  const selected = items.filter((p) => selectedIds.includes(p.id));
+  const selectionFor = (p) => ({ active: selectedIds.includes(p.id), toggle: () => setSelectedIds((ids) => toggleItem(ids, p.id)) });
   const emailList = async () => {
     setSending(true);
     await run(() => api('/me/wishlist-email', { method: 'POST' }), `Wishlist sent to ${user.email}`);
@@ -148,11 +153,12 @@ function Wishlist() {
   };
   return (
     <>
-      <PanelHeader title="Wishlist" action={items.length > 0 && <Button variant="outline" size="sm" loading={sending} onClick={emailList}>{!sending && <Mail className="size-3.5" />} Email me this list</Button>}>{items.length} saved {items.length === 1 ? 'product' : 'products'}</PanelHeader>
+      <PanelHeader title="Wishlist" action={items.length > 0 && <Button variant="outline" size="sm" loading={sending} onClick={emailList}>{!sending && <Mail className="size-3.5" />} Email me this list</Button>}>{plural(items.length, 'saved product')}</PanelHeader>
+      {items.length > 0 && <WishlistTotals items={items} selected={selected} onSelect={setSelectedIds} />}
       {error ? <LoadError title="Couldn’t load your wishlist" error={error} onRetry={reload} />
         : !loading && items.length === 0
         ? <Empty icon={Heart} title="Your wishlist is empty" action={<Button as={Link} to="/search">Discover products</Button>}>Tap the heart on any product to save it here.</Empty>
-        : <ProductGrid items={items} loading={loading} />}
+        : <ProductGrid items={items} loading={loading} selectionFor={selectionFor} />}
     </>
   );
 }

@@ -7,7 +7,7 @@ import Select from '../components/Select';
 import { AIBadge, Button, CardSkeleton, Chip, Empty, Eyebrow, LoadError, Page, PageHeader, PlatformDot, Script, Sheet, cx, grid } from '../components/ui';
 import { inr, PLATFORMS, toggleItem } from '../lib/format';
 import { PHONE, useApi, useMediaQuery } from '../lib/hooks';
-import { searchPath } from '../lib/nav';
+import { rememberExplore, searchPath } from '../lib/nav';
 
 const SORTS = [
   { key: 'relevance', label: 'Best match' }, { key: 'price_asc', label: 'Price: low to high' }, { key: 'price_desc', label: 'Price: high to low' },
@@ -96,6 +96,7 @@ function Shelves({ products }) {
 
 export default function Search() {
   const [params, setParams] = useSearchParams();
+  useEffect(() => rememberExplore(params), [params]);
   const [drawer, setDrawer] = useState(false);
   const q = params.get('q') || '';
   const [input, setInput] = useState(q);

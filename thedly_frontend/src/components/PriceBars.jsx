@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { inr, PLATFORMS } from '../lib/format';
+import { approxNote, inr, PLATFORMS } from '../lib/format';
 import { PlatformDot, cx } from './ui';
 
 /**
@@ -14,7 +14,7 @@ export default function PriceBars({ listings, action, showTitle, compact, delay 
   return (
     <div className={compact ? 'space-y-2' : 'space-y-2.5'}>
       {sorted.map((l, i) => {
-        const best = i === 0 && sorted.length > 1;
+        const best = l.price === min && max > min;
         return (
           <motion.div
             key={l.platform}
@@ -28,11 +28,12 @@ export default function PriceBars({ listings, action, showTitle, compact, delay 
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
-                  <PlatformDot platform={l.platform} />
-                  {PLATFORMS[l.platform].name}
+                  <span className="flex items-center gap-2"><PlatformDot platform={l.platform} />{PLATFORMS[l.platform].name}</span>
                   {best && <span className="rounded-full bg-teal px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">LOWEST</span>}
                 </p>
                 {showTitle && <p className="mt-0.5 line-clamp-1 text-xs text-muted" title={l.title}>{l.title}</p>}
+                {l.differs && <p className="mt-0.5 text-[11px] font-semibold text-ember">{l.differs}</p>}
+                {l.seen && <p className="mt-0.5 text-[11px] text-muted">{approxNote(l)}</p>}
               </div>
               <div className="shrink-0 text-right">
                 <p className={cx('font-display font-extrabold tracking-tight', compact ? 'text-base' : 'text-xl')}>{inr(l.price)}</p>

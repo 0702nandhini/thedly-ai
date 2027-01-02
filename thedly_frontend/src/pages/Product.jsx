@@ -10,9 +10,9 @@ import ProductImage from '../components/ProductImage';
 import { AIBadge, Button, Card, LoadError, Page, PlatformDot, Reveal, SectionTitle, Spinner, Stars, cx } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
-import { inr, longDate, PLATFORMS } from '../lib/format';
+import { approxNote, inr, longDate, PLATFORMS } from '../lib/format';
 import { useApi } from '../lib/hooks';
-import { searchPath } from '../lib/nav';
+import { explorePath } from '../lib/nav';
 
 const ADVICE_STYLE = {
   'Buy now': 'border-teal/30 bg-teal/15 text-teal',
@@ -83,7 +83,7 @@ export default function Product() {
 
   const saved = wishlist.has(p.id);
   const comparing = compare.some((c) => c.id === p.id);
-  const bestStats = history.data?.stats[p.lowest.platform];
+  const best = p.listings.find((l) => l.platform === p.lowest.platform);
   const actions = [
     [saved ? 'Saved' : 'Save', Heart, () => toggleWishlist(p), saved],
     [comparing ? 'Comparing' : 'Compare', Scale, () => toggleCompare(p), comparing],
@@ -94,8 +94,8 @@ export default function Product() {
   return (
     <Page>
       <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 overflow-hidden text-sm text-muted sm:mb-4">
-        <Link to="/search" className="shrink-0 py-2 hover:text-ink">Explore</Link><ChevronRight className="size-4 shrink-0" />
-        <Link to={searchPath({ category: p.category })} className="shrink-0 py-2 hover:text-ink">{p.category}</Link><ChevronRight className="size-4 shrink-0" />
+        <Link to={explorePath()} className="shrink-0 py-2 hover:text-ink">Explore</Link><ChevronRight className="size-4 shrink-0" />
+        <Link to={explorePath(p.category)} className="shrink-0 py-2 hover:text-ink">{p.category}</Link><ChevronRight className="size-4 shrink-0" />
         <span className="truncate text-ink">{p.name}</span>
       </nav>
 
@@ -123,7 +123,7 @@ export default function Product() {
               <div>
                 <p className="flex items-center gap-2 text-sm text-muted">Best price on <PlatformDot platform={p.lowest.platform} /><span className="text-ink">{PLATFORMS[p.lowest.platform].name}</span></p>
                 <p className="mt-1 font-display text-5xl font-extrabold tracking-[-0.04em] sm:text-6xl">{inr(p.lowest.price)}</p>
-                <p className="mt-1 font-mono text-[11px] text-muted">Checked {longDate(p.price_date)}</p>
+                <p className="mt-1 font-mono text-[11px] text-muted">{approxNote(best) ?? `Checked ${longDate(p.price_date)}`}</p>
               </div>
               {p.savings > 0 && <p className="rounded-2xl border border-teal/30 bg-[#e3f6f2] px-4 py-2 text-sm text-teal">Save {inr(p.savings)} vs next store</p>}
             </div>
@@ -157,7 +157,7 @@ export default function Product() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-2xl font-extrabold tracking-tight">90-day price history</h2>
-              <p className="mt-1 text-xs text-muted">Simulated trend for this demo · the latest point is the real store price</p>
+              <p className="mt-1 text-xs text-muted">Simulated trend for this demo · the latest point is the store price above</p>
             </div>
             <div className="flex gap-3 text-xs">
               {p.listings.map((l) => <span key={l.platform} className="flex items-center gap-1.5 text-muted"><PlatformDot platform={l.platform} />{PLATFORMS[l.platform].name}</span>)}
@@ -168,12 +168,16 @@ export default function Product() {
               {history.data && <PriceChart series={history.data.series} platforms={p.listings.map((l) => l.platform)} />}
             </Loadable>
           </div>
-          {bestStats && (
+          {history.data && (
             <div className="mt-4 grid grid-cols-3 gap-2 text-center sm:gap-3">
-              {[['Lowest', bestStats.low, 'text-teal'], ['Average', bestStats.avg, 'text-ink'], ['Highest', bestStats.high, 'text-coral']].map(([label, v, color]) => (
+              {[['Lowest', 'low', 'text-teal'], ['Average', 'avg', 'text-ink'], ['Highest', 'high', 'text-coral']].map(([label, key, color]) => (
                 <div key={label} className="rounded-2xl border border-line bg-sand px-1 py-3">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{label}</p>
-                  <p className={cx('mt-1 font-display text-[clamp(.8rem,4vw,1.125rem)] font-extrabold tracking-tight', color)}>{inr(v)}</p>
+                  {p.listings.map(({ platform }) => (
+                    <p key={platform} title={PLATFORMS[platform].name} className={cx('mt-1 flex items-center justify-center gap-1.5 font-display text-[clamp(.75rem,3.6vw,1.125rem)] font-extrabold tracking-tight', color)}>
+                      <PlatformDot platform={platform} />{inr(history.data.stats[platform][key])}
+                    </p>
+                  ))}
                 </div>
               ))}
             </div>

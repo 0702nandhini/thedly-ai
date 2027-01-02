@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { categoryOf, inr, TRENDING } from '../lib/format';
 import { useApi, useDebounced, useScrollLock } from '../lib/hooks';
-import { NAV_LINKS, searchPath } from '../lib/nav';
+import { searchPath, useNavLinks } from '../lib/nav';
 import AIGlyph from './AIGlyph';
 import ProductImage from './ProductImage';
 import { Spinner } from './ui';
@@ -24,6 +24,7 @@ function Group({ title, children }) {
 export default function CommandPalette() {
   const { paletteOpen: open, setPaletteOpen: setOpen } = useApp();
   const navigate = useNavigate();
+  const links = useNavLinks();
   const [q, setQ] = useState('');
   const term = useDebounced(q.trim(), 300);
   const { data, loading } = useApi(open && term.length > 1 ? `/products/search?q=${encodeURIComponent(term)}` : null);
@@ -117,7 +118,7 @@ export default function CommandPalette() {
                 <>
                   <Group title="Go to">
                     <div className="grid grid-cols-2 gap-1">
-                      {NAV_LINKS.map(({ to, label, icon: Icon, hint }) => (
+                      {links.map(({ to, label, icon: Icon, hint }) => (
                         <button key={to} onClick={() => go(to)} className={ROW}>
                           <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sand"><Icon className="size-4 text-ink" /></span>
                           <span className="min-w-0">

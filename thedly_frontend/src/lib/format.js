@@ -17,6 +17,7 @@ export const PLATFORMS = {
   amazon: { name: 'Amazon', color: '#ff9900' },
   flipkart: { name: 'Flipkart', color: '#2874f0' },
   myntra: { name: 'Myntra', color: '#ff3f6c' },
+  reliance: { name: 'Reliance Digital', color: '#c8102e' },
 };
 
 /** `tone` is the pastel backdrop used for the category's tiles and cards. */
@@ -31,10 +32,18 @@ export const categoryOf = (name) => CATEGORIES[name] ?? { icon: Smartphone, tone
 /** Cloudinary delivery URL: auto format/quality, resized to `width` px. */
 export const cloudinary = (url, width) => url.replace('/upload/', `/upload/f_auto,q_auto,c_limit,w_${width}/`);
 
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 /** `list` without `item` if it is there, or with it added. */
 export const toggleItem = (list, item) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
 
 /** When the catalog's store prices were captured. Update it together with the catalog. */
-export const PRICES_CHECKED = '23 Dec 2026';
+export const PRICES_CHECKED = '23 Dec 2026 to 2 Jan 2027';
+
+/** Note for a listing whose price came from a web search, not from the store page itself. */
+export const approxNote = ({ seen }) => seen && `Approx. price, found online ${longDate(seen)}`;
+
+/** Listings of exactly this product, without other versions of it (`differs`, e.g. more storage), whose prices can't be compared. */
+export const sameVersion = (listings) => listings.filter((l) => !l.differs);
 
 export const TRENDING = ['iPhone 17', 'gaming laptop', 'noise cancelling earbuds', 'watch for running', 'camera phone under 50000'];

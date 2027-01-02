@@ -40,6 +40,13 @@
     "price": 159900,
     "title": "iPhone 18 Pro (256 GB) - Black",
     "url": "https://www.amazon.in/s?k=iPhone+18+Pro"
+   },
+   {
+    "platform": "flipkart",
+    "price": 164900,
+    "title": "Apple iPhone 18 Pro (256 GB)",
+    "url": "https://www.flipkart.com/search?q=Apple+iPhone+18+Pro",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -86,6 +93,13 @@
     "price": 89100,
     "title": "Apple iPhone 17 (Black, 256 GB)",
     "url": "https://www.flipkart.com/search?q=Apple+iPhone+17"
+   },
+   {
+    "platform": "amazon",
+    "price": 94900,
+    "title": "Apple iPhone 17 (Lavender, 256 GB)",
+    "url": "https://www.amazon.in/s?k=Apple+iPhone+17",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -184,6 +198,13 @@
     "price": 126999,
     "title": "Samsung Galaxy S26 Ultra 5G (Cobalt Violet, 256 GB)",
     "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+S26+Ultra+5G"
+   },
+   {
+    "platform": "amazon",
+    "price": 129990,
+    "title": "Samsung Galaxy S26 Ultra 5G (Black, 256 GB)",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+S26+Ultra+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -230,6 +251,13 @@
     "price": 87999,
     "title": "Samsung Galaxy S26 5G - IWIT (Cobalt Violet, 256 GB)",
     "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+S26+5G+-+IWIT"
+   },
+   {
+    "platform": "amazon",
+    "price": 87999,
+    "title": "Samsung Galaxy S26 5G (256 GB)",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+S26+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -380,6 +408,13 @@
     "price": 128999,
     "title": "Samsung Galaxy Z Fold7 5G Mobile with Galaxy AI (Blue Shadow, 12GB RAM, 256GB Storage), Ultra Sleek Design with 200MP Camera, Ultra-Smooth Gaming with Powerful Snapdragon 8 Elite, Google Gemini",
     "url": "https://www.amazon.in/s?k=Samsung+Galaxy+Z+Fold7+5G+Mobile+with+Galaxy+AI"
+   },
+   {
+    "platform": "flipkart",
+    "price": 132999,
+    "title": "Samsung Galaxy Z Fold7 5G (Jetblack, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+Z+Fold7+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -426,6 +461,13 @@
     "price": 47900,
     "title": "Samsung Galaxy S25 FE 5G Smartphone with Galaxy AI (Navy, 8GB RAM, 128GB Storage), 12MP Front Camera, ProVisual Engine, Long Battery Life",
     "url": "https://www.amazon.in/s?k=Samsung+Galaxy+S25+FE+5G+Smartphone+with+Galaxy+AI"
+   },
+   {
+    "platform": "flipkart",
+    "price": 49999,
+    "title": "Samsung Galaxy S25 FE 5G (Jetblack, 128 GB)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+S25+FE+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -472,6 +514,13 @@
     "price": 33590,
     "title": "Samsung Galaxy A56 5G (Awesome Violet Glow, 8GB, 128GB)_with Other Offers",
     "url": "https://www.amazon.in/s?k=Samsung+Galaxy+A56+5G"
+   },
+   {
+    "platform": "flipkart",
+    "price": 34949,
+    "title": "Samsung Galaxy A56 5G (Awesome Olive, 128 GB)",
+    "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+A56+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -622,6 +671,13 @@
     "price": 53446,
     "title": "Google Pixel 10a 5G (Obsidian, 8GB RAM, 256GB Storage)",
     "url": "https://www.amazon.in/s?k=Google+Pixel+10a+5G"
+   },
+   {
+    "platform": "flipkart",
+    "price": 55999,
+    "title": "Google Pixel 10a (256 GB)",
+    "url": "https://www.flipkart.com/search?q=Google+Pixel+10a",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -720,6 +776,13 @@
     "price": 46999,
     "title": "OnePlus Nord 6 | 8GB+256GB | Pitch Black | Snapdragon 8s Gen 4 | Segment's First Stable 165FPS Gaming | Segment's Largest 9000mAh Battery | Most Complete IP Rating | Personalized AI",
     "url": "https://www.amazon.in/s?k=OnePlus+Nord+6"
+   },
+   {
+    "platform": "flipkart",
+    "price": 47790,
+    "title": "OnePlus Nord 6 (Fresh Mint, 256 GB)",
+    "url": "https://www.flipkart.com/search?q=OnePlus+Nord+6",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -766,6 +829,13 @@
     "price": 81990,
     "title": "Nothing Phone (3), White (12GB, 256GB) | Snapdragon 8s Gen 4 | 50MP + 50MP + 50MP Rear Camera | 1.5K+ 120Hz AMOLED Flexible LTPS Display",
     "url": "https://www.amazon.in/s?k=Nothing+Phone"
+   },
+   {
+    "platform": "flipkart",
+    "price": 79999,
+    "title": "Nothing Phone (3) 5G (256 GB)",
+    "url": "https://www.flipkart.com/search?q=Nothing+Phone+3+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -812,6 +882,13 @@
     "price": 85999,
     "title": "iQOO 15 (Apex 2026, 12GB RAM, 256GB Storage) |Fastest Snapdragon 8 Elite Gen 5 Processor* | Samsung 2K M14 Lead OLED Display | Origin OS 6 with Personalized AI Features",
     "url": "https://www.amazon.in/s?k=iQOO+15"
+   },
+   {
+    "platform": "flipkart",
+    "price": 84990,
+    "title": "iQOO 15 5G (256 GB)",
+    "url": "https://www.flipkart.com/search?q=iQOO+15+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -962,6 +1039,13 @@
     "price": 16720,
     "title": "Motorola Moto g37 Power 5G (Pantone Nautical Blue, 128GB Storage, 4GB RAM) | 6.67-inch HD+ 120Hz Display | Dimensity 6400 | 50MP Camera | 7000mAh Battery | 30W Charging",
     "url": "https://www.amazon.in/s?k=Motorola+Moto+g37+Power+5G"
+   },
+   {
+    "platform": "flipkart",
+    "price": 21999,
+    "title": "Motorola Moto G37 Power 5G (Nautical Blue, 128 GB)",
+    "url": "https://www.flipkart.com/search?q=Motorola+Moto+G37+Power+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1008,6 +1092,13 @@
     "price": 23999,
     "title": "OPPO K13 5G with 7000mAh and 80W SUPERVOOC Charger In-The-Box (Icy Purple, 256 GB)",
     "url": "https://www.flipkart.com/search?q=OPPO+K13+5G+with+7000mAh+and+80W+SUPERVOOC+Charger+In-The-Box"
+   },
+   {
+    "platform": "amazon",
+    "price": 22699,
+    "title": "OPPO K13 5G (256 GB)",
+    "url": "https://www.amazon.in/s?k=OPPO+K13+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1054,6 +1145,13 @@
     "price": 62999,
     "title": "vivo V80 5G (Sunrise Anthem, 8GB RAM, 128GB Storage) with No Cost EMI/Additional Exchange Offers",
     "url": "https://www.amazon.in/s?k=vivo+V80+5G"
+   },
+   {
+    "platform": "flipkart",
+    "price": 62999,
+    "title": "vivo V80 5G (128 GB)",
+    "url": "https://www.flipkart.com/search?q=vivo+V80+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1100,6 +1198,13 @@
     "price": 26474,
     "title": "vivo T5x 5G (Cosmic Green, 6GB RAM, 128GB Storage)",
     "url": "https://www.amazon.in/s?k=vivo+T5x+5G"
+   },
+   {
+    "platform": "flipkart",
+    "price": 27499,
+    "title": "vivo T5x 5G (128 GB)",
+    "url": "https://www.flipkart.com/search?q=vivo+T5x+5G",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1146,6 +1251,13 @@
     "price": 13499,
     "title": "Infinix Note 50x 5G+ 45W Charger In the Box & AI (Enchanted Purple, 128 GB)",
     "url": "https://www.flipkart.com/search?q=Infinix+Note+50x+5G%2B+45W+Charger+In+the+Box+%26"
+   },
+   {
+    "platform": "amazon",
+    "price": 12499,
+    "title": "Infinix Note 50x 5G+ (Sea Breeze Green, 128 GB)",
+    "url": "https://www.amazon.in/s?k=Infinix+Note+50x+5G%2B",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1192,6 +1304,13 @@
     "price": 133990,
     "title": "Apple 2026 MacBook Air 13″ Laptop with M5 chip: AI and Apple Intelligence, 34.46 cm (13.6″) Liquid Retina Display, 16GB Unified Memory, 512GB SSD Storage, 12MP Center Stage Camera, Touch ID; Midnight",
     "url": "https://www.amazon.in/s?k=Apple+2026+MacBook+Air+13%E2%80%B3+Laptop+with+M5+chip"
+   },
+   {
+    "platform": "flipkart",
+    "price": 144900,
+    "title": "Apple MacBook Air M5 2026 (Silver, 16 GB/512 GB SSD)",
+    "url": "https://www.flipkart.com/search?q=Apple+MacBook+Air+M5+2026",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1238,6 +1357,13 @@
     "price": 190990,
     "title": "Lenovo LOQ 2025 Intel Core i7 14th Gen 14700HX - (16 GB/512 GB SSD/Windows 11 Home/8 GB Graphics/NVIDIA GeForce RTX 5060) LOQ 15IRX10 Gaming Laptop",
     "url": "https://www.flipkart.com/search?q=Lenovo+LOQ+2025+Intel+Core+i7+14th+Gen+14700HX+-"
+   },
+   {
+    "platform": "amazon",
+    "price": 185990,
+    "title": "Lenovo LOQ 83JE01KEIN (16 GB/512 GB SSD, RTX 5060)",
+    "url": "https://www.amazon.in/s?k=Lenovo+LOQ+83JE01KEIN",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1284,6 +1410,13 @@
     "price": 99990,
     "title": "HP Smartchoice Victus, 14th Gen Intel Core i5-14450HX, 6GB RTX 3050, 24GB DDR5(Upgradeable) 512GB SSD, 144Hz, 300 nits, 15.6''/39.6cm, Win11, Office 24, Mica Silver, 2.3kg, fa2303/15tx, Gaming Laptop",
     "url": "https://www.amazon.in/s?k=HP+Smartchoice+Victus"
+   },
+   {
+    "platform": "flipkart",
+    "price": 109990,
+    "title": "HP Victus 15-fa2303TX (24 GB/512 GB SSD, RTX 3050)",
+    "url": "https://www.flipkart.com/search?q=HP+Victus+15-fa2303TX",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1330,6 +1463,13 @@
     "price": 107990,
     "title": "ASUS Vivobook S14 (2025) with Backlit Keyboard, Metallic Design*, Intel Core Ultra 7 255H - (16 GB/512 GB SSD/Windows 11 Home) S3407CA-LY083WS Thin and Light Laptop",
     "url": "https://www.flipkart.com/search?q=ASUS+Vivobook+S14"
+   },
+   {
+    "platform": "amazon",
+    "price": 90990,
+    "title": "ASUS Vivobook S14 S3407CA (16 GB/512 GB SSD)",
+    "url": "https://www.amazon.in/s?k=ASUS+Vivobook+S14+S3407CA",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1376,6 +1516,13 @@
     "price": 89990,
     "title": "Lenovo Intel Core i7 13th Gen - (16 GB/512 GB SSD/Windows 11 Home) 83K100CJIN Laptop",
     "url": "https://www.flipkart.com/search?q=Lenovo+Intel+Core+i7+13th+Gen+-"
+   },
+   {
+    "platform": "amazon",
+    "price": 84755,
+    "title": "Lenovo IdeaPad Slim 3 83K100CJIN (16 GB/512 GB SSD)",
+    "url": "https://www.amazon.in/s?k=Lenovo+IdeaPad+Slim+3+83K100CJIN",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1422,6 +1569,14 @@
     "price": 81990,
     "title": "ASUS Vivobook 14 (2025) with Office 2024 + M365 Basic*, Backlit Keyboard, Intel Core Ultra 5 225H - (16 GB/512 GB SSD/Windows 11 Home) X1407CA-LY159WS Thin and Light Laptop",
     "url": "https://www.flipkart.com/search?q=ASUS+Vivobook+14"
+   },
+   {
+    "platform": "amazon",
+    "price": 89990,
+    "title": "ASUS Vivobook 14 X1407CA-LY1581WS (Core Ultra 5 225H, 16 GB/1 TB SSD)",
+    "url": "https://www.amazon.in/s?k=ASUS+Vivobook+14+X1407CA",
+    "seen": "2027-01-02",
+    "differs": "1 TB SSD version"
    }
   ],
   "price_date": "2026-12-23",
@@ -1468,6 +1623,13 @@
     "price": 64990,
     "title": "acer Aspire Lite Intel Core 5-210H Processor, Office 2024 + M365 Basic, 16GB RAM/512GB SSD, 15.6\"/39.62 cm, FHD IPS Display,Win 11 Home, Backlit KB, Steel Grey, 1.7Kg, AL15-52H, Thin and Light Laptop",
     "url": "https://www.amazon.in/s?k=acer+Aspire+Lite+Intel+Core+5-210H+Processor"
+   },
+   {
+    "platform": "flipkart",
+    "price": 78999,
+    "title": "acer Aspire Lite AL15-52H (16 GB/512 GB SSD)",
+    "url": "https://www.flipkart.com/search?q=acer+Aspire+Lite+AL15-52H",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1514,6 +1676,14 @@
     "price": 65550,
     "title": "acer AMD Ryzen 7 7730U Processor, 16GB DDR4 RAM, 512 GB SSD, Full HD IPS, 14”/35.56 cm, Windows 11 Home, Silver, 1.38 kg, TL14-42M, Backlit KB, Fingerprint Reader,TravelLite Business Laptop",
     "url": "https://www.amazon.in/s?k=acer+AMD+Ryzen+7+7730U+Processor"
+   },
+   {
+    "platform": "flipkart",
+    "price": 79990,
+    "title": "Acer TravelLite 14 TL14-42M (Ryzen 7 7730U, 16 GB/1 TB SSD, Windows 11 Pro)",
+    "url": "https://www.flipkart.com/search?q=Acer+TravelLite+14+TL14-42M",
+    "seen": "2027-01-02",
+    "differs": "1 TB SSD, Windows 11 Pro version"
    }
   ],
   "price_date": "2026-12-23",
@@ -1560,6 +1730,13 @@
     "price": 59999,
     "title": "HP 15 Laptop, AMD Ryzen 7 7730U (8GB DDR4, 256GB SSD) Anti-Glare, Micro-Edge,15.6''/39.6cm, FHD, Win11, M365 Basic(1yr),Office Home24,Silver,1.59kg,FHD Camera w/Privacy Shutter, Backlit KB, fc0894au",
     "url": "https://www.amazon.in/s?k=HP+15+Laptop"
+   },
+   {
+    "platform": "flipkart",
+    "price": 54999,
+    "title": "HP 15-fc0894AU (8 GB/256 GB SSD)",
+    "url": "https://www.flipkart.com/search?q=HP+15-fc0894AU",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1606,6 +1783,13 @@
     "price": 52990,
     "title": "ASUS Vivobook 15 (2026),Intel Core 3 100U,(i3-14th Gen),Intel iGPU,8GB RAM,512GB SSD,FHD,15.6\"(39.6 cm),Windows 11,M365 Basic(1Y),Office 2024,Cool Silver,1.7 Kg,X1504VAP-IN005WS,Thin & Light Laptop",
     "url": "https://www.amazon.in/s?k=ASUS+Vivobook+15"
+   },
+   {
+    "platform": "flipkart",
+    "price": 52990,
+    "title": "ASUS Vivobook 15 X1504VAP-IN005WS (8 GB/512 GB SSD)",
+    "url": "https://www.flipkart.com/search?q=ASUS+Vivobook+15+X1504VAP-IN005WS",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1704,6 +1888,13 @@
     "price": 67990,
     "title": "DELL 15 Inspiron Intel Core 3 - (16 GB/512 GB SSD/Windows 11 Home) DC15250 Thin and Light Laptop",
     "url": "https://www.flipkart.com/search?q=DELL+15+Inspiron+Intel+Core+3+-"
+   },
+   {
+    "platform": "amazon",
+    "price": 66490,
+    "title": "Dell 15 DB15250 (16 GB/512 GB SSD)",
+    "url": "https://www.amazon.in/s?k=Dell+15+DB15250",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1750,6 +1941,13 @@
     "price": 59990,
     "title": "HP 250R G10 (2025) (i3 14th Gen) Intel Core 3 14th Gen 100U - (16 GB/512 GB SSD/Windows 11 Pro) 250R G10 Thin and Light Laptop",
     "url": "https://www.flipkart.com/search?q=HP+250R+G10"
+   },
+   {
+    "platform": "amazon",
+    "price": 58890,
+    "title": "HP 250R G10 2025 (16 GB/512 GB SSD)",
+    "url": "https://www.amazon.in/s?k=HP+250R+G10+2025",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1796,6 +1994,13 @@
     "price": 48700,
     "title": "DELL PRO 15 (2025) AMD Ryzen 5 7520U Quad Core - (8 GB DDR5/512 GB SSD/AMD Radeon 610M Graphics/Windows 11 Home) Thin and Light Business Laptop/Backlit/15.6\" FHD Display/Black/1.5 kg/MSO 2021",
     "url": "https://www.amazon.in/s?k=DELL+PRO+15"
+   },
+   {
+    "platform": "flipkart",
+    "price": 46990,
+    "title": "Dell Pro 15 2025 (8 GB/512 GB SSD)",
+    "url": "https://www.flipkart.com/search?q=Dell+Pro+15+2025",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -1982,6 +2187,13 @@
     "price": 39900,
     "title": "Google Pixel Watch 5 (41mm) Smartwatch",
     "url": "https://www.flipkart.com/search?q=Google+Pixel+Watch+5"
+   },
+   {
+    "platform": "reliance",
+    "price": 42900,
+    "title": "Google Pixel Watch 5 41 mm",
+    "url": "https://www.reliancedigital.in/product/google-pixel-watch-5-41-mm-smartwatch-obsidian-msr6qy-10409450",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2024,6 +2236,13 @@
     "price": 18999,
     "title": "Samsung Galaxy Watch8 (40mm, Bluetooth)",
     "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+Watch8"
+   },
+   {
+    "platform": "amazon",
+    "price": 19999,
+    "title": "Samsung Galaxy Watch8 (40mm, Bluetooth)",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+Watch8+40mm",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2066,6 +2285,13 @@
     "price": 12999,
     "title": "Samsung Galaxy Watch FE",
     "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+Watch+FE"
+   },
+   {
+    "platform": "amazon",
+    "price": 14999,
+    "title": "Samsung Galaxy Watch FE 40mm R861",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+Watch+FE+40mm+R861",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2108,6 +2334,13 @@
     "price": 32990,
     "title": "Garmin Forerunner 265Music 46mm Black GPS Running Smartwatch|2Year Warranty",
     "url": "https://www.amazon.in/s?k=Garmin+Forerunner+265Music+46mm+Black+GPS+Running+Smartwatch"
+   },
+   {
+    "platform": "flipkart",
+    "price": 40990,
+    "title": "Garmin Forerunner 265 Music",
+    "url": "https://www.flipkart.com/search?q=Garmin+Forerunner+265+Music",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2150,6 +2383,13 @@
     "price": 25990,
     "title": "Garmin Forerunner 165 43mm Black/Slate Grey, GPS Running Smartwatch",
     "url": "https://www.amazon.in/s?k=Garmin+Forerunner+165+43mm+Black%2FSlate+Grey"
+   },
+   {
+    "platform": "flipkart",
+    "price": 25990,
+    "title": "Garmin Forerunner 165 (Black)",
+    "url": "https://www.flipkart.com/search?q=Garmin+Forerunner+165",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2192,6 +2432,13 @@
     "price": 24999,
     "title": "Amazfit Balance 2 Smart Watch 47mm AMOLED Sapphire Glass Display, Dual Band GPS, 21 Days Battery, 170+ Sport Modes, Hyrox Mode, Accurate Readings, for Android & iPhone",
     "url": "https://www.amazon.in/s?k=Amazfit+Balance+2+Smart+Watch+47mm+AMOLED+Sapphire+Glass+Display"
+   },
+   {
+    "platform": "flipkart",
+    "price": 24999,
+    "title": "Amazfit Balance 2",
+    "url": "https://www.flipkart.com/search?q=Amazfit+Balance+2",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2234,6 +2481,13 @@
     "price": 15999,
     "title": "Amazfit Active Max(Smartchoice) Smart Watch 1.5\" AMOLED Display,25-Day Battery,Offline Maps,GPS,4GB Storage,170+Sport Modes,5 ATM,Heart Rate & Sleep Fitness Tracker, Android & iPhone,Black",
     "url": "https://www.amazon.in/s?k=Amazfit+Active+Max"
+   },
+   {
+    "platform": "reliance",
+    "price": 15999,
+    "title": "Amazfit Active Max (Black)",
+    "url": "https://www.reliancedigital.in/product/amazfit-active-max-smart-watch-with-381-cm-15-inch-amoled-display-25-day-battery-offline-maps-gps-4-gb-storage-170-sport-modes-5-atm-water-resistant-heart-rate-sleep-fitness-tracker-for-android-iphone-black-mlav4v-9879783",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2276,6 +2530,13 @@
     "price": 19999,
     "title": "Amazfit T-Rex 3 Smartchoice Outdoor Rugged Military 48mm smart Watch Built in GPS, 27 Days Battery Life, Offline Maps, 2000 Nits Brightness, 10 ATM, AI Coach, for iOS & Android (Onyx)",
     "url": "https://www.amazon.in/s?k=Amazfit+T-Rex+3+Smartchoice+Outdoor+Rugged+Military+48mm+smart+Watch"
+   },
+   {
+    "platform": "reliance",
+    "price": 19999,
+    "title": "Amazfit T-Rex 3 (Onyx)",
+    "url": "https://www.reliancedigital.in/product/amazfit-t-rex-3-381-cm-15-inch-amoled-smart-watch-onyx-m71sp4-8885960",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2318,6 +2579,13 @@
     "price": 19999,
     "title": "Huawei WATCH GT 6 46mm, 21 Days Battery,1.47''AMOLED,100+ Sports Mode,Health Monitoring Smartwatch",
     "url": "https://www.flipkart.com/search?q=Huawei+WATCH+GT+6+46mm"
+   },
+   {
+    "platform": "amazon",
+    "price": 20999,
+    "title": "Huawei Watch GT 6 46mm (Black)",
+    "url": "https://www.amazon.in/s?k=Huawei+Watch+GT+6+46mm",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2408,6 +2676,13 @@
     "price": 4499,
     "title": "realme Watch 5 1.97\" AMOLED Display Upto IP68 Smartwatch",
     "url": "https://www.myntra.com/realme-watch-5-1-97-amoled-display-upto-ip68-smartwatch?rawQuery=realme+Watch+5+1.97%22+AMOLED+Display+Upto+IP68+Smartwatch"
+   },
+   {
+    "platform": "flipkart",
+    "price": 4499,
+    "title": "realme Watch 5",
+    "url": "https://www.flipkart.com/search?q=realme+Watch+5",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2450,6 +2725,13 @@
     "price": 2499,
     "title": "REDMI Watch Move 1.85 Premium AmoLED,14 Day Battery,Best Accuracy,Dual Core Processor Smartwatch",
     "url": "https://www.flipkart.com/search?q=REDMI+Watch+Move+1.85+Premium+AmoLED"
+   },
+   {
+    "platform": "amazon",
+    "price": 1999,
+    "title": "Redmi Watch Move",
+    "url": "https://www.amazon.in/s?k=Redmi+Watch+Move",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2636,6 +2918,13 @@
     "price": 1799,
     "title": "Fire-Boltt Legacy Luxury Smart Watch with 1.43” Super AMOLED, Bluetooth Calling, Wireless Charging, Voice Assistant, 110+ Sports Modes & Health Tracking, Smart Watch for Man & Woman– Grey S",
     "url": "https://www.amazon.in/s?k=Fire-Boltt+Legacy+Luxury+Smart+Watch+with+1.43%E2%80%9D+Super+AMOLED"
+   },
+   {
+    "platform": "flipkart",
+    "price": 1999,
+    "title": "Fire-Boltt Legacy Smartwatch",
+    "url": "https://www.flipkart.com/search?q=Fire-Boltt+Legacy+Smartwatch",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2678,6 +2967,13 @@
     "price": 36989,
     "title": "Sony WH-1000XM6 The Best Wireless Noise Canceling Headphones, HD NC Processor QN3, 12 Microphones, Adaptive NC Optimizer, Mastered by Engineers, Studio-Quality- Black, Over Ear",
     "url": "https://www.amazon.in/s?k=Sony+WH-1000XM6+The+Best+Wireless+Noise+Canceling+Headphones"
+   },
+   {
+    "platform": "flipkart",
+    "price": 36990,
+    "title": "Sony WH-1000XM6",
+    "url": "https://www.flipkart.com/search?q=Sony+WH-1000XM6",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2760,6 +3056,13 @@
     "price": 16899,
     "title": "Samsung Galaxy Buds 3 Pro Bluetooth",
     "url": "https://www.flipkart.com/search?q=Samsung+Galaxy+Buds+3+Pro+Bluetooth"
+   },
+   {
+    "platform": "amazon",
+    "price": 17999,
+    "title": "Samsung Galaxy Buds3 Pro (White)",
+    "url": "https://www.amazon.in/s?k=Samsung+Galaxy+Buds3+Pro",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2802,6 +3105,13 @@
     "price": 8190,
     "title": "Sony WH-CH720N Active Noise Cancellation Wireless Bluetooth Over Ear Headphones with Mic, Adaptive Sound Control, Quick Charge, Up to 35Hrs Battery, Customized EQ- Blue",
     "url": "https://www.amazon.in/s?k=Sony+WH-CH720N+Active+Noise+Cancellation+Wireless+Bluetooth+Over+Ear+Headphones"
+   },
+   {
+    "platform": "flipkart",
+    "price": 8490,
+    "title": "Sony WH-CH720N",
+    "url": "https://www.flipkart.com/search?q=Sony+WH-CH720N",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2844,6 +3154,13 @@
     "price": 6499,
     "title": "OnePlus Buds 4 TWS Earbuds with Upto 55dB Real-time ANC, Adaptive Mode, Dual Drivers with DACs, 3D Audio, Upto 45hrs Music Playback, ,Dual-Device connectivity, 47ms Low Latency, Zen Green",
     "url": "https://www.amazon.in/s?k=OnePlus+Buds+4+TWS+Earbuds+with+Upto+55dB+Real-time+ANC"
+   },
+   {
+    "platform": "flipkart",
+    "price": 6499,
+    "title": "OnePlus Buds 4",
+    "url": "https://www.flipkart.com/search?q=OnePlus+Buds+4",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2886,6 +3203,13 @@
     "price": 6999,
     "title": "realme Buds Air 8 Pro TWS Earbuds with 11mm+6mm Dual DAC Drivers| 55dB ANC| 6-Mic VPU| 3D Spatial Audio |50H Playtime| IP55 Rating (Master Black)",
     "url": "https://www.amazon.in/s?k=realme+Buds+Air+8+Pro+TWS+Earbuds+with+11mm%2B6mm+Dual"
+   },
+   {
+    "platform": "flipkart",
+    "price": 6999,
+    "title": "realme Buds Air 8 Pro",
+    "url": "https://www.flipkart.com/search?q=realme+Buds+Air+8+Pro",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -2928,6 +3252,13 @@
     "price": 4699,
     "title": "OnePlus Nord Buds 4 Pro E518A Radiant Gray in",
     "url": "https://www.amazon.in/s?k=OnePlus+Nord+Buds+4+Pro+E518A+Radiant+Gray+in"
+   },
+   {
+    "platform": "flipkart",
+    "price": 4699,
+    "title": "OnePlus Nord Buds 4 Pro",
+    "url": "https://www.flipkart.com/search?q=OnePlus+Nord+Buds+4+Pro",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -3066,6 +3397,13 @@
     "price": 2999,
     "title": "JBL Wave Beam 2 Ear Buds Wireless BluetoothV5.3, Active Noise Cancellation Earbuds,Multi Connect, App for Customized Extra Bass Eq, Relax Mode,Speed Charge, 40H Playback, Fast Pair, 4 Mics,IP54(Blue)",
     "url": "https://www.amazon.in/s?k=JBL+Wave+Beam+2+Ear+Buds+Wireless+BluetoothV5.3"
+   },
+   {
+    "platform": "flipkart",
+    "price": 2999,
+    "title": "JBL Wave Beam 2",
+    "url": "https://www.flipkart.com/search?q=JBL+Wave+Beam+2",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
@@ -3210,6 +3548,13 @@
     "price": 1999,
     "title": "OnePlus Nord Buds 3r TWS Earbuds up to 54 Hours Playback, 2-mic Clear Calls, 3D Spatial Audio, 12.4mm Drivers, Dual-Device Connectivity, 47ms Low Latency - Jade Mist",
     "url": "https://www.amazon.in/s?k=OnePlus+Nord+Buds+3r+TWS+Earbuds+up+to+54+Hours"
+   },
+   {
+    "platform": "flipkart",
+    "price": 1999,
+    "title": "OnePlus Nord Buds 3r",
+    "url": "https://www.flipkart.com/search?q=OnePlus+Nord+Buds+3r",
+    "seen": "2027-01-02"
    }
   ],
   "price_date": "2026-12-23",
